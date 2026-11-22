@@ -1,3 +1,5 @@
+@import url('./fonts.css');
+
 /* ─── CSS Custom Properties ─────────────────────────────── */
 :root {
   /* Colors */
@@ -21,6 +23,12 @@
 
   /* Typography */
   --font-sans: system-ui, -apple-system, sans-serif;
+  --font-jost:'Jost',sans-serif;
+  --font-roboto:'Roboto', sans-serif;
+  --font-open-sans:'Open Sans', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
