@@ -1,5 +1,5 @@
 import React from 'react';
-import { RemovableChip } from '../../../shared/ui/RemovableChip/RemovableChip';
+import { RemovableChip } from '@/shared/ui/RemovableChip';
 import styles from './ActiveFilters.module.css';
 
 export interface ActiveFilter {
