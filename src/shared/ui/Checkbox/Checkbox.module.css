@@ -1,0 +1,88 @@
+/* === Обёртка === */
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);        /* 8px между квадратом и текстом */
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.2;
+  color: var(--color-text);
+  padding: 4px 0;              /* кликабельная зона чуть выше/ниже */
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* === Нативный input (визуально скрыт, но доступен) === */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* === Квадратик === */
+.box {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-text); 
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* === Состояние :checked — зелёный фон + белая галочка === */
+.input:checked + .box {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.input:checked + .box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-bg-secondary);   /* белая галочка */
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* === Состояние :indeterminate — зелёный фон + белый минус === */
+.input:indeterminate + .box {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.input:indeterminate + .box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 2px;
+  background-color: var(--color-bg-secondary); /* белый минус */
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+
+/* === Фокус для доступности === */
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* === Текст подписи === */
+.label {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
