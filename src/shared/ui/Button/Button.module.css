@@ -2,13 +2,13 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    height: 48px;
-    padding: 0 18px;
+    gap: var(--space-sm);
+    height: var(--space-5xl);
+    padding: 0 calc(var(--space-lg) + var(--space-xs) / 2);
     border-radius: var(--radius-lg);
-    font-family: var(--font-sans);
+    font-family: var(--font-family-main);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--color-text);
     white-space: nowrap;
     transition: background-color 150ms ease;
@@ -40,6 +40,10 @@
 
 .outline:hover:not(:disabled) {
     background: var(--color-bg-secondary);
+}
+
+.white {
+    background-color: var(--color-bg-secondary);
 }
 
 .w-208 {
