@@ -36,7 +36,7 @@ export interface CheckboxProps {
  */
 export function Checkbox({
   label,
-  checked = false,
+  checked,
   indeterminate = false,
   onChange,
   name,

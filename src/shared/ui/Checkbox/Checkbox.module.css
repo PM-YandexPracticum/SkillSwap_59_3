@@ -9,7 +9,7 @@
   font-size: var(--font-size-base);
   line-height: 1.2;
   color: var(--color-text);
-  padding: 4px 0;              /* кликабельная зона чуть выше/ниже */
+  padding: var(--space-xs) 0;              /* кликабельная зона чуть выше/ниже */
 }
 
 .disabled {
