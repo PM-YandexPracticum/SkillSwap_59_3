@@ -19,7 +19,6 @@ export default function CatalogPage() {
   return (
     <main>
       <h1>CatalogPage</h1>
-      <ActiveFilters filters={filters} onRemove={handleRemoveFilter}/>
       <p>Страница в разработке</p>
     </main>
   )

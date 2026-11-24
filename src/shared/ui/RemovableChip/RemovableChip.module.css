@@ -4,6 +4,7 @@
   gap: 8px;
   padding: 12px 24px;
   border-radius: 12px;
+  color: var(--color-text);
   background-color: var(--color-bg);
 }
 
