@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import defaultPhoto from './defaultPhoto.jpeg';
+import defaultPhoto from './user-icon.svg';
 import styles from './UserInfo.module.css';
 
-interface UserInfoProps {
+export interface UserInfoProps {
   name: string;
   city: string;
   age: number;
