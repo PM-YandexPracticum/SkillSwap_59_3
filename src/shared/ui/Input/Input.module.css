@@ -5,24 +5,28 @@
 }
 
 .label {
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
   font-family: var(--font-family-main);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   color: var(--color-text);
 }
 
 .input {
+  box-sizing: border-box;
   width: 100%;
-  min-height: 64px;
-  padding: 16px 40px;
-  border: 2px solid var(--color-border);
-  border-radius: 24px;
+  height: 48px;
+  padding: 0 var(--space-xl);
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   outline: none;
   background-color: var(--color-bg-secondary);
   color: var(--color-text);
   font-family: var(--font-family-main);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  letter-spacing: normal;
 }
 
 .input.inputError:focus {
