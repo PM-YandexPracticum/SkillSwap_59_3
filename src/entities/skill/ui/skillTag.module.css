@@ -4,7 +4,36 @@
   box-sizing: border-box;
   max-width: 200px;
   padding: var(--space-sm) var(--space-md);
-  border-radius: 20px; /* в токенах максимум --radius-lg = 12px, оставляем макетное значение */
+  border-radius: 20px;
+}
+
+/* Цвета категорий — из токенов global.css */
+.business {
+  background-color: var(--color-category-business);
+}
+
+.languages {
+  background-color: var(--color-category-languages);
+}
+
+.home {
+  background-color: var(--color-category-home);
+}
+
+.creative {
+  background-color: var(--color-category-creative);
+}
+
+.education {
+  background-color: var(--color-category-education);
+}
+
+.health {
+  background-color: var(--color-category-health);
+}
+
+.more {
+  background-color: var(--color-category-more);
 }
 
 .text {
@@ -15,7 +44,6 @@
   font-weight: var(--font-weight-regular);
   font-size: 12px;
   line-height: 16px;
-  vertical-align: middle;
   letter-spacing: 0.02em;
   color: var(--color-text);
 }

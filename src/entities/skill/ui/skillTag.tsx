@@ -1,19 +1,34 @@
-import type { Skill } from '../model/types';
-import styles from './skillTag.module.css';
+import type { ReactNode } from 'react';
+import styles from './SkillTag.module.css';
 
 export interface SkillTagProps {
-  skill: Skill;
-  color: string;
+  /** Содержимое тега — обычно просто название навыка */
+  children: ReactNode;
+  /** Категория навыка (skill.category) — определяет цвет фона */
+  category: string;
+  /** Дополнительный класс извне (модификаторы размеров, обводка и т. п.) */
+  className?: string;
 }
 
-export function SkillTag({ skill, color }: SkillTagProps) {
+const CATEGORY_CLASS: Record<string, string> = {
+  business: styles.business,
+  languages: styles.languages,
+  home: styles.home,
+  creative: styles.creative,
+  education: styles.education,
+  health: styles.health,
+  more: styles.more,
+};
+
+export function SkillTag({ children, category, className }: SkillTagProps) {
+  const categoryClass = CATEGORY_CLASS[category] ?? styles.more;
+  const classNames = [styles.tag, categoryClass, className]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div
-      className={styles.tag}
-      style={{ backgroundColor: color }}
-      title={skill.title}
-    >
-      <span className={styles.text}>{skill.title}</span>
+    <div className={classNames}>
+      <span className={styles.text}>{children}</span>
     </div>
   );
 }
