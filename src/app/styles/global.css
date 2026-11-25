@@ -40,6 +40,7 @@
   /* Typography */
   --font-family-main: 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
   --font-family-heading: 'Jost', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-family-name: 'Open Sans', sans-serif;
   --font-sans: var(--font-family-main);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
