@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { Header } from '@/widgets/Header'
+import { Footer } from '@/widgets/Footer'
 import { ROUTES } from '@/shared/lib/constants'
 
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -16,6 +17,7 @@ function HeaderLayout() {
     <>
       <Header />
       <Outlet />
+      <Footer />
     </>
   )
 }
