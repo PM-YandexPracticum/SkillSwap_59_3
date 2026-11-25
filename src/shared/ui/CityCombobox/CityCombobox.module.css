@@ -1,0 +1,187 @@
+/* === Обёртка === */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  position: relative;
+  width: 436px;
+  font-family: var(--font-sans);
+  z-index: 50;
+}
+
+/* === Подпись === */
+.label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+/* === Общий контейнер (инпут) === */
+.combobox {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s;
+}
+
+.combobox.open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+
+/* === Обертка инпута === */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  background-color: var(--color-bg-secondary);
+  border-radius: calc(var(--radius-lg) - 1px);
+  z-index: 2;
+}
+
+.combobox.open .inputWrapper {
+  border: 1px solid var(--color-disabled);
+  border-top-color: transparent;
+  box-sizing: border-box;
+}
+
+/* === Инпут === */
+.input {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-md) var(--space-4xl) var(--space-md) var(--space-xl);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* === Стрелка === */
+.arrow {
+  position: absolute;
+  right: var(--space-md);
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-right: 1.5px solid var(--color-text);
+  border-bottom: 1.5px solid var(--color-text);
+  transform: rotate(45deg);
+  margin-top: -5px;
+  transition: transform 0.2s, margin-top 0.2s;
+}
+
+.combobox.open .arrow {
+  transform: rotate(225deg);
+  margin-top: 2px;
+}
+
+/* === Крестик === */
+.clearButton {
+  position: absolute;
+  right: var(--space-md);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  padding: 0;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === КОНТЕЙНЕР ДЛЯ СПИСКА === */
+.dropdownContainer {
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  right: -1px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  z-index: 100;
+  padding-right: var(--space-xs);
+  box-sizing: border-box;
+}
+
+/* === ВЫПАДАЮЩИЙ СПИСОК === */
+.dropdown {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  list-style: none;
+  max-height: 124px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  box-sizing: border-box;
+  border-bottom-left-radius: calc(var(--radius-lg) - 1px);
+  border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+  outline: none;
+}
+
+/* Кастомный скроллбар */
+.dropdown::-webkit-scrollbar {
+  width: var(--space-xs);
+}
+
+.dropdown::-webkit-scrollbar-track {
+  background: transparent;
+  margin: var(--space-sm) 0;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--color-disabled);
+  border-radius: var(--radius-md);
+}
+
+/* === Элемент списка === */
+.dropdownItem {
+  padding: 6px var(--space-xl);
+  height: 36px;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-family: var(--font-sans);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-bg);
+}
+
+/* === Пустой результат === */
+.emptyItem {
+  padding: 6px var(--space-xl);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+}
