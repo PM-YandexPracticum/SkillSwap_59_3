@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import defaultPhoto from './user-icon.svg';
+import defaultPhoto from './user-icon-default.svg';
 import styles from './UserInfo.module.css';
 
 export interface UserInfoProps {
