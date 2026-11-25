@@ -1,2 +1,2 @@
-export { SkillTag } from './skillTag';
-export type { SkillTagProps } from './skillTag';
+export { SkillTag } from './SkillTag';
+export type { SkillTagProps } from './SkillTag';
