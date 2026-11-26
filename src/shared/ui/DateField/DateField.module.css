@@ -1,0 +1,171 @@
+.root {
+  position: relative;
+  width: 208px;
+  color: var(--color-text);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  line-height: 24px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: var(--space-5xl);
+  padding: 0 var(--space-xl);
+  gap: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.trigger {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.calendar {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  width: 280px;
+  padding: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+}
+
+.caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--space-4xl);
+}
+
+.dropdowns {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.dropdownRoot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.captionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+}
+
+.grid {
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.weekday {
+  height: var(--space-3xl);
+  color: var(--color-link);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
+
+.day {
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  padding: 0;
+  text-align: center;
+}
+
+.dayButton {
+  display: grid;
+  place-items: center;
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  border-radius: 50%;
+}
+
+.dayButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.outside,
+.disabled {
+  color: var(--color-text-secondary);
+  opacity: 0.65;
+}
+
+.selected .dayButton {
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.cancel {
+  width: 125px;
+}
+
+.confirm {
+  width: 115px;
+}
+
+.cancel,
+.confirm {
+  padding: 0;
+  font-size: var(--font-size-base);
+}
+
+.trigger:focus-visible,
+.input:focus-visible,
+.dayButton:focus-visible,
+.dropdownRoot:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
