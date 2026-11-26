@@ -3,22 +3,22 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  cursor: pointer;
   width: fit-content;
+  cursor: pointer;
   font-family: var(--font-sans);
 }
 
 .input {
   appearance: none;
   flex-shrink: 0;
+  display: grid;
+  place-content: center;
   width: 18px;
   height: 18px;
   margin: 0;
-  border: 1.5px solid #111;
+  border: 1.5px solid var(--color-border);
   border-radius: 50%;
   background-color: var(--color-bg);
-  display: grid;
-  place-content: center;
   cursor: pointer;
 }
 
@@ -27,13 +27,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-success);
+  background-color: var(--color-primary);
   transform: scale(0);
   transition: transform 0.12s ease-in-out;
 }
 
 .input:checked {
-  border-color: var(--color-success);
+  border-color: var(--color-primary);
 }
 
 .input:checked::before {
@@ -41,7 +41,7 @@
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--color-success);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -55,8 +55,8 @@
 }
 
 .label {
-  color: #253017;
+  color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
 }
