@@ -52,8 +52,11 @@
 .open .trigger {
   position: relative;
   z-index: 1;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  border-bottom-color: var(--color-disabled);
+  border-color: var(--color-disabled);
+  border-top-color: var(--color-border);
+  border-right-color: var(--color-border);
+  border-left-color: var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 .open .arrow {
@@ -62,13 +65,12 @@
 
 .options {
   position: absolute;
-  top: 100%;
+  top: 0;
   right: 0;
   left: 0;
-  padding: 6px 0 5px;
+  padding: calc(var(--space-5xl) + 5px) 0 5px;
   border: 1px solid var(--color-border);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-radius: var(--radius-lg);
   background-color: var(--color-bg-secondary);
   list-style: none;
 }
