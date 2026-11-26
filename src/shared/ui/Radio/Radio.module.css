@@ -13,8 +13,8 @@
   flex-shrink: 0;
   display: grid;
   place-content: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   margin: 0;
   border: 1.5px solid var(--color-border);
   border-radius: 50%;
@@ -24,8 +24,8 @@
 
 .input::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background-color: var(--color-primary);
   transform: scale(0);
