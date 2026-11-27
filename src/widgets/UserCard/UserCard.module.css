@@ -1,0 +1,53 @@
+.card {
+  box-sizing: border-box;
+  width: 324px;
+  height: 368px;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  display: flex;
+  flex-direction: column;
+}
+
+.userBlock {
+  position: relative;
+}
+
+.likeButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.teachSection {
+  margin-top: var(--space-xl);
+}
+
+.learnSection {
+  margin-top: var(--space-md);
+}
+
+.sectionTitle {
+  font-family: var(--font-family-main);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: var(--space-xl);
+}
+
+.footer button {
+  width: 100%;
+}

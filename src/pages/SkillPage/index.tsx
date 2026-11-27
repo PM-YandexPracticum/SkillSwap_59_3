@@ -1,10 +1,10 @@
-// TODO: реализовать страницу SkillPage
+
+import { SkillAuthor } from './ui/SkillAuthor';
 
 export default function SkillPage() {
   return (
     <main>
-      <h1>SkillPage</h1>
-      <p>Страница в разработке</p>
+      <SkillAuthor />
     </main>
-  )
+  );
 }

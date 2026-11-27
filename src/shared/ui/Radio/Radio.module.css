@@ -1,0 +1,62 @@
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: fit-content;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.input {
+  appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  cursor: pointer;
+}
+
+.input::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-link);
+  transform: scale(0);
+  transition: transform 0.12s ease-in-out;
+}
+
+.input:checked {
+  border-color: var(--color-link);
+}
+
+.input:checked::before {
+  transform: scale(1);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radio:has(.input:disabled) {
+  cursor: not-allowed;
+}
+
+.label {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
