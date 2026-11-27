@@ -57,3 +57,8 @@
 .textarea::placeholder {
   color: var(--color-text-secondary);
 }
+
+/* === Подсветка рамки при фокусе === */
+.textareaWrapper:focus-within {
+  border-color: var(--color-primary);
+}
