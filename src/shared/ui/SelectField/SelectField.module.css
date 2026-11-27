@@ -52,7 +52,9 @@
 .open .trigger {
   position: relative;
   z-index: 1;
-  border-color: var(--color-disabled);
+  border-color: transparent;
+  border-bottom-color: var(--color-disabled);
+  background-color: transparent;
   border-radius: var(--radius-lg);
 }
 
