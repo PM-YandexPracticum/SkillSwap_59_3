@@ -1,55 +1,60 @@
-import { useState } from 'react';
-import eyeIcon from './eye.svg';
-import styles from './PasswordInput.module.css';
+import { forwardRef, useId, useState } from 'react'
+import type { InputHTMLAttributes } from 'react'
+import eyeIcon from './eye.svg'
+import styles from './PasswordInput.module.css'
 
-interface PasswordInputProps {
-  label: string;
-  placeholder: string;
-  name: string;
-  error?: string;
+type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+  label: string
+  error?: string
 }
 
-const PasswordInput = ({
-  label,
-  placeholder,
-  name,
-  error,
-}: PasswordInputProps) => {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
+  ({ label, placeholder, name, error, id, disabled, ...inputProps }, ref) => {
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+    const generatedId = useId()
+    const inputId = id ?? generatedId
+    const errorId = `${inputId}-error`
 
-  return (
-    <div className={styles.wrapper}>
-      <label className={styles.label} htmlFor={name}>
-        {label}
-      </label>
+    return (
+      <div className={styles.wrapper}>
+        <label className={styles.label} htmlFor={inputId}>
+          {label}
+        </label>
 
-      <div className={styles.inputWrapper}>
-        <input
-          className={`${styles.input} ${error ? styles.inputError : ''}`}
-          id={name}
-          name={name}
-          type={isPasswordVisible ? 'text' : 'password'}
-          placeholder={placeholder}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${name}-error` : undefined}
-        />
+        <div className={styles.inputWrapper}>
+          <input
+            {...inputProps}
+            ref={ref}
+            className={`${styles.input} ${error ? styles.inputError : ''}`}
+            id={inputId}
+            name={name}
+            type={isPasswordVisible ? 'text' : 'password'}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+          />
 
-        <button
-          className={styles.toggleButton}
-          type="button"
-          onClick={() => setIsPasswordVisible((visible) => !visible)}
-          aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
-        >
-          <img src={eyeIcon} alt="" />
-        </button>
+          <button
+            className={styles.toggleButton}
+            type="button"
+            disabled={disabled}
+            onClick={() => setIsPasswordVisible((visible) => !visible)}
+            aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
+          >
+            <img src={eyeIcon} alt="" />
+          </button>
+        </div>
+        {error && (
+          <span id={errorId} className={styles.error}>
+            {error}
+          </span>
+        )}
       </div>
-      {error && (
-        <span id={`${name}-error`} className={styles.error}>
-          {error}
-        </span>
-      )}
-    </div>
-  );
-};
+    )
+  },
+)
 
-export default PasswordInput;
+PasswordInput.displayName = 'PasswordInput'
+
+export default PasswordInput
