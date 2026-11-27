@@ -55,8 +55,8 @@
   border-color: transparent;
   border-bottom-color: var(--color-disabled);
   background-color: transparent;
-  border-radius: var(--radius-lg);
 }
+
 
 .open .arrow {
   transform: rotate(180deg);
@@ -67,6 +67,7 @@
   top: 0;
   right: 0;
   left: 0;
+  margin: 0;
   padding: calc(var(--space-5xl) + 5px) 0 5px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
