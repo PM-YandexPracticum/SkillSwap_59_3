@@ -4,7 +4,7 @@
   gap: var(--space-xl);
   box-sizing: border-box;
   width: 100%;
-  max-width: 360px;
+  max-width: 324px;
   padding: var(--space-2xl);
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-secondary);
@@ -20,7 +20,7 @@
 .heading {
   margin: 0;
    font-family: var(--font-sans);
-  font-size: var(--space-lg);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   line-height: 24px;
   letter-spacing: 0.02em;

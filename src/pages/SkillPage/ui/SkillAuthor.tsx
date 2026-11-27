@@ -92,7 +92,6 @@ export function SkillAuthor({
       <UserInfo name={name} city={city} age={age} photo={photo} />
 
       <section className={styles.section}>
-        <h3 className={styles.heading}></h3>
         <p className={styles.about}>{about}</p>
       </section>
 
