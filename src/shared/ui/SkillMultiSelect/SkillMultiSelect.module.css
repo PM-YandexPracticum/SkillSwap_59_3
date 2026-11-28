@@ -1,0 +1,124 @@
+.root {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+}
+
+.label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.2;
+}
+
+.open {
+  z-index: 20;
+}
+
+.control {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  height: var(--space-5xl);
+  padding: 0 calc(var(--space-xl) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+  text-align: left;
+}
+
+.value,
+.placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-text-secondary);
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+.open .trigger {
+  border-bottom-color: transparent;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.open .arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-height: 304px;
+  overflow-y: auto;
+  padding: var(--space-sm) 0;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+}
+
+.dropdown::-webkit-scrollbar {
+  width: var(--space-xs);
+}
+
+.dropdown::-webkit-scrollbar-track {
+  margin: var(--space-sm) 0;
+  background: transparent;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-md);
+  background-color: var(--color-disabled);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 calc(var(--space-xl) - 1px);
+}
+
+.option:hover {
+  background-color: var(--color-bg);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.disabled .trigger {
+  color: var(--color-text-secondary);
+  background-color: var(--color-disabled);
+  cursor: not-allowed;
+}
