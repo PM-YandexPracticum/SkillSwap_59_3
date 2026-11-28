@@ -1,0 +1,39 @@
+.sidebar {
+  background-color: var(--color-bg-secondary);
+  padding: var( --space-4xl);
+  border-radius: 24px;
+  min-height: 752px;
+  max-width: 324px;
+
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var( --space-sm)
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
+  border-radius: var(--radius-lg);
+}
+
+.link svg {
+  flex-shrink: 0;
+}
+
+.link:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.active {
+  background-color: var( --color-notification-hover);
+}
+
+.active:hover {
+  background-color: var(--color-primary-hover);
+}
