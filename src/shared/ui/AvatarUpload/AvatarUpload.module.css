@@ -16,7 +16,6 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 1.5px solid var(--color-text);
   overflow: hidden;
   background-color: var(--color-bg-secondary);
 }
