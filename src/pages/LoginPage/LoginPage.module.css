@@ -1,0 +1,149 @@
+
+.page {
+  min-height: 100vh;
+  padding: 36px;
+  box-sizing: border-box;
+  background: var(--color-bg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.content {
+  max-width: 1136px;
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: 29px;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.formPanel,
+.messagePanel {
+  min-width: 0;
+  height: 692px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+}
+
+/* Левая панель */
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 113px 60px;
+}
+
+/* Кнопки Google и Apple */
+
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.socialButtons :global(button) {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+}
+
+.socialButtons :global(button svg) {
+  flex-shrink: 0;
+}
+
+/* Разделитель */
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 24px 0;
+  font-size: var(--font-size-base);
+}
+
+.separator::before,
+.separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-disabled);
+}
+
+/* Поля формы */
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formFields label {
+  font-size: var(--font-size-base);
+}
+
+.formFields :global(input) {
+  width: 100%;
+  height: 48px;
+  font-size: var(--font-size-base);
+}
+
+/* Кнопка входа */
+
+.loginForm > :global(button) {
+  width: 100%;
+  height: 48px;
+  margin-top: 32px;
+  font-size: var(--font-size-base);
+}
+
+/* Регистрация */
+
+.registerText {
+  margin-top: 12px;
+  text-align: center;
+  font-size: var(--font-size-base);
+}
+
+.registerText :global(a) {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-link);
+}
+
+/* Правая панель с изображением */
+.messagePanel {
+  display: flex;
+  justify-content: center;
+  padding: 132px 0;
+}
+
+.messagePanel :global(p) {
+  max-width: 436px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: var(--space-md);
+}
