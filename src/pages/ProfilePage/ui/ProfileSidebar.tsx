@@ -8,7 +8,7 @@ export function ProfileSidebar() {
   const menuItems = [
     { title: 'Заявки', path: '/profile/applications', icon: 'mail' },
     { title: 'Мои обмены', path: '/profile/exchanges', icon: 'message' },
-    { title: 'Избранное', path: '/profile/favorites', icon: 'heart' },
+    { title: 'Избранное', path: ROUTES.FAVORITES, icon: 'heart' },
     { title: 'Мои навыки', path: '/profile/skills', icon: 'bulb' },
     { title: 'Личные данные', path: ROUTES.PROFILE, icon: 'user' },
   ] as const

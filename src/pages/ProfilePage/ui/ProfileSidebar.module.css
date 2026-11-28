@@ -27,7 +27,7 @@
 }
 
 .link:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-notification-hover);
 }
 
 .active {
@@ -35,5 +35,5 @@
 }
 
 .active:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-notification-hover);
 }
