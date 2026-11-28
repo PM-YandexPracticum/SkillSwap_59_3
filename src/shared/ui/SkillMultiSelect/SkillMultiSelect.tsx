@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FocusEvent } from 'react'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import styles from './SkillMultiSelect.module.css'
 
@@ -94,14 +94,19 @@ export function SkillMultiSelect({
     onChange?.(next)
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === 'Tab') setOpen(false)
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    const next = event.relatedTarget
+
+    if (!(next instanceof Node) || !event.currentTarget.contains(next)) {
+      setOpen(false)
+    }
   }
 
   return (
     <div
       ref={rootRef}
       className={`${styles.root} ${open ? styles.open : ''} ${disabled ? styles.disabled : ''}`.trim()}
+      onBlur={handleBlur}
     >
       <label id={labelId} className={styles.label} htmlFor={fieldId}>
         {label}
@@ -126,7 +131,6 @@ export function SkillMultiSelect({
           aria-controls={open ? listId : undefined}
           aria-haspopup="true"
           onClick={() => setOpen((current) => !current)}
-          onKeyDown={handleKeyDown}
         >
           <span
             id={`${fieldId}-value`}
