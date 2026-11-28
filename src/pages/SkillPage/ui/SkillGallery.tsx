@@ -20,6 +20,14 @@ export const SkillGallery = ({ photos }: SkillGalleryProps) => {
 
   const currentIndex = Math.min(activePhotoIndex, photos.length - 1)
 
+  const thumbnailPhotos = photos
+    .map((photo, index) => ({ photo, index }))
+    .filter(({ index }) => index !== currentIndex)
+
+  const visibleThumbnailPhotos = thumbnailPhotos.slice(0, 3)
+
+  const hiddenPhotosCount = thumbnailPhotos.length - visibleThumbnailPhotos.length
+
   const handlePrev = () => {
     setActivePhotoIndex((prev) => (prev - 1 + photos.length) % photos.length)
   }
@@ -73,20 +81,19 @@ export const SkillGallery = ({ photos }: SkillGalleryProps) => {
       </div>
 
       <div className={styles.thumbnails}>
-        {photos.slice(0, 3).map((photo, index) => (
+        {visibleThumbnailPhotos.map(({ photo, index }, thumbnailIndex) => (
           <button
             key={photo.id}
             type="button"
             className={styles.thumbnail}
             onClick={() => setActivePhotoIndex(index)}
             aria-label={`Показать фото: ${photo.alt}`}
-            aria-pressed={currentIndex === index}
           >
             <img src={photo.src} alt="" className={styles.thumbnailImg} />
 
-            {index === 2 && photos.length > 3 && (
+            {thumbnailIndex === visibleThumbnailPhotos.length - 1 && hiddenPhotosCount > 0 && (
               <div className={styles.overlay} aria-hidden="true">
-                +{photos.length - 3}
+                +{hiddenPhotosCount}
               </div>
             )}
           </button>
