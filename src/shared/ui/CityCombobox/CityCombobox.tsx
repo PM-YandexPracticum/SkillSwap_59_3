@@ -89,7 +89,10 @@ export function CityCombobox({
   )
 
   return (
-    <div className={styles.wrapper} ref={wrapperRef}>
+    <div
+      className={`${styles.wrapper} ${isOpen ? styles.wrapperOpen : ''}`}
+      ref={wrapperRef}
+    >
       {/* Связка label и input: клик по подписи ставит курсор в поле */}
       <label className={styles.label} htmlFor={inputId}>
         {label}
