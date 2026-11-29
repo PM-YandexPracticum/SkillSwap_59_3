@@ -12,6 +12,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
+const RegistrationPage = lazy(() => import('@/pages/RegistrationPage')) // добавили в рамках задачи #36
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 function HeaderLayout() {
@@ -47,7 +48,7 @@ export function AppRouter() {
 
           <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          <Route path={ROUTES.REGISTER} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegistrationPage />} /> {/* ← заменили LoginPage на RegistrationPage в рамках задачи #36 */}
         </Routes>
       </Suspense>
     </BrowserRouter>
