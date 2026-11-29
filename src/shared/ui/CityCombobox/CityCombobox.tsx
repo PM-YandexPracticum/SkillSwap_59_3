@@ -6,6 +6,7 @@ import styles from './CityCombobox.module.css'
 const CITIES = ['Санкт-Петербург', 'Самара', 'Саратов', 'Москва', 'Казань', 'Екатеринбург', 'Нижний Новгород']
 
 interface CityComboboxProps {
+  cities?: readonly string[]
   /** Подпись над полем. По умолчанию "Город". */
   label?: string
   /** Текст-заглушка, когда поле пустое. */
@@ -29,6 +30,7 @@ interface CityComboboxProps {
  * исключён из цепочки табуляции (tabIndex={-1}), крестик тоже.
  */
 export function CityCombobox({
+  cities = CITIES,
   label = 'Город',
   placeholder = 'Не указан',
   value,
@@ -82,7 +84,7 @@ export function CityCombobox({
   }
 
   // Фильтрация без учёта регистра: "са" → Санкт-Петербург, Самара, Саратов.
-  const filteredCities = CITIES.filter(city =>
+  const filteredCities = cities.filter(city =>
     city.toLowerCase().includes(inputValue.toLowerCase())
   )
 
