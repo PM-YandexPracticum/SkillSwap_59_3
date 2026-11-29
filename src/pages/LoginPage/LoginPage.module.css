@@ -32,7 +32,7 @@
 .panels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--space-2xl);
 }
 
 .formPanel,
@@ -57,7 +57,7 @@
 .socialButtons {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-lg);
 }
 
 .socialButtons :global(button) {
@@ -76,8 +76,8 @@
 .separator {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: 24px 0;
+  gap: var(--space-xs);
+  margin: var(--space-2xl) 0;
   font-size: var(--font-size-base);
 }
 
@@ -94,7 +94,7 @@
 .formFields {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-lg);
 }
 
 .formFields label {
@@ -112,14 +112,14 @@
 .loginForm > :global(button) {
   width: 100%;
   height: 48px;
-  margin-top: 32px;
+  margin-top: var(--space-3xl);
   font-size: var(--font-size-base);
 }
 
 /* Регистрация */
 
 .registerText {
-  margin-top: 12px;
+  margin-top: var(--space-md);
   text-align: center;
   font-size: var(--font-size-base);
 }
