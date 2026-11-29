@@ -1,0 +1,9 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5xl) var(--space-lg);
+}
+
+.page > div {
+  max-width: 100%;
+}
