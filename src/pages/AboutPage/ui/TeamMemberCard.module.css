@@ -1,0 +1,40 @@
+.team-card {
+  display: grid;
+  gap: var(--space-2xl);
+  max-width: 672px;
+  padding: var(--space-4xl) var(--space-3xl);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+}
+
+.team-card__header {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.team-card__avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+
+.team-card__about {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.team-card__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.team-card__github-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  text-decoration: underline;
+}

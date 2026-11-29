@@ -13,6 +13,7 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
 
 function HeaderLayout() {
   return (
@@ -36,6 +37,7 @@ export function AppRouter() {
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
+            <Route path={ROUTES.ABOUT} element={<AboutPage />}/>
 
             {/* Добавим, когда подключим страницы:
             <Route path="/about" element={<AboutPage />} />
