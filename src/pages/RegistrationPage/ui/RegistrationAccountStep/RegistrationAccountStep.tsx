@@ -87,7 +87,7 @@ export function RegistrationAccountStep() {
             </Button>
 
             <p className={styles.loginLink}>
-              Уже есть аккаунт? <a href="/login">Войти</a>
+              <a href="/login">Уже есть аккаунт? Войти</a>
             </p>
           </div>
         </div>
