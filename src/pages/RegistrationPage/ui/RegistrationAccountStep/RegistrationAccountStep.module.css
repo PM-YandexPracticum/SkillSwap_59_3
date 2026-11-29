@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Страница регистрации — Шаг 1 (Аккаунт)
+   Базовый фрейм макета Figma: 1440 x 1024
+   Используем CSS-переменные из src/app/styles/global.css
+   ========================================================================== */
+
+/* === Общая обёртка страницы === */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-bg);
+  font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   ШАПКА (1440 x 84)
+   В макете элементы шапки выровнены по нижнему краю (y = 84px), а не по центру:
+   - Логотип (159 x 40): отступ сверху 40px, снизу 4px -> 40 + 40 + 4 = 84px
+   - Кнопка «Закрыть» (147 x 48): отступ сверху 36px, снизу 0px -> 36 + 48 = 84px
+   ========================================================================== */
+.header {
+  width: 100%;
+  max-width: 1440px;
+  height: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: var(--space-3xl) var(--space-3xl) 0 var(--space-3xl); /* 36px сверху и по бокам */
+}
+
+/* Точечная подгонка shared/ui/Logo под параметры шапки регистрации */
+.header > *:first-child {
+  margin-bottom: var(--space-xs); /* 4px от низа шапки для соблюдения top: 40px */
+  gap: var(--space-md); /* 12px между иконкой 40x40 и текстом */
+  line-height: 28px; /* В Logo.module.css стоит line-height: 1, в макете высота текста 107x28 */
+  letter-spacing: -0.011em;
+}
+
+/* Точечная подгонка shared/ui/RemovableChip (используется как кнопка «Закрыть») */
+.header > *:last-child {
+  width: 147px;
+  height: var(--space-5xl); /* 48px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm); /* 8px между текстом и крестиком */
+  padding: var(--space-md) var(--space-2xl); /* 12px 24px */
+}
+
+/* В RemovableChip.module.css стоит line-height: 1; ставим 24px как в макете (67x24) */
+.header > *:last-child span {
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* Убираем искусственный сдвиг transform: translateY(2px) из RemovableChip.module.css */
+.header > *:last-child button {
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+
+/* ==========================================================================
+   ИНДИКАТОР ШАГОВ
+   Позиция по макету: top: 84px, height: 44px, отступ до карточек контента: 32px
+   ========================================================================== */
+.stepIndicatorWrapper {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-3xl); /* 32px -> итого top контента: 84 + 44 + 32 = 160px */
+}
+
+/* ==========================================================================
+   ОСНОВНОЙ КОНТЕНТ: ДВЕ КОЛОНКИ (1136 x 692, gap: 24px)
+   ========================================================================== */
+.content {
+  width: 100%;
+  max-width: 1136px;
+  display: flex;
+  gap: var(--space-2xl); /* 24px */
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   ЛЕВАЯ КОЛОНКА — КАРТОЧКА ФОРМЫ (556 x 692)
+   Контент карточки разделён на два блока (.form и .buttonsBlock) с зазором 32px.
+   Общая высота контента: 369px (.form) + 32px (gap) + 84px (.buttonsBlock) = 485px.
+   justify-content: center даёт точные 103.5px сверху и снизу ((692 - 485) / 2).
+   ========================================================================== */
+.formCard {
+  width: 556px;
+  height: 692px;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3xl); /* 32px между блоком полей и блоком кнопки «Далее» */
+}
+
+/* Внутренний блок полей формы: соцсети + разделитель «или» + инпуты (436 x 369) */
+.form {
+  width: 436px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl); /* 24px */
+}
+
+/* Кнопки соцсетей Google / Apple (436 x 112, gap: 16px) */
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg); /* 16px */
+}
+
+/* Переопределяем обводку и высоту текста shared/ui/Button (.outline) под макет */
+.socialButtons button {
+  height: var(--space-5xl); /* 48px */
+  padding: var(--space-md) var(--space-xl); /* 12px 20px */
+  gap: var(--space-md); /* 12px между иконкой и текстом */
+  border-radius: var(--radius-lg);
+  border-color: var(--color-border); /* #69735D вместо зелёного --color-primary */
+  font-size: var(--font-size-base); /* 16px вместо --font-size-sm из Button.module.css */
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* Разделитель «или» (436 x 24, gap: 4px) */
+.divider {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs); /* 4px */
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-disabled); /* #E4E8DF */
+}
+
+/* Группа инпутов Email и Пароль (436 x 185, gap: 16px) */
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg); /* 16px */
+}
+
+/* В Input.module.css и PasswordInput.module.css не задан line-height у label:
+   ставим 24px, чтобы высота блока Email составила ровно 76px (24 + 4 + 48) */
+.inputs label {
+  line-height: 24px;
+  margin-bottom: var(--space-xs); /* 4px */
+  letter-spacing: 0.02em;
+}
+
+/* Сохраняем серую рамку инпута при фокусе (в shared/ui/Input она зелёная) */
+.form input:focus,
+.form button:focus {
+  border-color: var(--color-border);
+  outline: none;
+}
+
+/* Подсказка под полем пароля:
+   В макете зазор от инпута до подсказки 4px, а высота строки подсказки 13px
+   (итого блок пароля: 24 + 4 + 48 + 4 + 13 = 93px).
+   Компенсируем gap: 16px родителя .inputs отрицательным margin-top: -12px */
+.hint {
+  height: 13px;
+  margin: -12px 0 0;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* Скрываем текст визуально без удаления из потока, чтобы форма не прыгала при вводе */
+.hintHidden {
+  visibility: hidden;
+}
+
+/* Блок кнопки «Далее» и ссылки «Уже есть аккаунт? Войти» (436 x 84, gap: 12px) */
+.buttonsBlock {
+  width: 436px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md); /* 12px по макету */
+}
+
+/* Переопределяем shared/ui/Button (.filled) под параметры кнопки «Далее» (436 x 48) */
+.buttonsBlock button {
+  height: var(--space-5xl); /* 48px */
+  padding: var(--space-md) var(--space-2xl); /* 12px 24px */
+  gap: var(--space-sm); /* 8px */
+  border: none; /* Убираем border: 1px из Button.module.css */
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary); /* #ABD27A */
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base); /* 16px */
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* Ссылка «Уже есть аккаунт? Войти» (195 x 24) */
+.loginLink {
+  margin: 0;
+  height: 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.loginLink a {
+  color: var(--color-link); /* #508826 */
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   ПРАВАЯ КОЛОНКА — КАРТОЧКА С ИЛЛЮСТРАЦИЕЙ (556 x 692)
+   Компонент shared/ui/IllustratedMessage рассчитан на модалки (460 x 480),
+   поэтому здесь локально приводим его размеры и отступы к макету страницы:
+   132px сверху -> 300px картинка -> 40px зазор -> 88px текст -> 132px снизу.
+   ========================================================================== */
+.illustrationCard {
+  width: 556px;
+  height: 692px;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 132px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Переопределяем ширину (460px -> 436px) и min-height (480px -> auto) контейнера IllustratedMessage */
+.illustrationCard > div {
+  width: 436px;
+  min-height: auto;
+}
+
+/* В IllustratedMessage.module.css размер картинки 460x304; по макету здесь 300x300 */
+.illustrationCard img {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+}
+
+/* В IllustratedMessage.module.css отступ сверху у заголовка задан через --space-4xl,
+   фиксируем точные 40px (28px высота строки) */
+.illustrationCard h2 {
+  margin: var(--space-4xl) 0 0 0; /* 40px */
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-2xl); /* 24px */
+  line-height: 28px;
+  letter-spacing: -0.011em;
+}
+
+/* В IllustratedMessage.module.css отступ у описания --space-xs (4px); по макету здесь 12px */
+.illustrationCard p {
+  margin: var(--space-md) 0 0 0; /* 12px */
+  font-family: var(--font-family-main);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base); /* 16px */
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
