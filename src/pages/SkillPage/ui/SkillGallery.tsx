@@ -20,13 +20,19 @@ export const SkillGallery = ({ photos }: SkillGalleryProps) => {
 
   const currentIndex = Math.min(activePhotoIndex, photos.length - 1)
 
-  const thumbnailPhotos = photos
-    .map((photo, index) => ({ photo, index }))
-    .filter(({ index }) => index !== currentIndex)
+  const visibleThumbnailPhotos = Array.from(
+    { length: Math.min(3, photos.length - 1) },
+    (_, index) => {
+      const photoIndex = (currentIndex + index + 1) % photos.length
 
-  const visibleThumbnailPhotos = thumbnailPhotos.slice(0, 3)
+      return {
+        photo: photos[photoIndex],
+        index: photoIndex,
+      }
+    },
+  )
 
-  const hiddenPhotosCount = thumbnailPhotos.length - visibleThumbnailPhotos.length
+  const hiddenPhotosCount = photos.length - 1 - visibleThumbnailPhotos.length
 
   const handlePrev = () => {
     setActivePhotoIndex((prev) => (prev - 1 + photos.length) % photos.length)
