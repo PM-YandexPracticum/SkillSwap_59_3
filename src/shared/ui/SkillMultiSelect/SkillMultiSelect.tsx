@@ -97,7 +97,7 @@ export function SkillMultiSelect({
   function handleBlur(event: FocusEvent<HTMLDivElement>) {
     const next = event.relatedTarget
 
-    if (!(next instanceof Node) || !event.currentTarget.contains(next)) {
+    if (next instanceof Node && !event.currentTarget.contains(next)) {
       setOpen(false)
     }
   }
