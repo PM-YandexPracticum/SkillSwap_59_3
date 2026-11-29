@@ -6,11 +6,13 @@
   gap: var(--space-xs);
   width: 100%;
   min-width: 0;
+  max-width: 100%;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   line-height: 24px;
 }
+
 
 .label {
   font-size: var(--font-size-base);
@@ -28,9 +30,14 @@
   z-index: 20;
 }
 
+.open .control {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+
 .control {
   position: relative;
-  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-secondary);
@@ -49,10 +56,18 @@
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-secondary);
   text-align: left;
+  overflow: hidden;
+}
+
+.open .trigger {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .value,
 .placeholder {
+  flex: 1 1 0;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -66,24 +81,33 @@
   flex-shrink: 0;
 }
 
-.open .trigger::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 -1px 0 var(--color-disabled);
-  pointer-events: none;
-}
-
 .open .arrow {
   transform: rotate(180deg);
 }
 
+.open .control::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-bottom: 1px solid var(--color-disabled);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  pointer-events: none;
+}
+
 .dropdown {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: -1px;
+  right: -1px;
+  z-index: 30;
   max-height: 304px;
   overflow-y: auto;
   padding: var(--space-sm) 0;
   background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .dropdown::-webkit-scrollbar {
