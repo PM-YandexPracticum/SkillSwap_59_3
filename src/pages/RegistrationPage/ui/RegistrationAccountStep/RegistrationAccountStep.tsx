@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Logo } from '@/shared/ui/Logo'
 import { Button } from '@/shared/ui/Button'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
@@ -12,6 +13,8 @@ import googleIcon from './google.svg'
 import appleIcon from './apple.svg'
 
 export function RegistrationAccountStep() {
+  const [password, setPassword] = useState('')
+
   return (
     <div className={styles.page}>
       {/* === Шапка === */}
@@ -64,9 +67,14 @@ export function RegistrationAccountStep() {
                 label="Пароль"
                 placeholder="Придумайте надёжный пароль"
                 name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
               />
 
-              <p className={styles.hint}>
+              <p
+                className={`${styles.hint} ${password.length === 0 ? styles.hintHidden : ''}`}
+                aria-hidden={password.length === 0}
+              >
                 Пароль должен содержать не менее 8 знаков
               </p>
             </div>
@@ -79,7 +87,7 @@ export function RegistrationAccountStep() {
             </Button>
 
             <p className={styles.loginLink}>
-              <a href="/login">Уже есть аккаунт? Войти</a>
+              Уже есть аккаунт? <a href="/login">Войти</a>
             </p>
           </div>
         </div>

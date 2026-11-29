@@ -180,13 +180,19 @@
    (итого блок пароля: 24 + 4 + 48 + 4 + 13 = 93px).
    Компенсируем gap: 16px родителя .inputs отрицательным margin-top: -12px */
 .hint {
+  height: 13px;
   margin: -12px 0 0;
   font-family: var(--font-sans);
   font-weight: var(--font-weight-regular);
   font-size: 12px;
-  line-height: 13px;
+  line-height: 16px;
   letter-spacing: 0.02em;
   color: var(--color-text);
+}
+
+/* Скрываем текст визуально без удаления из потока, чтобы форма не прыгала при вводе */
+.hintHidden {
+  visibility: hidden;
 }
 
 /* Блок кнопки «Далее» и ссылки «Уже есть аккаунт? Войти» (436 x 84, gap: 12px) */
