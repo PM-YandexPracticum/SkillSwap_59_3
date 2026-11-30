@@ -1,0 +1,33 @@
+.page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2xl);
+  padding-bottom: 60px;
+}
+
+.filters {
+  margin-top: var(--space-xl);
+}
+
+.content {
+  margin-top: var(--space-2xl);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.011em;
+  color: var(--color-text);
+}
+
+.grid {
+  margin-top: var(--space-3xl);
+  display: grid;
+  grid-template-columns: repeat(3, 324px);
+  gap: var(--space-2xl);
+  justify-content: start;
+}
