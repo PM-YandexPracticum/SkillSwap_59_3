@@ -1,6 +1,6 @@
 import { Radio } from '@/shared/ui/Radio'
 import { Checkbox } from '@/shared/ui/Checkbox'
-import { mockSkillData } from './model/mockSkillData'
+import { mockSkillData } from '../../entities/skill/model/mockSkillData'
 import { SkillFilters } from './ui/SkillFilters'
 import styles from './FiltersBar.module.css'
 

@@ -1,0 +1,62 @@
+.skill-categories-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.skill-categories-list__category {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.skill-categories-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #253017;
+}
+
+.skill-categories-list__icon--business { background-color: var(--color-category-business); }
+.skill-categories-list__icon--creativity { background-color: var(--color-category-creative); }
+.skill-categories-list__icon--languages { background-color: var(--color-category-languages); }
+.skill-categories-list__icon--education { background-color: var(--color-category-education); }
+.skill-categories-list__icon--health { background-color: var(--color-category-health); }
+.skill-categories-list__icon--home { background-color: var(--color-category-home); }
+
+.skill-categories-list__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.skill-categories-list__title {
+  margin: 0;
+}
+
+.skill-categories-list__subcategories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-categories-list__subcategory-link,
+.skill-categories-list__subcategory-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
