@@ -76,7 +76,7 @@
   padding: var(--space-4xl) var(--space-2xl);
 }
 
-.messagePanel :global(p) {
+.messagePanel p {
   max-width: 436px;
   margin-right: auto;
   margin-left: auto;
