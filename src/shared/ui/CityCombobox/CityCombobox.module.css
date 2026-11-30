@@ -6,6 +6,9 @@
   position: relative;
   width: 436px;
   font-family: var(--font-sans);
+}
+
+.wrapperOpen {
   z-index: 50;
 }
 
