@@ -6,7 +6,7 @@ import styles from './Footer.module.css'
 const groups = [
   [
     { label: 'О проекте', to: '/about' },
-    { label: 'Все навыки', to: ROUTES.HOME },
+    { label: 'Все навыки', to: ROUTES.ALL_SKILLS },
   ],
   [
     { label: 'Контакты', to: '/contacts' },

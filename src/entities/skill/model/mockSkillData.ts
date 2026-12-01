@@ -65,6 +65,18 @@ export const mockSkillData: { categories: SkillCategory[] } = {
       ],
     },
     {
+      id: 'home',
+      name: 'Дом и уют',
+      subcategories: [
+        { id: 'cleaning', name: 'Уборка и организация' },
+        { id: 'home-finance', name: 'Домашние финансы' },
+        { id: 'cooking', name: 'Приготовление еды' },
+        { id: 'houseplants', name: 'Домашние растения' },
+        { id: 'repairs', name: 'Ремонт' },
+        { id: 'storage', name: 'Хранение вещей' },
+      ],
+    },
+    {
       id: 'health',
       name: 'Здоровье и лайфстайл',
       subcategories: [
@@ -75,18 +87,6 @@ export const mockSkillData: { categories: SkillCategory[] } = {
         { id: 'fitness', name: 'Физические тренировки' },
         { id: 'sleep', name: 'Сон и восстановление' },
         { id: 'work-life-balance', name: 'Баланс жизни и работы' },
-      ],
-    },
-    {
-      id: 'home',
-      name: 'Дом и уют',
-      subcategories: [
-        { id: 'cleaning', name: 'Уборка и организация' },
-        { id: 'home-finance', name: 'Домашние финансы' },
-        { id: 'cooking', name: 'Приготовление еды' },
-        { id: 'houseplants', name: 'Домашние растения' },
-        { id: 'repairs', name: 'Ремонт' },
-        { id: 'storage', name: 'Хранение вещей' },
       ],
     },
   ],

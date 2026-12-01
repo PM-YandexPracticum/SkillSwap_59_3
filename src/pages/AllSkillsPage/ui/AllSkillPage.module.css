@@ -1,0 +1,17 @@
+.all-skills-page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 30px;
+  padding-bottom: 60px;
+}
+
+.all-skills-page__container {
+  max-width: 1136px;
+  width: 100%;
+  padding: 60px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+}
+

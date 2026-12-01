@@ -16,6 +16,7 @@ const RegistrationPage = lazy(() => import('@/pages/RegistrationPage')) // до�
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AboutPage = lazy(() => import('@/pages/AboutPage'))
 const ServerErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
+const AllSkillsPage = lazy(() => import('@/pages/AllSkillsPage'))
 
 function HeaderLayout() {
   return (
@@ -36,6 +37,7 @@ export function AppRouter() {
         <Routes>
           <Route element={<HeaderLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
+            <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage/>}/>
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
