@@ -5,20 +5,21 @@ import styles from './AvatarUpload.module.css'
 import userIcon from './user-icon.svg'
 
 interface AvatarUploadProps {
+  value?: File | null
   onChange?: (file: File) => void
 }
 
-export function AvatarUpload({ onChange }: AvatarUploadProps) {
+export function AvatarUpload({ value, onChange }: AvatarUploadProps) {
+  const [localFile, setLocalFile] = useState<File | null>(null)
+  const file = value === undefined ? localFile : value
   const [preview, setPreview] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    return () => {
-      if (preview) {
-        URL.revokeObjectURL(preview)
-      }
-    }
-  }, [preview])
+    const url = file ? URL.createObjectURL(file) : null
+    setPreview(url)
+    return () => { if (url) URL.revokeObjectURL(url) }
+  }, [file])
 
   const handleClick = () => {
     fileInputRef.current?.click()
@@ -27,11 +28,9 @@ export function AvatarUpload({ onChange }: AvatarUploadProps) {
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
 
-    if (!file) return
+    if (!file || !file.type.startsWith('image/')) return
 
-    const imageUrl = URL.createObjectURL(file)
-
-    setPreview(imageUrl)
+    setLocalFile(file)
     onChange?.(file)
     event.target.value = ''
   }
