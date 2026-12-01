@@ -6,11 +6,10 @@ import { SelectField } from '@/shared/ui/SelectField/SelectField'
 import { CityCombobox } from '@/shared/ui/CityCombobox/CityCombobox'
 import { Textarea } from '@/shared/ui/Textarea/Textarea'
 import { AvatarUpload } from '@/shared/ui/AvatarUpload/AvatarUpload'
-import { Button, ButtonLink } from '@/shared/ui/Button'
+import { Button } from '@/shared/ui/Button'
 import { ProfileSidebar } from '@/pages/ProfilePage/ui/ProfileSidebar'
 
 import styles from './ProfilePage.module.css'
-import { Link } from 'react-router-dom'
 
 const genderOptions = [
   { value: 'female', label: 'Женский' },
@@ -93,8 +92,8 @@ export default function ProfilePage() {
                 onChange={(value) => updateField('gender', value)}
               />
             </div>
-            {/* Тестовый массив городов передан из компонента, при улучшении можно передать через пропс cities */}
 
+            {/* Тестовый массив городов передан из компонента, при улучшении можно передать через пропс cities */}
             <CityCombobox
               label="Город"
               placeholder="Выберите город"
