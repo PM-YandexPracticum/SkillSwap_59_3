@@ -15,12 +15,32 @@ export interface Skill {
 
 // ─── User ────────────────────────────────────────────────
 export interface User {
+  /** Уникальный ID пользователя */
   id: string
+  /** Имя */
   name: string
-  email: string
-  avatarUrl: string | null
+  /** Ссылка на фотографию: путь из public/ */
+  photo: string
+  /** Город */
+  city: string
+  /** Возраст */
+  age: number
+  /** Дата создания аккаунта (ISO 8601) — для сортировки */
   createdAt: string
+  /** Название навыка, которому пользователь может научить */
+  skillToTeach: string
+  /** ID подкатегорий из справочника навыков, которым хочет научиться */
+  skillsToLearn: string[]
+  /** Логин для имитации входа */
+  login: string
+  /** Пароль для имитации входа */
+  password: string
+  /** ID пользователей, которые лайкнули этого пользователя (для счетчика)*/
+  likedByUserIds: string[]
+  /** ID пользователей, которых лайкнул этот пользователь (основа «Избранного») */
+  likedUserIds: string[]
 }
+
 
 // ─── Request ─────────────────────────────────────────────
 export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done'
