@@ -1,0 +1,86 @@
+.step {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.header {
+  box-sizing: border-box;
+  height: 84px;
+  padding: 40px 36px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.indicator {
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2xl);
+  margin-top: var(--space-3xl);
+  padding: 0 36px;
+}
+
+.formCard,
+.infoCard {
+  box-sizing: border-box;
+  width: 556px;
+  min-height: 692px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  padding: 50px 60px;
+}
+
+.field {
+  margin-top: var(--space-lg);
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+.subcategories > div {
+  background-color: var(--color-bg);
+}
+
+.subcategories {
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  max-height: 40px;
+  overflow: hidden scroll;
+}
+
+.subcategories::-webkit-scrollbar {
+  width: var(--space-xs);
+}
+
+.subcategories::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-md);
+  background-color: var(--color-disabled);
+}
+
+.buttons {
+  margin-top: auto;
+  padding-top: var(--space-3xl);
+  display: flex;
+  gap: 20px;
+}
+
+.buttons > * {
+  flex: 1;
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
