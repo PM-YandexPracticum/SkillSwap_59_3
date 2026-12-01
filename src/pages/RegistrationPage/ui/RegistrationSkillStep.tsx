@@ -11,7 +11,7 @@ import { Textarea } from '@/shared/ui/Textarea'
 import { SkillImageUpload } from '@/shared/ui/SkillImageUpload'
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
-import { mockSkillData } from '@/widgets/FiltersBar/model/mockSkillData'
+import { mockSkillData } from '@/entities/skill/model/mockSkillData'
 import skillIllustration from './SkillStep.svg'
 import styles from './RegistrationSkillStep.module.css'
 

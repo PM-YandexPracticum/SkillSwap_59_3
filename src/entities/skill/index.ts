@@ -1,4 +1,4 @@
-export { SkillTag } from './ui';
-export type { SkillTagProps } from './ui';
+export { SkillTag, SkillGallery, SkillDetails } from './ui'
+export type { SkillTagProps, Photo, SkillGalleryProps, SkillDetailsProps } from './ui'
 
-export type { Skill, SkillType } from './model/types';
+export type { Skill, SkillType } from './model/types'

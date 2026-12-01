@@ -12,8 +12,11 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
+const RegistrationPage = lazy(() => import('@/pages/RegistrationPage')) // добавили в рамках задачи #36
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
 const ServerErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
+const AllSkillsPage = lazy(() => import('@/pages/AllSkillsPage'))
 
 function HeaderLayout() {
   return (
@@ -34,13 +37,11 @@ export function AppRouter() {
         <Routes>
           <Route element={<HeaderLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
+            <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage/>}/>
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
-
-            {/* Добавим, когда подключим страницу:
             <Route path="/about" element={<AboutPage />} />
-            */}
             <Route path="/500" element={<ServerErrorPage />} />
 
             <Route path="*" element={<NotFoundPage />} />
@@ -48,7 +49,7 @@ export function AppRouter() {
 
           <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          <Route path={ROUTES.REGISTER} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegistrationPage />} /> {/* ← заменили LoginPage на RegistrationPage в рамках задачи #36 */}
         </Routes>
       </Suspense>
     </BrowserRouter>

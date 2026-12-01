@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
-import type { SkillCategory } from '../model/mockSkillData'
+import type { SkillCategory } from '../../../entities/skill/model/mockSkillData'
 
 import styles from './SkillFilters.module.css'
 

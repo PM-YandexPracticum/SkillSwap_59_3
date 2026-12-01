@@ -1,4 +1,1 @@
-import { RegistrationSkillStep } from './ui/RegistrationSkillStep'
-
-export default RegistrationSkillStep
-export { RegistrationSkillStep }
+export { default } from './RegistrationPage'
