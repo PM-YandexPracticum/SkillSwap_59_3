@@ -1,0 +1,90 @@
+/* === Общая страница === */
+.page {
+  display: flex;
+  gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 36px;
+  font-family: var(--font-sans);
+  align-items: flex-start;
+}
+
+/* === Контент === */
+.content {
+  flex: 1;
+  max-width: 1136px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Секция === */
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Заголовок и кнопка */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px; /* отступ от заголовка до карточек */
+}
+
+/* Заголовки секций */
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.011em;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* === Кнопка «Смотреть все» === */
+.sectionHeader button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.sectionHeader button:hover {
+  opacity: 0.8;
+}
+
+/* Сетка карточек */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 36px; /* отступ от карточек до следующей секции */
+}
+
+/* Убираем отступ у последней секции */
+.section:last-child .grid {
+  margin-bottom: 0;
+}
+
+/* Шрифт для всех кнопок внутри страницы */
+.page button {
+  font-family: var(--font-family-main);
+  font-weight: var(--font-weight-regular);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
