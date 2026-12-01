@@ -36,6 +36,9 @@
   --space-3xl: 32px;
   --space-4xl: 40px;
   --space-5xl: 48px;
+  --profile-space-36px: 36px;
+  --profile-space-60px: 60px;
+
 
   /* Typography */
   --font-family-main: 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
@@ -56,6 +59,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl:24px;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
