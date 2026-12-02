@@ -40,7 +40,6 @@
       "user_9",
       "user_10",
       "user_11",
-      "user_12",
       "user_14",
       "user_16"
     ]
@@ -120,8 +119,7 @@
       "user_8",
       "user_9",
       "user_10",
-      "user_11",
-      "user_12"
+      "user_11"
     ]
   },
   {
@@ -164,7 +162,6 @@
       "user_8",
       "user_9",
       "user_10",
-      "user_12",
       "user_13",
       "user_14",
       "user_15"
@@ -281,7 +278,6 @@
       "user_4",
       "user_6",
       "user_8",
-      "user_12",
       "user_13",
       "user_14",
       "user_16"
@@ -319,7 +315,6 @@
     ],
     "likedUserIds": [
       "user_4",
-      "user_12",
       "user_13",
       "user_14"
     ]
@@ -359,7 +354,6 @@
       "user_8",
       "user_10",
       "user_11",
-      "user_12",
       "user_13",
       "user_14",
       "user_16"
@@ -547,7 +541,6 @@
       "user_8",
       "user_9",
       "user_11",
-      "user_12",
       "user_13",
       "user_16"
     ]
@@ -581,7 +574,6 @@
     ],
     "likedUserIds": [
       "user_11",
-      "user_12",
       "user_13",
       "user_16"
     ]
@@ -618,8 +610,7 @@
     "likedUserIds": [
       "user_3",
       "user_7",
-      "user_8",
-      "user_12"
+      "user_8"
     ]
   }
 ]
