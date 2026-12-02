@@ -1,2 +1,6 @@
-export { SkillTag } from './SkillTag';
-export type { SkillTagProps } from './SkillTag';
+export { SkillTag } from './SkillTag'
+export type { SkillTagProps } from './SkillTag'
+export { SkillGallery } from './SkillGallery'
+export type { Photo, SkillGalleryProps } from './SkillGallery'
+export { SkillDetails } from './SkillDetails'
+export type { SkillDetailsProps } from './SkillDetails'

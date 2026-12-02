@@ -3,8 +3,10 @@ import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ButtonLink } from '@/shared/ui/Button'
 import { Logo } from '@/shared/ui/Logo'
-import { LOCAL_STORAGE_KEYS, ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants'
+import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
+import { SkillCategoriesList } from '@/entities/skill/ui/SkillCategoriesList'
+import { mockSkillData } from '@/entities/skill/model/mockSkillData'
 import { HeaderNav } from './HeaderNav'
 import { SearchInput } from './SearchInput'
 import styles from './Header.module.css'
@@ -21,8 +23,16 @@ export function Header() {
   }, [theme])
 
   function openSkills() {
+    if (dialog.current?.open) {
+      dialog.current.close()
+      return
+    }
     dialog.current?.showModal()
     setSkillsOpen(true)
+  }
+
+  function closeSkills() {
+    dialog.current?.close()
   }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -76,30 +86,19 @@ export function Header() {
           </ButtonLink>
         </div>
       </div>
+
       <dialog
         ref={dialog}
         className={styles.dialog}
         onClose={() => setSkillsOpen(false)}
-        aria-labelledby="header-skills-title"
+        onClick={(event) => {
+          if (event.target === dialog.current) closeSkills()
+        }}
+        aria-label="Все навыки"
       >
-        <div className={styles.dialogHeading}>
-          <h2 id="header-skills-title">Все навыки</h2>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Закрыть">
-            ×
-          </button>
+        <div className={styles.dialogBody}>
+          <SkillCategoriesList categories={mockSkillData.categories} />
         </div>
-        <ul className={styles.categories}>
-          {SKILL_CATEGORIES.map((category) => (
-            <li key={category}>
-              <Link
-                to={{ pathname: ROUTES.HOME, search: new URLSearchParams({ category }).toString() }}
-                onClick={() => dialog.current?.close()}
-              >
-                {category}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </dialog>
     </header>
   )
