@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import type { City } from '@/entities/city'
+
 import { Radio } from '@/shared/ui/Radio'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { mockSkillData } from '../../entities/skill/model/mockSkillData'
@@ -6,9 +9,55 @@ import styles from './FiltersBar.module.css'
 
 const FILTERS_COUNT = 2
 
-const cities = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Екатеринбург', 'Казань']
+const preferredCityNames = [
+  'Москва',
+  'Санкт-Петербург',
+  'Новосибирск',
+  'Екатеринбург',
+  'Казань',
+]
 
 export function FiltersBar() {
+  const [allCities, setAllCities] = useState<City[]>([])
+  const [areCitiesExpanded, setAreCitiesExpanded] = useState(false)
+  const [citiesError, setCitiesError] = useState(false)
+  const [selectedCityIds, setSelectedCityIds] = useState<string[]>([])
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    fetch(`${import.meta.env.BASE_URL}db/cities.json`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Не удалось загрузить список городов')
+        }
+
+        return response.json() as Promise<City[]>
+      })
+      .then((data) => setAllCities(data))
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setCitiesError(true)
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  const preferredCities = preferredCityNames.flatMap((name) =>
+    allCities.filter((city) => city.name === name),
+  )
+
+  const remainingCities = allCities.filter(
+    (city) => !preferredCityNames.includes(city.name),
+  )
+
+  const visibleCities = areCitiesExpanded
+    ? [...preferredCities, ...remainingCities]
+    : preferredCities
+
   return (
     <aside className={styles.root} aria-label="Фильтры каталога">
       <div className={styles.header}>
@@ -44,15 +93,50 @@ export function FiltersBar() {
       <section className={styles.group}>
         <h3 className={styles.groupTitle}>Город</h3>
         <div className={styles.cities}>
-          {cities.map((city) => (
-            <Checkbox key={city} name="city" label={city} />
+          {citiesError && <p role="alert">Не удалось загрузить список городов</p>}
+
+          {visibleCities.map((city) => (
+            <Checkbox
+              key={city.id}
+              id={`city-filter-${city.id}`}
+              name="city"
+              label={city.name}
+              checked={selectedCityIds.includes(city.id)}
+              onChange={() => {
+                setSelectedCityIds((current) =>
+                  current.includes(city.id)
+                    ? current.filter((id) => id !== city.id)
+                    : [...current, city.id],
+                )
+              }}
+            />
           ))}
-          <button type="button" className={styles.action}>
-            Все города
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 9L12 16L19 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+
+          {!citiesError && allCities.length > 0 && (
+            <button
+              type="button"
+              className={styles.action}
+              aria-expanded={areCitiesExpanded}
+              onClick={() => setAreCitiesExpanded((current) => !current)}
+            >
+              {areCitiesExpanded ? 'Свернуть' : 'Все города'}
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d={areCitiesExpanded ? 'M5 15L12 8L19 15' : 'M5 9L12 16L19 9'}
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
         </div>
       </section>
     </aside>
