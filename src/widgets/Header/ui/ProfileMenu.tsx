@@ -66,7 +66,6 @@ export function ProfileMenu({ isOpen, onClose }: ProfileMenuProps) {
             </button>
           </li>
         </ul>
-      )}
     </div>
   )
 }
