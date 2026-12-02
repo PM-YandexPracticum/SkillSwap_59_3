@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './ProfileMenu.module.css'
 
-export type ProfileMenuUser = {
-  name: string
-  avatar: string
-}
-
-type ProfileMenuProps = {
-  user?: ProfileMenuUser
-}
-const testUser: ProfileMenuUser = {
-  // тестовый пользователь, которого надо будет удалить после того как появится авторизация
-  name: 'Мария',
-  avatar: 'https://avatars.githubusercontent.com/u/43904096?v=4&size=64', // не знаю где брать фото девушки с макета, вставил свою с гитхаба для проверки
-}
-
-export function ProfileMenu({ user = testUser }: ProfileMenuProps) {
-  // и тут убрать testUser после того как появится авторизация
+export function ProfileMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -37,27 +22,25 @@ export function ProfileMenu({ user = testUser }: ProfileMenuProps) {
   }, [isOpen])
 
   return (
-    <div className={styles.root} ref={rootRef}>
-      <button
-        type="button"
-        className={styles.trigger}
-        aria-haspopup="true"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((prev) => !prev)}
-      >
-        <span className={styles.name}>{user.name}</span>
-        <img className={styles.avatar} src={user.avatar} alt="" width={48} height={48} />
-      </button>
-
-      {isOpen && (
+     <div className={styles.root} ref={rootRef}>
+      {isOpen && ( // чтобы меню открывалось нужно будет передавать isOpen в пропсах и управлять им из родительского компонента
         <ul className={styles.dropdown}>
           <li>
-            <button type="button" className={styles.item} onClick={() => setIsOpen(false)}>
+            <button
+              type="button"
+              className={styles.item}
+              onClick={() => setIsOpen(false)}
+            >
               Личный кабинет
             </button>
           </li>
+
           <li>
-            <button type="button" className={styles.item} onClick={() => setIsOpen(false)}>
+            <button
+              type="button"
+              className={styles.item}
+              onClick={() => setIsOpen(false)}
+            >
               Выйти из аккаунта
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path
