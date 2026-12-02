@@ -27,7 +27,6 @@
       "user_6",
       "user_7",
       "user_11",
-      "user_12",
       "user_14"
     ],
     "likedUserIds": [
@@ -79,7 +78,6 @@
       "user_5",
       "user_6",
       "user_11",
-      "user_12",
       "user_15"
     ]
   },
@@ -110,7 +108,6 @@
       "user_5",
       "user_7",
       "user_11",
-      "user_12",
       "user_14",
       "user_16"
     ],
@@ -156,7 +153,6 @@
       "user_9",
       "user_10",
       "user_11",
-      "user_12",
       "user_13",
       "user_14"
     ],
@@ -354,7 +350,6 @@
       "user_4",
       "user_5",
       "user_11",
-      "user_12",
       "user_14"
     ],
     "likedUserIds": [
@@ -396,7 +391,6 @@
       "user_4",
       "user_5",
       "user_9",
-      "user_12",
       "user_13"
     ],
     "likedUserIds": [
@@ -438,8 +432,7 @@
       "user_3",
       "user_4",
       "user_5",
-      "user_9",
-      "user_12"
+      "user_9"
     ]
   },
   {
@@ -475,14 +468,7 @@
       "user_15",
       "user_16"
     ],
-    "likedUserIds": [
-      "user_1",
-      "user_3",
-      "user_4",
-      "user_9",
-      "user_10",
-      "user_16"
-    ]
+    "likedUserIds": []
   },
   {
     "id": "user_13",
@@ -532,8 +518,8 @@
     "gender": "female",
     "about": null,
     "createdAt": "2021-01-20",
-    "skillToTeach": "Игра на барабанах",
-    "skillToTeachSubcategoryId": "music",
+    "skillToTeach": "Копчение мяса",
+    "skillToTeachSubcategoryId": "cooking",
     "skillsToLearn": [
       "time-management",
       "yoga-meditation",
@@ -625,7 +611,6 @@
       "user_5",
       "user_7",
       "user_9",
-      "user_12",
       "user_13",
       "user_14",
       "user_15"
