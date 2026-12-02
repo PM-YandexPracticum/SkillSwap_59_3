@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import styles from './ProfileMenu.module.css'
 
-export function ProfileMenu() {
-  const [isOpen, setIsOpen] = useState(false)
+interface ProfileMenuProps {
+  isOpen: boolean
+  onClose: () => void
+}
+
+export function ProfileMenu({ isOpen, onClose }: ProfileMenuProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -10,7 +14,7 @@ export function ProfileMenu() {
 
     function handleMouseDown(event: MouseEvent) {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+        onClose()
       }
     }
 
@@ -19,7 +23,11 @@ export function ProfileMenu() {
     return () => {
       document.removeEventListener('mousedown', handleMouseDown)
     }
-  }, [isOpen])
+  }, [isOpen, onClose])
+
+  if (!isOpen) {
+    return null
+  }
 
   return (
      <div className={styles.root} ref={rootRef}>
@@ -29,7 +37,7 @@ export function ProfileMenu() {
             <button
               type="button"
               className={styles.item}
-              onClick={() => setIsOpen(false)}
+              onClick={onClose}
             >
               Личный кабинет
             </button>
@@ -39,7 +47,7 @@ export function ProfileMenu() {
             <button
               type="button"
               className={styles.item}
-              onClick={() => setIsOpen(false)}
+              onClick={onClose}
             >
               Выйти из аккаунта
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
