@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { validAccount, type AccountDraft } from '../../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { Button } from '@/shared/ui/Button'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
@@ -12,8 +12,8 @@ import illustration from './illustration.svg'
 import googleIcon from './google.svg'
 import appleIcon from './apple.svg'
 
-export function RegistrationAccountStep() {
-  const [password, setPassword] = useState('')
+export function RegistrationAccountStep({ data, onChange, onContinue }: { data: AccountDraft; onChange: (data: AccountDraft) => void; onContinue: () => void }) {
+  const { password } = data
 
   return (
     <div className={styles.page}>
@@ -61,6 +61,8 @@ export function RegistrationAccountStep() {
                 type="email"
                 placeholder="Введите email"
                 name="email"
+                value={data.email}
+                onChange={(e) => onChange({ ...data, email: e.target.value })}
               />
 
               <PasswordInput
@@ -68,7 +70,7 @@ export function RegistrationAccountStep() {
                 placeholder="Придумайте надёжный пароль"
                 name="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => onChange({ ...data, password: e.target.value })}
               />
 
               <p
@@ -82,8 +84,8 @@ export function RegistrationAccountStep() {
 
           {/* Блок кнопки и ссылки (вынесен из .form для точного gap) */}
           <div className={styles.buttonsBlock}>
-            <Button className="filled" style={{ width: '100%' }}>
-              Далее
+            <Button className="filled" style={{ width: '100%' }} disabled={!validAccount(data)} onClick={onContinue}>
+              Продолжить
             </Button>
 
             <p className={styles.loginLink}>
