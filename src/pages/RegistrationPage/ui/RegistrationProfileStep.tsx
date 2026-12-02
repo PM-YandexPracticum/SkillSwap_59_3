@@ -14,7 +14,7 @@ import illustration from './profile-illustration.png'
 import styles from './RegistrationProfileStep.module.css'
 
 const genders = [
-  { value: 'unspecified', label: 'Не указан' },
+  { value: 'not_specified', label: 'Не указан' },
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
 ]

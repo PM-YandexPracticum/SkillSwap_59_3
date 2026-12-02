@@ -28,7 +28,7 @@ export const validAccount = (data: AccountDraft) =>
 
 export const validProfile = (data: ProfileDraft) =>
   Boolean(data.name.trim() && data.birthDate && Number.isFinite(data.birthDate.getTime()) &&
-    data.birthDate <= new Date() && ['unspecified', 'male', 'female'].includes(data.gender) &&
+    data.birthDate <= new Date() && ['not_specified', 'male', 'female'].includes(data.gender) &&
     registrationCities.includes(data.city) && data.avatar?.type.startsWith('image/') && data.skills.length)
 
 export const validSkill = (data: SkillDraft) =>
