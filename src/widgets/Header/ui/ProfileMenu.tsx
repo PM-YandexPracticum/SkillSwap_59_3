@@ -30,26 +30,25 @@ export function ProfileMenu({ isOpen, onClose }: ProfileMenuProps) {
   }
 
   return (
-     <div className={styles.root} ref={rootRef}>
-      {isOpen && ( // чтобы меню открывалось нужно будет передавать isOpen в пропсах и управлять им из родительского компонента
-        <ul className={styles.dropdown}>
-          <li>
-            <button
-              type="button"
-              className={styles.item}
-              onClick={onClose}
-            >
-              Личный кабинет
-            </button>
-          </li>
+    <div className={styles.root} ref={rootRef}>
+      <ul className={styles.dropdown}>
+        <li>
+          <button
+            type="button"
+            className={styles.item}
+            onClick={onClose}
+          >
+            Личный кабинет
+          </button>
+        </li>
 
-          <li>
-            <button
-              type="button"
-              className={styles.item}
-              onClick={onClose}
-            >
-              Выйти из аккаунта
+        <li>
+          <button
+            type="button"
+            className={styles.item}
+            onClick={onClose}
+          >
+            Выйти из аккаунта
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M8.86782 22H8.99441C13.3177 22 15.4014 20.296 15.7617 16.4791C15.8006 16.0798 15.5085 15.7196 15.0996 15.6806C14.7101 15.6417 14.3401 15.9435 14.3011 16.3427C14.0187 19.4002 12.5777 20.5394 8.98467 20.5394H8.85809C4.89509 20.5394 3.49295 19.1373 3.49295 15.1743V8.82571C3.49295 4.86271 4.89509 3.46056 8.85809 3.46056H8.98467C12.5971 3.46056 14.0382 4.61928 14.3011 7.73515C14.3498 8.13437 14.6906 8.43622 15.0996 8.39727C15.5085 8.36806 15.8006 8.00779 15.7714 7.60857C15.4404 3.7332 13.3469 2 8.99441 2H8.86782C4.08691 2 2.04212 4.04479 2.04212 8.82571V15.1743C2.04212 19.9552 4.08691 22 8.86782 22Z"
