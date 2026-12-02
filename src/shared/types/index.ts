@@ -14,13 +14,45 @@ export interface Skill {
 }
 
 // ─── User ────────────────────────────────────────────────
+// ─── User ────────────────────────────────────────────────
+export type Gender = 'male' | 'female' | 'not_specified'
+
 export interface User {
+  /** Уникальный ID пользователя */
   id: string
+  /** Имя */
   name: string
-  email: string
-  avatarUrl: string | null
+  /** Ссылка на фотографию: путь из public */
+  photo: string
+  /** Город */
+  city: string
+  /** Возраст */
+  age: number
+  /** Дата рождения (ISO 8601: YYYY-MM-DD) */
+  birthDate: string
+  /** Пол */
+  gender: Gender
+  /** О себе; null — пользователь не заполнял */
+  about: string | null
+  /** Дата создания аккаунта (ISO 8601) */
   createdAt: string
+  /** Название навыка, которому пользователь может научить */
+  skillToTeach: string
+  /** ID подкатегории из справочника навыков, соответствующей skillToTeach */
+  skillToTeachSubcategoryId: string
+  /** ID подкатегорий из справочника навыков, которым хочет научиться */
+  skillsToLearn: string[]
+  /** Email для имитации входа */
+  email: string
+  /** Пароль для имитации входа */
+  password: string
+  /** ID пользователей, которые лайкнули этого пользователя */
+  likedByUserIds: string[]
+  /** ID пользователей, которых лайкнул этот пользователь */
+  likedUserIds: string[]
 }
+
+
 
 // ─── Request ─────────────────────────────────────────────
 export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done'
