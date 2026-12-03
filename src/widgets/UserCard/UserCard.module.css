@@ -38,9 +38,29 @@
 
 .tags {
   display: flex;
-  flex-wrap: wrap;
+
+  /* Изменено: было wrap (теги переносились на новую строку и ломали высоту карточки) */
+  flex-wrap: nowrap;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
+
+  /* Добавлено: чтобы обрезать теги, которые не влезают */
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Добавлено: каждый тег может сжиматься и обрезаться через ellipsis */
+.tags > * {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Добавлено: последний тег (+N) не сжимаем, чтобы он всегда был виден */
+.tags > *:last-child {
+  flex-shrink: 0;
 }
 
 .footer {
