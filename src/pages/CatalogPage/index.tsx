@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { FiltersBar } from '@/widgets/FiltersBar'
 import { UserCard } from '@/widgets/UserCard'
 import { Button } from '@/shared/ui/Button'
+import { ActiveFilters } from './ui/ActiveFilters' // ← Добавлен импорт чипов
 import styles from './CatalogPage.module.css'
 
 interface DemoUser {
@@ -145,6 +146,9 @@ export default function CatalogPage() {
       <FiltersBar />
 
       <div className={styles.content}>
+        {/* Подключаем чипы активных фильтров */}
+        <ActiveFilters categories={categories} />
+
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Популярное</h2>
