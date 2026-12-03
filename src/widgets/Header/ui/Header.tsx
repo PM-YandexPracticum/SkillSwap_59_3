@@ -7,9 +7,19 @@ import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { SkillCategoriesList } from '@/entities/skill/ui/SkillCategoriesList'
 import { mockSkillData } from '@/entities/skill/model/mockSkillData'
+import mariaAvatar from '@/shared/assets/teamAvatars/maria.png'
 import { HeaderNav } from './HeaderNav'
+import { HeaderUserActions, type HeaderUserActionsProps } from './HeaderUserActions'
 import { SearchInput } from './SearchInput'
 import styles from './Header.module.css'
+
+// Временные данные для проверки шапки.
+// Гость: поставить null. Колокольчик без точки: hasNotifications: false.
+const MOCK_HEADER_USER: HeaderUserActionsProps | null = {
+  name: 'Мария',
+  photo: mariaAvatar,
+  hasNotifications: true,
+}
 
 export function Header() {
   const navigate = useNavigate()
@@ -78,12 +88,18 @@ export function Header() {
               )}
             </svg>
           </button>
-          <ButtonLink to={ROUTES.LOGIN} className="outline w-92">
-            Войти
-          </ButtonLink>
-          <ButtonLink to={ROUTES.REGISTER} className="filled w-208">
-            Зарегистрироваться
-          </ButtonLink>
+          {MOCK_HEADER_USER ? (
+            <HeaderUserActions {...MOCK_HEADER_USER} />
+          ) : (
+            <>
+              <ButtonLink to={ROUTES.LOGIN} className="outline w-92">
+                Войти
+              </ButtonLink>
+              <ButtonLink to={ROUTES.REGISTER} className="filled w-208">
+                Зарегистрироваться
+              </ButtonLink>
+            </>
+          )}
         </div>
       </div>
 
