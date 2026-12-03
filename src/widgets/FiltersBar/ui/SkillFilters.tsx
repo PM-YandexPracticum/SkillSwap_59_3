@@ -25,13 +25,22 @@ export function SkillFilters() {
       .catch((err) => console.error(err))
   }, [])
 
-  const toggleSelection = (ids: string[]) => {
-    const allSelected = ids.every((id) => selectedIds.includes(id))
-    if (allSelected) {
-      ids.forEach((id) => dispatch(toggleCategory(id)))
+  const toggleCategorySelection = (category: SkillCategory) => {
+    const subIds = category.subcategories.map((s) => s.id)
+    const isCategorySelected = selectedIds.includes(category.id)
+    const allSubsSelected = subIds.length > 0 && subIds.every((id) => selectedIds.includes(id))
+
+    if (isCategorySelected || allSubsSelected) {
+      // Снимаем категорию и все подкатегории
+      if (isCategorySelected) dispatch(toggleCategory(category.id))
+      subIds.forEach((id) => {
+        if (selectedIds.includes(id)) dispatch(toggleCategory(id))
+      })
     } else {
-      ids.forEach((id) => {
-        if (!selectedIds.includes(id)) dispatch(toggleCategory(id))
+      // Выбираем категорию (один ID), убираем подкатегории
+      dispatch(toggleCategory(category.id))
+      subIds.forEach((id) => {
+        if (selectedIds.includes(id)) dispatch(toggleCategory(id))
       })
     }
   }
@@ -40,17 +49,11 @@ export function SkillFilters() {
     <aside aria-label="Фильтры навыков" className={styles.root}>
       <ul className={styles.list}>
         {categories.map((category) => {
-          const ids =
-            category.subcategories.length > 0
-              ? category.subcategories.map((item) => item.id)
-              : [category.id]
-
-          const selectedChildren = category.subcategories.filter((item) =>
-            selectedIds.includes(item.id),
-          ).length
-
-          const isChecked = ids.every((id) => selectedIds.includes(id))
-          const isIndeterminate = selectedChildren > 0 && !isChecked
+          const subIds = category.subcategories.map((s) => s.id)
+          const isCategorySelected = selectedIds.includes(category.id)
+          const selectedChildren = subIds.filter((id) => selectedIds.includes(id)).length
+          const isChecked = isCategorySelected || (subIds.length > 0 && subIds.every((id) => selectedIds.includes(id)))
+          const isIndeterminate = !isCategorySelected && selectedChildren > 0 && !isChecked
           const isExpanded = expandedId === category.id
 
           return (
@@ -60,7 +63,7 @@ export function SkillFilters() {
                   checked={isChecked}
                   indeterminate={isIndeterminate}
                   label={category.name}
-                  onChange={() => toggleSelection(ids)}
+                  onChange={() => toggleCategorySelection(category)}
                 />
 
                 {category.subcategories.length > 0 && (

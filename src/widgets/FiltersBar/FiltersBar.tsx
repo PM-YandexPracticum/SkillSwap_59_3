@@ -149,8 +149,8 @@ export function FiltersBar() {
               id={`city-filter-${city.id}`}
               name="city"
               label={city.name}
-              checked={filters.cities.includes(city.name)}
-              onChange={() => dispatch(toggleCity(city.name))}
+              checked={filters.cities.includes(city.id)}
+              onChange={() => dispatch(toggleCity(city.id))}
             />
           ))}
 

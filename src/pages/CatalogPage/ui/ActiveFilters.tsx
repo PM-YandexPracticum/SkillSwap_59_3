@@ -15,11 +15,17 @@ interface SkillCategory {
   subcategories: { id: string; name: string }[]
 }
 
-interface ActiveFiltersProps {
-  categories: SkillCategory[]
+interface City {
+  id: string
+  name: string
 }
 
-export function ActiveFilters({ categories }: ActiveFiltersProps) {
+interface ActiveFiltersProps {
+  categories: SkillCategory[]
+  allCities: City[]
+}
+
+export function ActiveFilters({ categories, allCities }: ActiveFiltersProps) {
   const dispatch = useDispatch()
   const filters = useSelector((state: RootState) => state.filters)
 
@@ -39,21 +45,26 @@ export function ActiveFilters({ categories }: ActiveFiltersProps) {
     })
   }
 
-  filters.cities.forEach((city: string) => {
-    activeFilters.push({ id: `city-${city}`, label: city })
+  filters.cities.forEach((cityId: string) => {
+    const city = allCities.find((c) => c.id === cityId)
+    activeFilters.push({ id: `city-${cityId}`, label: city?.name ?? cityId })
   })
 
   filters.categories.forEach((catId: string) => {
-    // Ищем название подкатегории по её ID
-    let name = catId
+    // Сначала ищем категорию
+    const category = categories.find((c) => c.id === catId)
+    if (category) {
+      activeFilters.push({ id: `cat-${catId}`, label: category.name })
+      return
+    }
+    // Если не категория — ищем подкатегорию
     for (const cat of categories) {
       const sub = cat.subcategories.find((s) => s.id === catId)
       if (sub) {
-        name = sub.name
-        break
+        activeFilters.push({ id: `cat-${catId}`, label: sub.name })
+        return
       }
     }
-    activeFilters.push({ id: `cat-${catId}`, label: name })
   })
 
   if (activeFilters.length === 0) return null
