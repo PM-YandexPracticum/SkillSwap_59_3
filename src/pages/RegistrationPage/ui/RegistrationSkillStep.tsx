@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { validSkill, type SkillDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
@@ -25,6 +26,8 @@ export interface RegistrationSkillStepPayload {
 }
 
 export interface RegistrationSkillStepProps {
+  data: SkillDraft
+  onChange: (data: SkillDraft) => void
   /** Переход к предыдущему шагу регистрации */
   onBack?: () => void
   /** Переход к следующему шагу: получает данные, собранные на этом шаге */
@@ -34,15 +37,13 @@ export interface RegistrationSkillStepProps {
 }
 
 export function RegistrationSkillStep({
+  data,
+  onChange,
   onBack,
   onNext,
   onClose,
 }: RegistrationSkillStepProps) {
-  const [skillName, setSkillName] = useState('')
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([])
-  const [selectedSubcategoryIds, setSelectedSubcategoryIds] = useState<string[]>([])
-  const [description, setDescription] = useState('')
-  const [images, setImages] = useState<File[]>([])
+  const { skillName, categoryIds: selectedCategoryIds, subcategoryIds: selectedSubcategoryIds, description, images } = data
 
   const categoryOptions = useMemo<SkillMultiSelectOption[]>(
     () => mockSkillData.categories.map((category) => ({
@@ -80,33 +81,28 @@ export function RegistrationSkillStep({
   )
 
   function handleCategoriesChange(nextIds: string[]) {
-    setSelectedCategoryIds(nextIds)
-
     const categoriesToKeep = new Set(nextIds)
-    setSelectedSubcategoryIds((prev) => prev.filter((id) => {
+    onChange({ ...data, categoryIds: nextIds, subcategoryIds: selectedSubcategoryIds.filter((id) => {
       const categoryId = subcategoryToCategory.get(id)
       return categoryId !== undefined && categoriesToKeep.has(categoryId)
-    }))
+    }) })
   }
 
   function handleSubcategoriesChange(nextIds: string[]) {
-    setSelectedSubcategoryIds(nextIds)
-
-    setSelectedCategoryIds((prev) => {
-      const merged = new Set(prev)
+    const merged = new Set(selectedCategoryIds)
       nextIds.forEach((id) => {
         const categoryId = subcategoryToCategory.get(id)
         if (categoryId) merged.add(categoryId)
       })
-      return [...merged]
-    })
+    onChange({ ...data, categoryIds: [...merged], subcategoryIds: nextIds })
   }
 
   function removeSubcategory(id: string) {
-    setSelectedSubcategoryIds((prev) => prev.filter((item) => item !== id))
+    onChange({ ...data, subcategoryIds: selectedSubcategoryIds.filter((item) => item !== id) })
   }
 
   function handleSubmit() {
+    if (!validSkill(data)) return
     onNext?.({
       skillName,
       categoryIds: selectedCategoryIds,
@@ -138,7 +134,7 @@ export function RegistrationSkillStep({
             placeholder="Введите название вашего навыка"
             name="skillName"
             value={skillName}
-            onChange={(event) => setSkillName(event.target.value)}
+            onChange={(event) => onChange({ ...data, skillName: event.target.value })}
           />
 
           <div className={styles.field}>
@@ -177,19 +173,23 @@ export function RegistrationSkillStep({
             <Textarea
               label="Описание"
               placeholder="Коротко опишите, чему можете научить"
-              onChange={setDescription}
+              value={description}
+              onChange={(description) => onChange({ ...data, description })}
             />
           </div>
 
           <div className={styles.field}>
-            <SkillImageUpload onChange={setImages} />
+            <SkillImageUpload onChange={(images) => onChange({ ...data, images })} />
+            {images.map((file, index) => (
+              <RemovableChip key={`${file.name}-${index}`} label={file.name} onRemove={() => onChange({ ...data, images: images.filter((_, i) => i !== index) })} />
+            ))}
           </div>
 
           <div className={styles.buttons}>
             <Button className="outline" onClick={onBack}>
               Назад
             </Button>
-            <Button className="filled" type="submit">
+            <Button className="filled" type="submit" disabled={!validSkill(data)}>
               Продолжить
             </Button>
           </div>

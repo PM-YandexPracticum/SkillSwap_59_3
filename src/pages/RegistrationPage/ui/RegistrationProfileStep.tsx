@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { registrationCities, validProfile, type ProfileDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
@@ -13,9 +13,8 @@ import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import illustration from './profile-illustration.png'
 import styles from './RegistrationProfileStep.module.css'
 
-const cities = ['Санкт-Петербург', 'Самара', 'Саратов', 'Москва', 'Казань', 'Екатеринбург', 'Нижний Новгород']
 const genders = [
-  { value: '', label: 'Не указан' },
+  { value: 'not_specified', label: 'Не указан' },
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
 ]
@@ -39,22 +38,22 @@ const subcategories = [
 ]
 
 type Props = {
+  data: ProfileDraft
+  onChange: (data: ProfileDraft) => void
   onClose?: () => void
   onBack?: () => void
   onContinue?: () => void
 }
 
-export function RegistrationProfileStep({ onClose, onBack, onContinue }: Props) {
-  const [gender, setGender] = useState('')
-  const [selectedCategories, setSelectedCategories] = useState(['creativity', 'languages'])
-  const [selectedSkills, setSelectedSkills] = useState(['crochet', 'english'])
+export function RegistrationProfileStep({ data, onChange, onClose, onBack, onContinue }: Props) {
+  const { gender, categories: selectedCategories, skills: selectedSkills } = data
+  const setSelectedSkills = (skills: string[]) => onChange({ ...data, skills })
   const availableSkills = subcategories.filter((item) => selectedCategories.includes(item.category))
 
   function changeCategories(next: string[]) {
-    setSelectedCategories(next)
-    setSelectedSkills((previous) => previous.filter((value) =>
+    onChange({ ...data, categories: next, skills: selectedSkills.filter((value) =>
       subcategories.some((item) => item.value === value && next.includes(item.category)),
-    ))
+    ) })
   }
 
   return (
@@ -68,29 +67,29 @@ export function RegistrationProfileStep({ onClose, onBack, onContinue }: Props) 
         <div className={styles.panels}>
           <form className={styles.formPanel} onSubmit={(event) => {
             event.preventDefault()
-            onContinue?.()
+            if (validProfile(data)) onContinue?.()
           }}>
-            <div className={styles.avatar}><AvatarUpload /></div>
+            <div className={styles.avatar}><AvatarUpload value={data.avatar} onChange={(avatar) => onChange({ ...data, avatar })} /></div>
             <div className={styles.fields}>
-              <Input label="Имя" name="name" placeholder="Введите ваше имя" />
+              <Input label="Имя" name="name" placeholder="Введите ваше имя" value={data.name} onChange={(event) => onChange({ ...data, name: event.target.value })} />
               <div className={styles.dateGender}>
-                <DateField />
-                <SelectField label="Пол" name="gender" options={genders} value={gender} onChange={setGender} />
+                <DateField value={data.birthDate} onChange={(birthDate) => onChange({ ...data, birthDate })} />
+                <SelectField label="Пол" name="gender" options={genders} value={gender} onChange={(gender) => onChange({ ...data, gender })} />
               </div>
-              <CityCombobox cities={cities} />
+              <CityCombobox cities={registrationCities} value={data.city} onChange={(city) => onChange({ ...data, city })} />
               <SkillMultiSelect label="Категория навыка, которому хотите научиться" placeholder="Выберите категорию" options={categories} value={selectedCategories} onChange={changeCategories} />
               <SkillMultiSelect label="Подкатегория навыка, которому хотите научиться" placeholder="Выберите подкатегорию" options={availableSkills} value={selectedSkills} onChange={setSelectedSkills} />
               {selectedSkills.length > 0 && (
                 <div className={styles.chips}>
                   {availableSkills.filter((item) => selectedSkills.includes(item.value)).map((item) => (
-                    <RemovableChip key={item.value} label={item.label} onRemove={() => setSelectedSkills((previous) => previous.filter((value) => value !== item.value))} />
+                    <RemovableChip key={item.value} label={item.label} onRemove={() => setSelectedSkills(selectedSkills.filter((value) => value !== item.value))} />
                   ))}
                 </div>
               )}
             </div>
             <div className={styles.actions}>
               <Button className="outline" onClick={onBack}>Назад</Button>
-              <Button className="filled" type="submit">Продолжить</Button>
+              <Button className="filled" type="submit" disabled={!validProfile(data)}>Продолжить</Button>
             </div>
           </form>
           <section className={styles.messagePanel}>

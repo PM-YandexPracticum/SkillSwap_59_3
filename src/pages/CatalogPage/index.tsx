@@ -68,25 +68,10 @@ function ChevronRight() {
   )
 }
 
-interface Filters {
-  skillType: string
-  gender: string
-  cities: string[]
-  categories: string[]
-}
-
 export default function CatalogPage() {
   const [users, setUsers] = useState<DemoUser[]>([])
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoading, setIsLoading] = useState(true)
-
-  // Фильтры (поднимаются из FiltersBar)
-  const [filters, setFilters] = useState<Filters>({
-    skillType: 'all',
-    gender: 'all',
-    cities: [],
-    categories: [],
-  })
 
   useEffect(() => {
     Promise.all([
@@ -103,8 +88,7 @@ export default function CatalogPage() {
       .finally(() => setIsLoading(false))
   }, [])
 
-  // Базовые карточки (без фильтров)
-  const allUserCards = useMemo(() => {
+  const userCards = useMemo(() => {
     return users.map((user) => {
       const teachSkills = [
         {
@@ -126,7 +110,6 @@ export default function CatalogPage() {
         city: user.city,
         age: user.age,
         photo: user.photo,
-        gender: user.gender,
         isLiked: false,
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
@@ -135,58 +118,23 @@ export default function CatalogPage() {
     })
   }, [users, categories])
 
-  // Применяем фильтры
-  const filteredUserCards = useMemo(() => {
-    return allUserCards.filter((user) => {
-      // Фильтр по типу навыка (radio)
-      if (filters.skillType === 'teach') {
-        const hasTeach = user.skills.some((s) => s.skillType === 'teach')
-        if (!hasTeach) return false
-      }
-      if (filters.skillType === 'learn') {
-        const hasLearn = user.skills.some((s) => s.skillType === 'learn')
-        if (!hasLearn) return false
-      }
-
-      // Фильтр по полу
-      if (filters.gender !== 'all' && user.gender !== filters.gender) {
-        return false
-      }
-
-      // Фильтр по городам
-      if (filters.cities.length > 0 && !filters.cities.includes(user.city)) {
-        return false
-      }
-
-      // Фильтр по категориям (если выбраны)
-      if (filters.categories.length > 0) {
-        const userCategories = user.skills.map((s) => s.category)
-        const hasCategory = filters.categories.some((cat) => userCategories.includes(cat))
-        if (!hasCategory) return false
-      }
-
-      return true
-    })
-  }, [allUserCards, filters])
-
-  // Сортировки (уже по отфильтрованным)
   const popular = useMemo(
-    () => [...filteredUserCards].sort((a, b) => b.likesCount - a.likesCount).slice(0, 3),
-    [filteredUserCards],
+    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount).slice(0, 3),
+    [userCards],
   )
 
   const fresh = useMemo(
     () =>
-      [...filteredUserCards]
+      [...userCards]
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
         .slice(0, 3),
-    [filteredUserCards],
+    [userCards],
   )
 
   const recommended = useMemo(() => {
     const usedIds = new Set([...popular, ...fresh].map((u) => u.id))
-    return filteredUserCards.filter((u) => !usedIds.has(u.id)).slice(0, 9)
-  }, [filteredUserCards, popular, fresh])
+    return userCards.filter((u) => !usedIds.has(u.id)).slice(0, 9)
+  }, [userCards, popular, fresh])
 
   if (isLoading) {
     return <div className={styles.page}>Загрузка...</div>
@@ -194,7 +142,7 @@ export default function CatalogPage() {
 
   return (
     <main className={styles.page}>
-      <FiltersBar selectedFilters={filters} onFilterChange={setFilters} />
+      <FiltersBar />
 
       <div className={styles.content}>
         <section className={styles.section}>
