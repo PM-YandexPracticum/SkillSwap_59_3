@@ -222,7 +222,6 @@ export function RegistrationSkillStep({
           </div>
 
           {categoriesError && <p>{categoriesError}</p>}
-          
           <div className={styles.field}>
             <SkillMultiSelect
               label="Подкатегория навыка"
@@ -289,6 +288,7 @@ export function RegistrationSkillStep({
       {isPreviewOpen && (
         <SkillOfferPreviewModal
           data={data}
+          categoriesData={categoriesData}
           onEdit={() => setIsPreviewOpen(false)}
           onConfirm={handleConfirm}
         />
