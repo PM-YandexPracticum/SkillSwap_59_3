@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { loadUsers } from '@/entities/user/model/loadUsers'
-import { setUser, clearUsers } from '@/entities/user/model/usersSlice'
+import { setUser } from '@/entities/user/model/usersSlice'
 import type { User } from '@/shared/types'
 import { saveAuthSession, clearAuthSession, getAuthSession } from './authUtils'
 
@@ -63,9 +63,8 @@ export const login = createAsyncThunk<
 
 export const logoutUser = createAsyncThunk(
   'auth/logout',
-  async (_, { dispatch }) => {
+  async () => {
     clearAuthSession()
-    dispatch(clearUsers())
   },
 )
 
