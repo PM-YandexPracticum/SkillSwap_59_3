@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { validSkill, type SkillDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
@@ -13,6 +13,7 @@ import { SkillImageUpload } from '@/shared/ui/SkillImageUpload'
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import { mockSkillData } from '@/entities/skill/model/mockSkillData'
+import { SkillOfferPreviewModal } from './SkillOfferPreviewModal'
 import skillIllustration from './SkillStep.svg'
 import styles from './RegistrationSkillStep.module.css'
 
@@ -44,6 +45,7 @@ export function RegistrationSkillStep({
   onClose,
 }: RegistrationSkillStepProps) {
   const { skillName, categoryIds: selectedCategoryIds, subcategoryIds: selectedSubcategoryIds, description, images } = data
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false)
 
   const categoryOptions = useMemo<SkillMultiSelectOption[]>(
     () => mockSkillData.categories.map((category) => ({
@@ -103,6 +105,10 @@ export function RegistrationSkillStep({
 
   function handleSubmit() {
     if (!validSkill(data)) return
+    setIsPreviewOpen(true)
+  }
+
+  function handleConfirm() {
     onNext?.({
       skillName,
       categoryIds: selectedCategoryIds,
@@ -110,6 +116,7 @@ export function RegistrationSkillStep({
       description,
       images,
     })
+    setIsPreviewOpen(false)
   }
 
   return (
@@ -204,6 +211,14 @@ export function RegistrationSkillStep({
           />
         </aside>
       </div>
+
+      {isPreviewOpen && (
+        <SkillOfferPreviewModal
+          data={data}
+          onEdit={() => setIsPreviewOpen(false)}
+          onConfirm={handleConfirm}
+        />
+      )}
     </div>
   )
 }

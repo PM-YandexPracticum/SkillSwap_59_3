@@ -6,7 +6,6 @@ import { Logo } from '@/shared/ui/Logo'
 import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { SkillCategoriesList } from '@/entities/skill/ui/SkillCategoriesList'
-import { mockSkillData } from '@/entities/skill/model/mockSkillData'
 import { HeaderNav } from './HeaderNav'
 import { SearchInput } from './SearchInput'
 import styles from './Header.module.css'
@@ -97,7 +96,7 @@ export function Header() {
         aria-label="Все навыки"
       >
         <div className={styles.dialogBody}>
-          <SkillCategoriesList categories={mockSkillData.categories} />
+          <SkillCategoriesList />
         </div>
       </dialog>
     </header>

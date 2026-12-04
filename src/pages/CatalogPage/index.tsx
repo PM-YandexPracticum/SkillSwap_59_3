@@ -31,6 +31,8 @@ interface SkillCategory {
   subcategories: { id: string; name: string }[]
 }
 
+const PREVIEW_LIMIT = 3
+
 const CATEGORY_MAP: Record<string, string> = {
   creative: 'creative',
   languages: 'languages',
@@ -75,10 +77,13 @@ export default function CatalogPage() {
   const [users, setUsers] = useState<DemoUser[]>([])
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoading, setIsLoading] = useState(true)
+
   const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(
     INITIAL_RECOMMENDED_COUNT,
   )
   const recommendedGridRef = useRef<HTMLDivElement | null>(null)
+  const [isPopularExpanded, setIsPopularExpanded] = useState(false)
+  const [isFreshExpanded, setIsFreshExpanded] = useState(false)
 
   useEffect(() => {
     Promise.all([
@@ -125,23 +130,36 @@ export default function CatalogPage() {
     })
   }, [users, categories])
 
-  const popular = useMemo(
-    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount).slice(0, 3),
+  const popularSorted = useMemo(
+    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount),
     [userCards],
   )
 
-  const fresh = useMemo(
+  const freshSorted = useMemo(
     () =>
-      [...userCards]
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-        .slice(0, 3),
+      [...userCards].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
     [userCards],
+  )
+
+  const popularVisible = useMemo(
+    () => (isPopularExpanded ? popularSorted : popularSorted.slice(0, PREVIEW_LIMIT)),
+    [popularSorted, isPopularExpanded],
+  )
+
+  const freshVisible = useMemo(
+    () => (isFreshExpanded ? freshSorted : freshSorted.slice(0, PREVIEW_LIMIT)),
+    [freshSorted, isFreshExpanded],
   )
 
   const recommended = useMemo(() => {
-    const usedIds = new Set([...popular, ...fresh].map((u) => u.id))
+    const usedIds = new Set([
+      ...popularSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
+      ...freshSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
+    ])
     return userCards.filter((u) => !usedIds.has(u.id))
-  }, [userCards, popular, fresh])
+  }, [userCards, popularSorted, freshSorted])
 
   useEffect(() => {
     if (isLoading || recommendedVisibleCount >= recommended.length) {
@@ -189,13 +207,19 @@ export default function CatalogPage() {
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Популярное</h2>
-            <Button className="white">
-              Смотреть все
-              <ChevronRight />
-            </Button>
+            {popularSorted.length > PREVIEW_LIMIT && (
+              <Button
+                type="button"
+                className="white"
+                onClick={() => setIsPopularExpanded((prev) => !prev)}
+              >
+                {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
+                {!isPopularExpanded && <ChevronRight />}
+              </Button>
+            )}
           </div>
           <div className={styles.grid}>
-            {popular.map((user) => (
+            {popularVisible.map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
@@ -204,13 +228,19 @@ export default function CatalogPage() {
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Новое</h2>
-            <Button className="white">
-              Смотреть все
-              <ChevronRight />
-            </Button>
+            {freshSorted.length > PREVIEW_LIMIT && (
+              <Button
+                type="button"
+                className="white"
+                onClick={() => setIsFreshExpanded((prev) => !prev)}
+              >
+                {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
+                {!isFreshExpanded && <ChevronRight />}
+              </Button>
+            )}
           </div>
           <div className={styles.grid}>
-            {fresh.map((user) => (
+            {freshVisible.map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
