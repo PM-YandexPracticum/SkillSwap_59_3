@@ -1,0 +1,48 @@
+.card {
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  transition: color 0.2s;
+}
+
+.iconButton:hover {
+  color: var(--color-text);
+}
+
+.footer {
+  margin-top: var(--space-xl);
+  width: 50%;
+}
+
+.footer button {
+  width: 100%;
+}
+
+@media (width <= 768px) {
+  .footer {
+    width: 100%;
+  }
+}

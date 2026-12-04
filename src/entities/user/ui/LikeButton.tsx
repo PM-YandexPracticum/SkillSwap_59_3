@@ -3,18 +3,17 @@ import heartSymbol from './heart-symbol.svg?raw';
 import styles from './LikeButton.module.css';
 
 export interface LikeButtonProps {
-  /** Текущее состояние лайка */
   isLiked: boolean;
-  /** Количество лайков */
   count?: number;
+  showCount?: boolean;
 }
 
-export function LikeButton({ isLiked: initialIsLiked, count = 808 }: LikeButtonProps) {
+export function LikeButton({ isLiked: initialIsLiked, count = 808, showCount = true }: LikeButtonProps) {
   const [isLiked, setIsLiked] = useState(initialIsLiked);
 
   return (
     <div className={styles.likeButton}>
-      <span className={styles.count}>{count}</span>
+      {showCount && <span className={styles.count}>{count}</span>}
       <button
         type="button"
         className={isLiked ? `${styles.heart} ${styles.isLiked}` : styles.heart}
