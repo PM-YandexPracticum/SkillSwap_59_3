@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { FiltersBar } from '@/widgets/FiltersBar'
 import { UserCard } from '@/widgets/UserCard'
 import { Button } from '@/shared/ui/Button'
+import { ActiveFilters } from './ui/ActiveFilters'
 import styles from './CatalogPage.module.css'
 
 interface DemoUser {
@@ -26,6 +27,11 @@ interface SkillCategory {
   id: string
   name: string
   subcategories: { id: string; name: string }[]
+}
+
+interface City {
+  id: string
+  name: string
 }
 
 const PREVIEW_LIMIT = 3
@@ -73,6 +79,7 @@ function ChevronRight() {
 export default function CatalogPage() {
   const [users, setUsers] = useState<DemoUser[]>([])
   const [categories, setCategories] = useState<SkillCategory[]>([])
+  const [allCities, setAllCities] = useState<City[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isPopularExpanded, setIsPopularExpanded] = useState(false)
   const [isFreshExpanded, setIsFreshExpanded] = useState(false)
@@ -81,10 +88,12 @@ export default function CatalogPage() {
     Promise.all([
       fetch('/db/users.json').then((r) => r.json()),
       fetch('/db/skill-categories.json').then((r) => r.json()),
+      fetch('/db/cities.json').then((r) => r.json()),
     ])
-      .then(([usersData, categoriesData]) => {
+      .then(([usersData, categoriesData, citiesData]) => {
         setUsers(usersData)
         setCategories(categoriesData)
+        setAllCities(citiesData)
       })
       .catch((error) => {
         console.error('Ошибка загрузки моков:', error)
@@ -162,6 +171,8 @@ export default function CatalogPage() {
       <FiltersBar />
 
       <div className={styles.content}>
+        {/* Чипы активных фильтров */}
+        <ActiveFilters categories={categories} allCities={allCities} />
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Популярное</h2>
