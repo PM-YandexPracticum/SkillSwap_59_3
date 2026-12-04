@@ -1,8 +1,11 @@
-import { useNavigate } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import type { AppDispatch, RootState } from '@/store'
+import { login, clearAuthError } from '@/features/auth/model/authSlice'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
-import { Button } from '@/shared/ui/Button'
-import { ButtonLink } from '@/shared/ui/Button'
+import { Button, ButtonLink } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import Input from '@/shared/ui/Input'
 import PasswordInput from '@/shared/ui/PasswordInput'
@@ -42,6 +45,54 @@ function AppleIcon() {
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const dispatch = useDispatch<AppDispatch>()
+
+  const { status, error } = useSelector((state: RootState) => state.auth)
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+
+  const invalidCredentials =
+    'Email или пароль введён неверно. Пожалуйста, проверьте правильность введённых данных'
+
+  const isInvalidCredentials = error === invalidCredentials
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+
+    try {
+      await dispatch(login({ email, password })).unwrap()
+
+      const state = location.state as {
+        from?: {
+          pathname?: string
+          search?: string
+          hash?: string
+        }
+      } | null
+
+      const from = state?.from
+
+      const redirectTo = from?.pathname
+        ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
+        : '/'
+
+      navigate(redirectTo, { replace: true })
+    } catch {
+      // Ошибка уже сохранена в authSlice
+    }
+  }
+
+  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value)
+    dispatch(clearAuthError())
+  }
+
+  const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(event.target.value)
+    dispatch(clearAuthError())
+  }
 
   return (
     <main className={styles.page}>
@@ -76,24 +127,45 @@ export default function LoginPage() {
                 Продолжить с Apple
               </Button>
             </div>
+
             <div className={styles.separator}>
               <span>или</span>
             </div>
-            <form className={styles.loginForm} onSubmit={(event) => event.preventDefault()}>
-              <div className={styles.formFields}>
-                <Input label="Email" name="email" type="email" placeholder="Введите email" />
 
-                <PasswordInput label="Пароль" name="password" placeholder="Введите ваш пароль" />
+            <form className={styles.loginForm} onSubmit={handleSubmit}>
+              <div className={styles.formFields}>
+                <Input
+                  label="Email"
+                  name="email"
+                  type="text"
+                  placeholder="Введите email"
+                  value={email}
+                  onChange={handleEmailChange}
+                  error={isInvalidCredentials ? ' ' : undefined}
+                />
+
+                <PasswordInput
+                  label="Пароль"
+                  name="password"
+                  placeholder="Введите ваш пароль"
+                  value={password}
+                  onChange={handlePasswordChange}
+                  error={isInvalidCredentials ? ' ' : undefined}
+                />
               </div>
 
-              <Button className="filled" type="submit">
-                Войти
+              {error && <p role="alert">{error}</p>}
+
+              <Button className="filled" type="submit" disabled={status === 'loading'}>
+                {status === 'loading' ? 'Входим...' : 'Войти'}
               </Button>
+
               <p className={styles.registerText}>
                 <ButtonLink to="/register">Зарегистрироваться</ButtonLink>
               </p>
             </form>
           </section>
+
           <section className={styles.messagePanel}>
             <IllustratedMessage
               image={bulbIllustration}

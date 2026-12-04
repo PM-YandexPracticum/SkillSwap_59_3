@@ -14,7 +14,6 @@ export interface Skill {
 }
 
 // ─── User ────────────────────────────────────────────────
-// ─── User ────────────────────────────────────────────────
 export type Gender = 'male' | 'female' | 'not_specified'
 
 export interface User {
@@ -67,10 +66,16 @@ export interface SwapRequest {
   updatedAt: string
 }
 
-// ─── Auth ────────────────────────────────────────────────
-export interface AuthUser {
+
+// ─── Public User ────────────────────────────────────────
+
+/** Публичный профиль пользователя без пароля */
+export type PublicUser = Omit<User, 'password'>
+
+// ─── Auth Session ───────────────────────────────────────
+
+/** Данные сохранённой сессии */
+export interface AuthSession {
   id: string
-  name: string
-  email: string
   token: string
 }
