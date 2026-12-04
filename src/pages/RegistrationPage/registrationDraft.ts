@@ -21,16 +21,27 @@ export interface SkillDraft {
   images: File[]
 }
 
-export const registrationCities = ['Санкт-Петербург', 'Самара', 'Саратов', 'Москва', 'Казань', 'Екатеринбург', 'Нижний Новгород']
-
 export const validAccount = (data: AccountDraft) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) && data.password.length >= 8
 
-export const validProfile = (data: ProfileDraft) =>
-  Boolean(data.name.trim() && data.birthDate && Number.isFinite(data.birthDate.getTime()) &&
-    data.birthDate <= new Date() && ['not_specified', 'male', 'female'].includes(data.gender) &&
-    registrationCities.includes(data.city) && data.avatar?.type.startsWith('image/') && data.skills.length)
+export const validProfile = (data: ProfileDraft, cities: readonly string[]) =>
+  Boolean(
+    data.name.trim() &&
+    data.birthDate &&
+    Number.isFinite(data.birthDate.getTime()) &&
+    data.birthDate <= new Date() &&
+    ['not_specified', 'male', 'female'].includes(data.gender) &&
+    cities.includes(data.city) &&
+    data.avatar?.type.startsWith('image/') &&
+    data.skills.length,
+  )
 
 export const validSkill = (data: SkillDraft) =>
-  Boolean(data.skillName.trim() && data.categoryIds.length && data.subcategoryIds.length &&
-    data.description.trim() && data.images.length && data.images.every((file) => file.type.startsWith('image/')))
+  Boolean(
+    data.skillName.trim() &&
+    data.categoryIds.length &&
+    data.subcategoryIds.length &&
+    data.description.trim() &&
+    data.images.length &&
+    data.images.every((file) => file.type.startsWith('image/')),
+  )

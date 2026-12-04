@@ -1,4 +1,4 @@
-import { registrationCities, validProfile, type ProfileDraft } from '../registrationDraft'
+import { validProfile, type ProfileDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
@@ -39,21 +39,33 @@ const subcategories = [
 
 type Props = {
   data: ProfileDraft
+  cities: readonly string[] 
   onChange: (data: ProfileDraft) => void
   onClose?: () => void
   onBack?: () => void
   onContinue?: () => void
 }
 
-export function RegistrationProfileStep({ data, onChange, onClose, onBack, onContinue }: Props) {
+export function RegistrationProfileStep({
+  data,
+  cities,
+  onChange,
+  onClose,
+  onBack,
+  onContinue,
+}: Props) {
   const { gender, categories: selectedCategories, skills: selectedSkills } = data
   const setSelectedSkills = (skills: string[]) => onChange({ ...data, skills })
   const availableSkills = subcategories.filter((item) => selectedCategories.includes(item.category))
 
   function changeCategories(next: string[]) {
-    onChange({ ...data, categories: next, skills: selectedSkills.filter((value) =>
-      subcategories.some((item) => item.value === value && next.includes(item.category)),
-    ) })
+    onChange({
+      ...data,
+      categories: next,
+      skills: selectedSkills.filter((value) =>
+        subcategories.some((item) => item.value === value && next.includes(item.category)),
+      ),
+    })
   }
 
   return (
@@ -65,35 +77,91 @@ export function RegistrationProfileStep({ data, onChange, onClose, onBack, onCon
       <div className={styles.content}>
         <StepIndicator currentStep={2} />
         <div className={styles.panels}>
-          <form className={styles.formPanel} onSubmit={(event) => {
-            event.preventDefault()
-            if (validProfile(data)) onContinue?.()
-          }}>
-            <div className={styles.avatar}><AvatarUpload value={data.avatar} onChange={(avatar) => onChange({ ...data, avatar })} /></div>
+          <form
+            className={styles.formPanel}
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (validProfile(data, cities)) onContinue?.()
+            }}
+          >
+            <div className={styles.avatar}>
+              <AvatarUpload
+                value={data.avatar}
+                onChange={(avatar) => onChange({ ...data, avatar })}
+              />
+            </div>
             <div className={styles.fields}>
-              <Input label="Имя" name="name" placeholder="Введите ваше имя" value={data.name} onChange={(event) => onChange({ ...data, name: event.target.value })} />
+              <Input
+                label="Имя"
+                name="name"
+                placeholder="Введите ваше имя"
+                value={data.name}
+                onChange={(event) => onChange({ ...data, name: event.target.value })}
+              />
               <div className={styles.dateGender}>
-                <DateField value={data.birthDate} onChange={(birthDate) => onChange({ ...data, birthDate })} />
-                <SelectField label="Пол" name="gender" options={genders} value={gender} onChange={(gender) => onChange({ ...data, gender })} />
+                <DateField
+                  value={data.birthDate}
+                  onChange={(birthDate) => onChange({ ...data, birthDate })}
+                />
+                <SelectField
+                  label="Пол"
+                  name="gender"
+                  options={genders}
+                  value={gender}
+                  onChange={(gender) => onChange({ ...data, gender })}
+                />
               </div>
-              <CityCombobox cities={registrationCities} value={data.city} onChange={(city) => onChange({ ...data, city })} />
-              <SkillMultiSelect label="Категория навыка, которому хотите научиться" placeholder="Выберите категорию" options={categories} value={selectedCategories} onChange={changeCategories} />
-              <SkillMultiSelect label="Подкатегория навыка, которому хотите научиться" placeholder="Выберите подкатегорию" options={availableSkills} value={selectedSkills} onChange={setSelectedSkills} />
+              <CityCombobox
+                cities={cities}
+                value={data.city}
+                onChange={(city) => onChange({ ...data, city })}
+              />
+              <SkillMultiSelect
+                label="Категория навыка, которому хотите научиться"
+                placeholder="Выберите категорию"
+                options={categories}
+                value={selectedCategories}
+                onChange={changeCategories}
+              />
+              <SkillMultiSelect
+                label="Подкатегория навыка, которому хотите научиться"
+                placeholder="Выберите подкатегорию"
+                options={availableSkills}
+                value={selectedSkills}
+                onChange={setSelectedSkills}
+              />
               {selectedSkills.length > 0 && (
                 <div className={styles.chips}>
-                  {availableSkills.filter((item) => selectedSkills.includes(item.value)).map((item) => (
-                    <RemovableChip key={item.value} label={item.label} onRemove={() => setSelectedSkills(selectedSkills.filter((value) => value !== item.value))} />
-                  ))}
+                  {availableSkills
+                    .filter((item) => selectedSkills.includes(item.value))
+                    .map((item) => (
+                      <RemovableChip
+                        key={item.value}
+                        label={item.label}
+                        onRemove={() =>
+                          setSelectedSkills(selectedSkills.filter((value) => value !== item.value))
+                        }
+                      />
+                    ))}
                 </div>
               )}
             </div>
             <div className={styles.actions}>
-              <Button className="outline" onClick={onBack}>Назад</Button>
-              <Button className="filled" type="submit" disabled={!validProfile(data)}>Продолжить</Button>
+              <Button className="outline" onClick={onBack}>
+                Назад
+              </Button>
+              <Button className="filled" type="submit" disabled={!validProfile(data, cities)}>
+                Продолжить
+              </Button>
             </div>
           </form>
           <section className={styles.messagePanel}>
-            <IllustratedMessage image={illustration} imageAlt="Иллюстрация человека" title="Расскажите немного о себе" description="Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена" />
+            <IllustratedMessage
+              image={illustration}
+              imageAlt="Иллюстрация человека"
+              title="Расскажите немного о себе"
+              description="Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена"
+            />
           </section>
         </div>
       </div>
