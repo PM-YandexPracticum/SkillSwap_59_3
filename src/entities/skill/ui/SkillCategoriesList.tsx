@@ -1,13 +1,9 @@
+import { useEffect, useId, useState } from 'react'
 import type { FC, ReactNode } from 'react'
-import {
-  mockSkillData,
-  type SkillCategory,
-  type SkillSubcategory,
-} from '@/entities/skill/model/mockSkillData'
+import { loadSkillCategories, type SkillCategory, type SkillSubcategory } from '@/entities/skillCategory'
 import styles from './SkillCategoriesList.module.css'
 
 export interface SkillCategoriesListProps {
-  categories?: SkillCategory[]
   onSelectSubcategory?: (category: SkillCategory, subcategory: SkillSubcategory) => void
   getSubcategoryHref?: (category: SkillCategory, subcategory: SkillSubcategory) => string
   className?: string
@@ -151,17 +147,42 @@ const categoryIcons: Record<string, ReactNode> = {
 }
 
 export const SkillCategoriesList: FC<SkillCategoriesListProps> = ({
-  categories = mockSkillData.categories,
   onSelectSubcategory,
   getSubcategoryHref,
   className,
 }) => {
+  const listId = useId()
+  const [categories, setCategories] = useState<SkillCategory[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [hasError, setHasError] = useState(false)
+
+  useEffect(() => {
+    let active = true
+
+    loadSkillCategories()
+      .then((data) => {
+        if (active) setCategories(data)
+      })
+      .catch(() => {
+        if (active) setHasError(true)
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
   const rootClassName = className
     ? `${styles['skill-categories-list']} ${className}`
     : styles['skill-categories-list']
 
   return (
     <div className={rootClassName}>
+      {isLoading && <p role="status">Загрузка категорий…</p>}
+      {hasError && <p role="alert">Не удалось загрузить категории навыков.</p>}
       {categories.map((category) => {
         const iconModifier = styles[`skill-categories-list__icon--${category.id}`] ?? ''
 
@@ -169,7 +190,7 @@ export const SkillCategoriesList: FC<SkillCategoriesListProps> = ({
           <div
             key={category.id}
             className={styles['skill-categories-list__category']}
-            aria-labelledby={`category-title-${category.id}`}
+            aria-labelledby={`${listId}-category-title-${category.id}`}
           >
             <span className={`${styles['skill-categories-list__icon']} ${iconModifier}`}>
               {categoryIcons[category.id] ?? null}
@@ -177,7 +198,7 @@ export const SkillCategoriesList: FC<SkillCategoriesListProps> = ({
 
             <div className={styles['skill-categories-list__content']}>
               <h2
-                id={`category-title-${category.id}`}
+                id={`${listId}-category-title-${category.id}`}
                 className={styles['skill-categories-list__title']}
               >
                 {category.name}
