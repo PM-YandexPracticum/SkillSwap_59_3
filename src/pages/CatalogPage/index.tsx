@@ -1,8 +1,11 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { FiltersBar } from '@/widgets/FiltersBar'
 import { UserCard } from '@/widgets/UserCard'
 import { Button } from '@/shared/ui/Button'
 import styles from './CatalogPage.module.css'
+
+const INITIAL_RECOMMENDED_COUNT = 9
+const RECOMMENDED_BATCH_SIZE = 6
 
 interface DemoUser {
   id: string
@@ -72,6 +75,10 @@ export default function CatalogPage() {
   const [users, setUsers] = useState<DemoUser[]>([])
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(
+    INITIAL_RECOMMENDED_COUNT,
+  )
+  const recommendedGridRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     Promise.all([
@@ -133,8 +140,42 @@ export default function CatalogPage() {
 
   const recommended = useMemo(() => {
     const usedIds = new Set([...popular, ...fresh].map((u) => u.id))
-    return userCards.filter((u) => !usedIds.has(u.id)).slice(0, 9)
+    return userCards.filter((u) => !usedIds.has(u.id))
   }, [userCards, popular, fresh])
+
+  useEffect(() => {
+    if (isLoading || recommendedVisibleCount >= recommended.length) {
+      return
+    }
+
+    let timeoutId: number | undefined
+
+    const handleScroll = () => {
+      window.clearTimeout(timeoutId)
+
+      const grid = recommendedGridRef.current
+      if (!grid || grid.getBoundingClientRect().bottom > window.innerHeight) {
+        return
+      }
+
+      timeoutId = window.setTimeout(() => {
+        const currentGrid = recommendedGridRef.current
+
+        if (currentGrid && currentGrid.getBoundingClientRect().bottom <= window.innerHeight) {
+          setRecommendedVisibleCount((count) =>
+            Math.min(count + RECOMMENDED_BATCH_SIZE, recommended.length),
+          )
+        }
+      }, 1000)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.clearTimeout(timeoutId)
+    }
+  }, [isLoading, recommended.length, recommendedVisibleCount])
 
   if (isLoading) {
     return <div className={styles.page}>Загрузка...</div>
@@ -179,8 +220,8 @@ export default function CatalogPage() {
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Рекомендуем</h2>
           </div>
-          <div className={styles.grid}>
-            {recommended.map((user) => (
+          <div className={styles.grid} ref={recommendedGridRef}>
+            {recommended.slice(0, recommendedVisibleCount).map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
