@@ -1,15 +1,18 @@
 import { SkillDetails } from '@/entities/skill/ui';
 import { Button } from '@/shared/ui/Button';
 import { LikeButton } from '@/entities/user';
+import type { Photo } from '@/entities/skill/ui/SkillGallery';
 import styles from './SkillOfferCard.module.css';
 
-const mockPhotos = [
-  { id: '1', src: 'https://picsum.photos/600/400?random=1', alt: 'Барабаны 1' },
-  { id: '2', src: 'https://picsum.photos/600/400?random=2', alt: 'Барабаны 2' },
-  { id: '3', src: 'https://picsum.photos/600/400?random=3', alt: 'Барабаны 3' },
-];
+export interface SkillOfferCardProps {
+  title: string;
+  category: string;
+  subcategory: string;
+  description: string;
+  photos: Photo[];
+}
 
-export const SkillOfferCard = () => {
+export const SkillOfferCard = ({ title, category, subcategory, description, photos }: SkillOfferCardProps) => {
   return (
     <div className={styles.card}>
       <div className={styles.actions}>
@@ -23,11 +26,11 @@ export const SkillOfferCard = () => {
       </div>
 
       <SkillDetails
-        title="Игра на барабанах"
-        category="Музыка и звук"
-        subcategory="Ударные инструменты"
-        description="Научу играть на барабанах с нуля. Разберем базовые ритмы, технику и координацию. Подойдет для новичков и тех, кто хочет прокачать свои навыки."
-        photos={mockPhotos}
+        title={title}
+        category={category}
+        subcategory={subcategory}
+        description={description}
+        photos={photos}
         showArrows={true}
       />
 
