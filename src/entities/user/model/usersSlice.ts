@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import type { PublicUser } from '@/shared/types'
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import type { PublicUser, User } from '@/shared/types'
 import { loadUsers } from './loadUsers'
 
 interface UsersState {
@@ -14,22 +14,19 @@ const initialState: UsersState = {
   error: null,
 }
 
-/**
- * Загружает пользователей и удаляет пароли
- * перед сохранением данных в Redux.
- */
+function toPublicUser(user: User): PublicUser {
+  const { password, ...publicUser } = user
+  void password
+
+  return publicUser
+}
+
 export const fetchUsers = createAsyncThunk<PublicUser[], void, { rejectValue: string }>(
   'users/fetchUsers',
   async (_, { rejectWithValue }) => {
     try {
       const users = await loadUsers()
-
-      return users.map((user) => {
-        const { password, ...publicUser } = user
-        void password
-
-        return publicUser
-      })
+      return users.map(toPublicUser)
     } catch {
       return rejectWithValue('Не удалось загрузить пользователей')
     }
@@ -39,7 +36,22 @@ export const fetchUsers = createAsyncThunk<PublicUser[], void, { rejectValue: st
 const usersSlice = createSlice({
   name: 'users',
   initialState,
-  reducers: {},
+  reducers: {
+    setUser: (state, action: PayloadAction<PublicUser>) => {
+      const existingIndex = state.users.findIndex(
+        (user) => user.id === action.payload.id,
+      )
+
+      if (existingIndex >= 0) {
+        state.users[existingIndex] = action.payload
+      } else {
+        state.users.push(action.payload)
+      }
+    },
+    clearUsers: (state) => {
+      state.users = []
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchUsers.pending, (state) => {
@@ -56,5 +68,7 @@ const usersSlice = createSlice({
       })
   },
 })
+
+export const { setUser, clearUsers } = usersSlice.actions
 
 export default usersSlice.reducer

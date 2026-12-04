@@ -1,5 +1,7 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { loadUsers } from '@/entities/user/model/loadUsers'
+import { setUser, clearUsers } from '@/entities/user/model/usersSlice'
+import type { User } from '@/shared/types'
 import { saveAuthSession, clearAuthSession, getAuthSession } from './authUtils'
 
 interface LoginCredentials {
@@ -22,15 +24,27 @@ const initialState: AuthState = {
 const INVALID_CREDENTIALS =
   'Email или пароль введён неверно. Пожалуйста, проверьте правильность введённых данных'
 
-export const login = createAsyncThunk<string, LoginCredentials, { rejectValue: string }>(
+function toPublicUser(user: User) {
+  const { password, ...publicUser } = user
+  void password
+
+  return publicUser
+}
+
+export const login = createAsyncThunk<
+  string,
+  LoginCredentials,
+  { rejectValue: string }
+>(
   'auth/login',
-  async ({ email, password }, { rejectWithValue }) => {
+  async ({ email, password }, { rejectWithValue, dispatch }) => {
     try {
       const users = await loadUsers()
 
       const user = users.find(
         (item) =>
-          item.email.toLowerCase() === email.trim().toLowerCase() && item.password === password,
+          item.email.toLowerCase() === email.trim().toLowerCase() &&
+          item.password === password,
       )
 
       if (!user) {
@@ -38,6 +52,7 @@ export const login = createAsyncThunk<string, LoginCredentials, { rejectValue: s
       }
 
       saveAuthSession(user.id)
+      dispatch(setUser(toPublicUser(user)))
 
       return user.id
     } catch {
@@ -46,13 +61,21 @@ export const login = createAsyncThunk<string, LoginCredentials, { rejectValue: s
   },
 )
 
-export const logoutUser = createAsyncThunk('auth/logout', async () => {
-  clearAuthSession()
-})
+export const logoutUser = createAsyncThunk(
+  'auth/logout',
+  async (_, { dispatch }) => {
+    clearAuthSession()
+    dispatch(clearUsers())
+  },
+)
 
-export const initializeAuth = createAsyncThunk<string | null, void, { rejectValue: string }>(
+export const initializeAuth = createAsyncThunk<
+  string | null,
+  void,
+  { rejectValue: string }
+>(
   'auth/initialize',
-  async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue, dispatch }) => {
     try {
       const session = getAuthSession()
 
@@ -67,6 +90,8 @@ export const initializeAuth = createAsyncThunk<string | null, void, { rejectValu
         clearAuthSession()
         return null
       }
+
+      dispatch(setUser(toPublicUser(user)))
 
       return user.id
     } catch {
