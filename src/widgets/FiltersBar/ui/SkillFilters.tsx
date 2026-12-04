@@ -52,7 +52,9 @@ export function SkillFilters() {
           const subIds = category.subcategories.map((s) => s.id)
           const isCategorySelected = selectedIds.includes(category.id)
           const selectedChildren = subIds.filter((id) => selectedIds.includes(id)).length
-          const isChecked = isCategorySelected || (subIds.length > 0 && subIds.every((id) => selectedIds.includes(id)))
+          const isChecked =
+            isCategorySelected ||
+            (subIds.length > 0 && subIds.every((id) => selectedIds.includes(id)))
           const isIndeterminate = !isCategorySelected && selectedChildren > 0 && !isChecked
           const isExpanded = expandedId === category.id
 
@@ -84,7 +86,8 @@ export function SkillFilters() {
                   {category.subcategories.map((subcategory) => (
                     <li className={styles.subcategory} key={subcategory.id}>
                       <Checkbox
-                        checked={selectedIds.includes(subcategory.id)}
+                        checked={isCategorySelected || selectedIds.includes(subcategory.id)}
+                        disabled={isCategorySelected}
                         label={subcategory.name}
                         onChange={() => dispatch(toggleCategory(subcategory.id))}
                       />
