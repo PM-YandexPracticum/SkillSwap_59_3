@@ -63,3 +63,4 @@ export default function RegistrationPage() {
 
   return <RegistrationSkillStep data={skill} onChange={setSkill} onBack={() => setStep(2)} />
 }
+

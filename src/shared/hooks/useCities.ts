@@ -29,3 +29,4 @@ export function useCities(): { cities: string[]; isLoading: boolean } {
 
   return { cities, isLoading }
 }
+
