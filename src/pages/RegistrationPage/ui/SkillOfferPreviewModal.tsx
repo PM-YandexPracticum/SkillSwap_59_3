@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react'
 import { SkillDetails } from '@/entities/skill/ui/SkillDetails'
 import type { Photo } from '@/entities/skill/ui/SkillGallery'
-import { mockSkillData } from '@/entities/skill/model/mockSkillData'
+import type { SkillCategory } from '@/entities/skillCategory'
 import { Button } from '@/shared/ui/Button'
 import type { SkillDraft } from '../registrationDraft'
 import styles from './SkillOfferPreviewModal.module.css'
 
 export interface SkillOfferPreviewModalProps {
   data: SkillDraft
+  categoriesData: SkillCategory[]
   onEdit: () => void
   onConfirm: () => void
 }
 
-export function SkillOfferPreviewModal({ data, onEdit, onConfirm }: SkillOfferPreviewModalProps) {
+export function SkillOfferPreviewModal({ data, categoriesData, onEdit, onConfirm }: SkillOfferPreviewModalProps) {
   const [photos, setPhotos] = useState<Photo[]>([])
 
   useEffect(() => {
@@ -45,16 +46,16 @@ export function SkillOfferPreviewModal({ data, onEdit, onConfirm }: SkillOfferPr
     }
   }, [onEdit])
 
-  const categories = mockSkillData.categories
-  const category = categories
-    .filter((item) => data.categoryIds.includes(item.id))
-    .map((item) => item.name)
-    .join(', ')
-  const subcategory = categories
-    .flatMap((item) => item.subcategories)
-    .filter((item) => data.subcategoryIds.includes(item.id))
-    .map((item) => item.name)
-    .join(', ')
+const category = categoriesData
+  .filter((item) => data.categoryIds.includes(item.id))
+  .map((item) => item.name)
+  .join(', ')
+
+const subcategory = categoriesData
+  .flatMap((item) => item.subcategories)
+  .filter((item) => data.subcategoryIds.includes(item.id))
+  .map((item) => item.name)
+  .join(', ')
 
   return (
     <div
