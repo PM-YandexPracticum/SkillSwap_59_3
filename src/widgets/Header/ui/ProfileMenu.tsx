@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { ROUTES } from '@/shared/lib/constants'
 import styles from './ProfileMenu.module.css'
 
 interface ProfileMenuProps {
@@ -33,13 +35,13 @@ export function ProfileMenu({ isOpen, onClose, onLogout }: ProfileMenuProps) {
   return (
     <ul className={styles.dropdown} ref={rootRef}>
       <li>
-        <button
-          type="button"
+        <Link
+          to={ROUTES.PROFILE}
           className={styles.item}
           onClick={onClose}
         >
           Личный кабинет
-        </button>
+        </Link>
       </li>
 
       <li>
