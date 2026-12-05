@@ -23,6 +23,8 @@ export interface User {
   name: string
   /** Ссылка на фотографию: путь из public */
   photo: string
+  /** Пути к фотографиям галереи пользователя (навык) */
+  galleryImages: string[]
   /** Город */
   city: string
   /** Возраст */
@@ -37,6 +39,8 @@ export interface User {
   createdAt: string
   /** Название навыка, которому пользователь может научить */
   skillToTeach: string
+    /** Описание занятия, которому пользователь может научить */
+  skillToTeachDescription: string
   /** ID подкатегории из справочника навыков, соответствующей skillToTeach */
   skillToTeachSubcategoryId: string
   /** ID подкатегорий из справочника навыков, которым хочет научиться */
