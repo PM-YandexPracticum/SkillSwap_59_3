@@ -1,0 +1,58 @@
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) 0;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+.date {
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.description {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text);
+}
+
+/* :hover по заданию для конпки не было */
+.button {
+  align-self: flex-start;
+  margin-top: var(--space-lg);
+  width: 114px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: var(--color-text);
+}
