@@ -9,7 +9,10 @@ import { loadUsers } from '@/entities/user/model/loadUsers'
 import { SuccessModal } from '@/shared/ui/SuccessModal'
 import { RegistrationAccountStep } from './ui/RegistrationAccountStep'
 import { RegistrationProfileStep } from './ui/RegistrationProfileStep'
-import { RegistrationSkillStep, type RegistrationSkillStepPayload } from './ui/RegistrationSkillStep'
+import {
+  RegistrationSkillStep,
+  type RegistrationSkillStepPayload,
+} from './ui/RegistrationSkillStep'
 import {
   validAccount,
   validProfile,
@@ -56,7 +59,7 @@ export default function RegistrationPage() {
 
     const users = await loadUsers()
     const emailTaken = users.some(
-      (user) => user.email.toLowerCase() === account.email.trim().toLowerCase()
+      (user) => user.email.toLowerCase() === account.email.trim().toLowerCase(),
     )
 
     if (emailTaken) {
@@ -81,7 +84,13 @@ export default function RegistrationPage() {
       galleryImages,
       city: profile.city,
       age: calculateAge(profile.birthDate),
-      birthDate: profile.birthDate ? profile.birthDate.toISOString().split('T')[0] : '',
+      birthDate: profile.birthDate
+        ? [
+            profile.birthDate.getFullYear(),
+            String(profile.birthDate.getMonth() + 1).padStart(2, '0'),
+            String(profile.birthDate.getDate()).padStart(2, '0'),
+          ].join('-')
+        : '',
       gender: profile.gender as User['gender'],
       about: '',
       createdAt: new Date().toISOString(),
@@ -133,8 +142,11 @@ export default function RegistrationPage() {
       <RegistrationProfileStep
         data={profile}
         onChange={setProfile}
+        onClose={handleClose}
         onBack={() => setStep(1)}
-        onContinue={() => { if (validProfile(profile)) setStep(3) }}
+        onContinue={() => {
+          if (validProfile(profile)) setStep(3)
+        }}
       />
     )
   }
