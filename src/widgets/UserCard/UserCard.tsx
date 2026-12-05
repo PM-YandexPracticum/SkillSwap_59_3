@@ -41,7 +41,11 @@ export function UserCard({
       <div className={styles.userBlock}>
         <UserInfo name={name} city={city} age={age} photo={photo} />
         <div className={styles.likeButton}>
-          <LikeButton isLiked={isLiked} count={likesCount} />
+          <LikeButton
+            key={isLiked ? 'liked' : 'unliked'}
+            isLiked={isLiked}
+            count={likesCount}
+          />
         </div>
       </div>
 

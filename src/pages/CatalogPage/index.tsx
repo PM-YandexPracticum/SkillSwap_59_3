@@ -1,40 +1,43 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { fetchUsers } from '@/entities/user/model/usersSlice'
+import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import { FiltersBar } from '@/widgets/FiltersBar'
 import { UserCard } from '@/widgets/UserCard'
 import { Button } from '@/shared/ui/Button'
+import { ActiveFilters } from './ui/ActiveFilters'
 import styles from './CatalogPage.module.css'
 
-interface DemoUser {
+const INITIAL_RECOMMENDED_COUNT = 9
+const RECOMMENDED_BATCH_SIZE = 6
+
+interface City {
   id: string
   name: string
-  email: string
-  photo: string
-  city: string
-  age: number
-  birthDate: string
-  gender: string
-  about: string
-  createdAt: string
-  skillToTeach: string
-  skillToTeachSubcategoryId: string
-  skillsToLearn: string[]
-  likedByUserIds: string[]
-  likedUserIds: string[]
 }
 
-interface SkillCategory {
-  id: string
-  name: string
-  subcategories: { id: string; name: string }[]
-}
+const PREVIEW_LIMIT = 3
 
 const CATEGORY_MAP: Record<string, string> = {
-  creative: 'creative',
+  creativity: 'creative',
   languages: 'languages',
   business: 'business',
   education: 'education',
   health: 'health',
   home: 'home',
+}
+
+function getAge(birthDate: string): number {
+  const today = new Date()
+  const birth = new Date(`${birthDate}T00:00:00`)
+  let age = today.getFullYear() - birth.getFullYear()
+  const monthDifference = today.getMonth() - birth.getMonth()
+
+  if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birth.getDate())) {
+    age -= 1
+  }
+
+  return Math.max(0, age)
 }
 
 function getCategoryColor(subcategoryId: string, categories: SkillCategory[]): string {
@@ -69,23 +72,52 @@ function ChevronRight() {
 }
 
 export default function CatalogPage() {
-  const [users, setUsers] = useState<DemoUser[]>([])
+  const dispatch = useAppDispatch()
+  const users = useAppSelector((state) => state.users.users)
+  const usersStatus = useAppSelector((state) => state.users.status)
+  const usersError = useAppSelector((state) => state.users.error)
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
+
   const [categories, setCategories] = useState<SkillCategory[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [allCities, setAllCities] = useState<City[]>([])
+  const [isReferenceDataLoading, setIsReferenceDataLoading] = useState(true)
+
+  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(
+    INITIAL_RECOMMENDED_COUNT,
+  )
+  const recommendedGridRef = useRef<HTMLDivElement | null>(null)
+  const [isPopularExpanded, setIsPopularExpanded] = useState(false)
+  const [isFreshExpanded, setIsFreshExpanded] = useState(false)
 
   useEffect(() => {
+    void dispatch(fetchUsers())
+  }, [dispatch])
+
+  useEffect(() => {
+    let isMounted = true
+
     Promise.all([
-      fetch('/db/users.json').then((r) => r.json()),
-      fetch('/db/skill-categories.json').then((r) => r.json()),
+      loadSkillCategories(),
+      fetch('/db/cities.json').then((response) => {
+        if (!response.ok) throw new Error('Не удалось загрузить города')
+        return response.json() as Promise<City[]>
+      }),
     ])
-      .then(([usersData, categoriesData]) => {
-        setUsers(usersData)
+      .then(([categoriesData, citiesData]) => {
+        if (!isMounted) return
         setCategories(categoriesData)
+        setAllCities(citiesData)
       })
-      .catch((error) => {
-        console.error('Ошибка загрузки моков:', error)
+      .catch((error: unknown) => {
+        console.error('Ошибка загрузки справочников:', error)
       })
-      .finally(() => setIsLoading(false))
+      .finally(() => {
+        if (isMounted) setIsReferenceDataLoading(false)
+      })
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   const userCards = useMemo(() => {
@@ -98,9 +130,9 @@ export default function CatalogPage() {
         },
       ]
 
-      const learnSkills = user.skillsToLearn.map((subId) => ({
-        name: getSubcategoryName(subId, categories),
-        category: getCategoryColor(subId, categories),
+      const learnSkills = user.skillsToLearn.map((subcategoryId) => ({
+        name: getSubcategoryName(subcategoryId, categories),
+        category: getCategoryColor(subcategoryId, categories),
         skillType: 'learn' as const,
       }))
 
@@ -108,36 +140,87 @@ export default function CatalogPage() {
         id: user.id,
         name: user.name,
         city: user.city,
-        age: user.age,
+        age: getAge(user.birthDate),
         photo: user.photo,
-        isLiked: false,
+        isLiked: Boolean(currentUserId && user.likedByUserIds.includes(currentUserId)),
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
         createdAt: user.createdAt,
       }
     })
-  }, [users, categories])
+  }, [users, categories, currentUserId])
 
-  const popular = useMemo(
-    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount).slice(0, 3),
+  const popularSorted = useMemo(
+    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount),
     [userCards],
   )
 
-  const fresh = useMemo(
+  const freshSorted = useMemo(
     () =>
-      [...userCards]
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-        .slice(0, 3),
+      [...userCards].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
     [userCards],
+  )
+
+  const popularVisible = useMemo(
+    () => (isPopularExpanded ? popularSorted : popularSorted.slice(0, PREVIEW_LIMIT)),
+    [popularSorted, isPopularExpanded],
+  )
+
+  const freshVisible = useMemo(
+    () => (isFreshExpanded ? freshSorted : freshSorted.slice(0, PREVIEW_LIMIT)),
+    [freshSorted, isFreshExpanded],
   )
 
   const recommended = useMemo(() => {
-    const usedIds = new Set([...popular, ...fresh].map((u) => u.id))
-    return userCards.filter((u) => !usedIds.has(u.id)).slice(0, 9)
-  }, [userCards, popular, fresh])
+    const usedIds = new Set([
+      ...popularSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
+      ...freshSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
+    ])
+    return userCards.filter((u) => !usedIds.has(u.id))
+  }, [userCards, popularSorted, freshSorted])
 
-  if (isLoading) {
+  useEffect(() => {
+    if (usersStatus === 'loading' || isReferenceDataLoading || recommendedVisibleCount >= recommended.length) {
+      return
+    }
+
+    let timeoutId: number | undefined
+
+    const handleScroll = () => {
+      window.clearTimeout(timeoutId)
+
+      const grid = recommendedGridRef.current
+      if (!grid || grid.getBoundingClientRect().bottom > window.innerHeight) {
+        return
+      }
+
+      timeoutId = window.setTimeout(() => {
+        const currentGrid = recommendedGridRef.current
+
+        if (currentGrid && currentGrid.getBoundingClientRect().bottom <= window.innerHeight) {
+          setRecommendedVisibleCount((count) =>
+            Math.min(count + RECOMMENDED_BATCH_SIZE, recommended.length),
+          )
+        }
+      }, 1000)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.clearTimeout(timeoutId)
+    }
+  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount])
+
+  if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
     return <div className={styles.page}>Загрузка...</div>
+  }
+
+  if (usersStatus === 'failed') {
+    return <div className={styles.page}>{usersError ?? 'Не удалось загрузить пользователей'}</div>
   }
 
   return (
@@ -145,16 +228,24 @@ export default function CatalogPage() {
       <FiltersBar />
 
       <div className={styles.content}>
+        {/* Чипы активных фильтров */}
+        <ActiveFilters categories={categories} allCities={allCities} />
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Популярное</h2>
-            <Button className="white">
-              Смотреть все
-              <ChevronRight />
-            </Button>
+            {popularSorted.length > PREVIEW_LIMIT && (
+              <Button
+                type="button"
+                className="white"
+                onClick={() => setIsPopularExpanded((prev) => !prev)}
+              >
+                {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
+                {!isPopularExpanded && <ChevronRight />}
+              </Button>
+            )}
           </div>
           <div className={styles.grid}>
-            {popular.map((user) => (
+            {popularVisible.map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
@@ -163,13 +254,19 @@ export default function CatalogPage() {
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Новое</h2>
-            <Button className="white">
-              Смотреть все
-              <ChevronRight />
-            </Button>
+            {freshSorted.length > PREVIEW_LIMIT && (
+              <Button
+                type="button"
+                className="white"
+                onClick={() => setIsFreshExpanded((prev) => !prev)}
+              >
+                {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
+                {!isFreshExpanded && <ChevronRight />}
+              </Button>
+            )}
           </div>
           <div className={styles.grid}>
-            {fresh.map((user) => (
+            {freshVisible.map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
@@ -179,8 +276,8 @@ export default function CatalogPage() {
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Рекомендуем</h2>
           </div>
-          <div className={styles.grid}>
-            {recommended.map((user) => (
+          <div className={styles.grid} ref={recommendedGridRef}>
+            {recommended.slice(0, recommendedVisibleCount).map((user) => (
               <UserCard key={user.id} {...user} />
             ))}
           </div>
