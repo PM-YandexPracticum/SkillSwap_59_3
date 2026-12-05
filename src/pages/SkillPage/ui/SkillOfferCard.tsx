@@ -10,9 +10,17 @@ export interface SkillOfferCardProps {
   subcategory: string;
   description: string;
   photos: Photo[];
+  detailsClassName?: string;
 }
 
-export const SkillOfferCard = ({ title, category, subcategory, description, photos }: SkillOfferCardProps) => {
+export const SkillOfferCard = ({
+  title,
+  category,
+  subcategory,
+  description,
+  photos,
+  detailsClassName,
+}: SkillOfferCardProps) => {
   return (
     <div className={styles.card}>
       <div className={styles.actions}>
@@ -32,11 +40,9 @@ export const SkillOfferCard = ({ title, category, subcategory, description, phot
         description={description}
         photos={photos}
         showArrows={true}
+        className={detailsClassName}
+        actions={<Button className="filled">Предложить обмен</Button>}
       />
-
-      <div className={styles.footer}>
-        <Button className="filled">Предложить обмен</Button>
-      </div>
     </div>
   );
 };
