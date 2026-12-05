@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchUsers } from '@/entities/user/model/usersSlice'
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
@@ -78,6 +79,9 @@ export default function CatalogPage() {
   const usersError = useAppSelector((state) => state.users.error)
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
 
+  const [searchParams] = useSearchParams()
+  const searchQuery = searchParams.get('search')?.trim().toLowerCase() || ''
+
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [allCities, setAllCities] = useState<City[]>([])
   const [isReferenceDataLoading, setIsReferenceDataLoading] = useState(true)
@@ -150,6 +154,14 @@ export default function CatalogPage() {
     })
   }, [users, categories, currentUserId])
 
+  const searchResults = useMemo(() => {
+    if (!searchQuery) return []
+    return userCards.filter((user) => {
+      const teachSkill = user.skills.find((skill) => skill.skillType === 'teach')
+      return teachSkill ? teachSkill.name.toLowerCase().includes(searchQuery) : false
+    })
+  }, [userCards, searchQuery])
+
   const popularSorted = useMemo(
     () => [...userCards].sort((a, b) => b.likesCount - a.likesCount),
     [userCards],
@@ -182,7 +194,12 @@ export default function CatalogPage() {
   }, [userCards, popularSorted, freshSorted])
 
   useEffect(() => {
-    if (usersStatus === 'loading' || isReferenceDataLoading || recommendedVisibleCount >= recommended.length) {
+    if (
+      usersStatus === 'loading' ||
+      isReferenceDataLoading ||
+      recommendedVisibleCount >= recommended.length ||
+      searchQuery
+    ) {
       return
     }
 
@@ -213,7 +230,7 @@ export default function CatalogPage() {
       window.removeEventListener('scroll', handleScroll)
       window.clearTimeout(timeoutId)
     }
-  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount])
+  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount, searchQuery])
 
   if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
     return <div className={styles.page}>Загрузка...</div>
@@ -228,60 +245,77 @@ export default function CatalogPage() {
       <FiltersBar />
 
       <div className={styles.content}>
-        {/* Чипы активных фильтров */}
         <ActiveFilters categories={categories} allCities={allCities} />
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Популярное</h2>
-            {popularSorted.length > PREVIEW_LIMIT && (
-              <Button
-                type="button"
-                className="white"
-                onClick={() => setIsPopularExpanded((prev) => !prev)}
-              >
-                {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
-                {!isPopularExpanded && <ChevronRight />}
-              </Button>
-            )}
-          </div>
-          <div className={styles.grid}>
-            {popularVisible.map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Новое</h2>
-            {freshSorted.length > PREVIEW_LIMIT && (
-              <Button
-                type="button"
-                className="white"
-                onClick={() => setIsFreshExpanded((prev) => !prev)}
-              >
-                {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
-                {!isFreshExpanded && <ChevronRight />}
-              </Button>
-            )}
-          </div>
-          <div className={styles.grid}>
-            {freshVisible.map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
+        {searchQuery ? (
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                Подходящие предложения: {searchResults.length}
+              </h2>
+            </div>
+            <div className={styles.grid}>
+              {searchResults.map((user) => (
+                <UserCard key={user.id} {...user} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          <>
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Популярное</h2>
+                {popularSorted.length > PREVIEW_LIMIT && (
+                  <Button
+                    type="button"
+                    className="white"
+                    onClick={() => setIsPopularExpanded((prev) => !prev)}
+                  >
+                    {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
+                    {!isPopularExpanded && <ChevronRight />}
+                  </Button>
+                )}
+              </div>
+              <div className={styles.grid}>
+                {popularVisible.map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Рекомендуем</h2>
-          </div>
-          <div className={styles.grid} ref={recommendedGridRef}>
-            {recommended.slice(0, recommendedVisibleCount).map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Новое</h2>
+                {freshSorted.length > PREVIEW_LIMIT && (
+                  <Button
+                    type="button"
+                    className="white"
+                    onClick={() => setIsFreshExpanded((prev) => !prev)}
+                  >
+                    {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
+                    {!isFreshExpanded && <ChevronRight />}
+                  </Button>
+                )}
+              </div>
+              <div className={styles.grid}>
+                {freshVisible.map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
+
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Рекомендуем</h2>
+              </div>
+              <div className={styles.grid} ref={recommendedGridRef}>
+                {recommended.slice(0, recommendedVisibleCount).map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </div>
     </main>
   )

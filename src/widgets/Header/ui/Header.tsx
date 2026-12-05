@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { ButtonLink } from '@/shared/ui/Button'
 import { Logo } from '@/shared/ui/Logo'
 import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
@@ -15,6 +15,7 @@ import styles from './Header.module.css'
 
 export function Header() {
   const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
   const [skillsOpen, setSkillsOpen] = useState(false)
@@ -50,6 +51,17 @@ export function Header() {
     navigate({ pathname: ROUTES.HOME, search: params.toString() })
   }
 
+  function handleSearchChange(value: string) {
+    setQuery(value)
+    if (!value.trim()) {
+      const params = new URLSearchParams(location.search)
+      if (params.has('search')) {
+        params.delete('search')
+        navigate({ pathname: ROUTES.HOME, search: params.toString() }, { replace: true })
+      }
+    }
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -57,7 +69,7 @@ export function Header() {
           <Logo />
         </Link>
         <HeaderNav onOpenSkills={openSkills} skillsOpen={skillsOpen} />
-        <SearchInput value={query} onChange={setQuery} onSubmit={submitSearch} />
+        <SearchInput value={query} onChange={handleSearchChange} onSubmit={submitSearch} />
         <div className={styles.actions}>
           <button
             className={styles.theme}
