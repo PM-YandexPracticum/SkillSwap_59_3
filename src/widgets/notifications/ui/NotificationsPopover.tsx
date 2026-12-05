@@ -1,5 +1,4 @@
 
-import { useState } from 'react'
 import { NotificationItem } from '@/entities/notification'
 import styles from './NotificationsPopover.module.css'
 
@@ -10,35 +9,16 @@ interface Notification {
   date: string
 }
 
-const initialNewNotifications: Notification[] = [
-  {
-    id: 1,
-    title: 'Николай принял ваш обмен',
-    description: 'Перейдите в профиль, чтобы обсудить детали',
-    date: 'сегодня',
-  },
-  {
-    id: 2,
-    title: 'Татьяна приняла ваш обмен',
-    description: 'Примите обмен, чтобы обсудить детали',
-    date: 'сегодня',
-  },
-]
+type PopoverNotification = Notification & {
+  onAction?: () => void
+}
 
-const initialViewedNotifications: Notification[] = [
-  {
-    id: 3,
-    title: 'Олег принял ваш обмен',
-    description: 'Примите обмен, чтобы обсудить детали',
-    date: 'вчера',
-  },
-  {
-    id: 4,
-    title: 'Игорь принял ваш обмен',
-    description: 'Перейдите в профиль, чтобы обсудить детали',
-    date: '23 мая',
-  },
-]
+interface NotificationsPopoverProps {
+  newNotifications: PopoverNotification[]
+  viewedNotifications: Notification[]
+  onReadAll: () => void
+  onClear: () => void
+}
 
 function NotificationIcon() {
   return (
@@ -73,26 +53,12 @@ function NotificationIcon() {
   )
 }
 
-export function NotificationsPopover() {
-  const [newNotifications, setNewNotifications] = useState(
-    initialNewNotifications,
-  )
-  const [viewedNotifications, setViewedNotifications] = useState(
-    initialViewedNotifications,
-  )
-
-  const handleReadAll = () => {
-    setViewedNotifications((current) => [
-      ...newNotifications,
-      ...current,
-    ])
-    setNewNotifications([])
-  }
-
-  const handleClearViewed = () => {
-    setViewedNotifications([])
-  }
-
+export function NotificationsPopover({
+  newNotifications,
+  viewedNotifications,
+  onReadAll,
+  onClear,
+}: NotificationsPopoverProps) {
   return (
     <aside className={styles.popover} aria-label="Уведомления">
       <section className={styles.section}>
@@ -101,7 +67,7 @@ export function NotificationsPopover() {
           <button
             type="button"
             className={styles.action}
-            onClick={handleReadAll}
+            onClick={onReadAll}
           >
             Прочитать все
           </button>
@@ -114,7 +80,8 @@ export function NotificationsPopover() {
               title={notification.title}
               description={notification.description}
               date={notification.date}
-              showAction={true}
+              showAction={Boolean(notification.onAction)}
+              onAction={notification.onAction}
               icon={<NotificationIcon />}
             />
           ))}
@@ -131,7 +98,7 @@ export function NotificationsPopover() {
           <button
             type="button"
             className={styles.action}
-            onClick={handleClearViewed}
+            onClick={onClear}
           >
             Очистить
           </button>
@@ -150,7 +117,9 @@ export function NotificationsPopover() {
           ))}
 
           {viewedNotifications.length === 0 && (
-            <p className={styles.empty}>Просмотренных уведомлений нет</p>
+            <p className={styles.empty}>
+              Просмотренных уведомлений нет
+            </p>
           )}
         </div>
       </section>
