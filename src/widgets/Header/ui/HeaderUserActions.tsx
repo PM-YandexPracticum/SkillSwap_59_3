@@ -1,15 +1,20 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import defaultAvatar from '@/entities/user/ui/user-icon-default.svg'
 import { ROUTES } from '@/shared/lib/constants'
+import { ProfileMenu } from './ProfileMenu'
 import styles from './HeaderUserActions.module.css'
 
 export type HeaderUserActionsProps = {
   name: string
   photo: string
   hasNotifications?: boolean
+  onLogout: () => void
 }
 
-export function HeaderUserActions({ name, photo, hasNotifications = false }: HeaderUserActionsProps) {
+export function HeaderUserActions({ name, photo, hasNotifications = false, onLogout }: HeaderUserActionsProps) {
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
+
   return (
     <div className={styles.userActions}>
       <div className={styles.iconGroup}>
@@ -56,16 +61,32 @@ export function HeaderUserActions({ name, photo, hasNotifications = false }: Hea
         </NavLink>
       </div>
 
-      <span className={styles.name}>{name}</span>
+      <div className={styles.profile} onMouseDown={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          className={styles.profileTrigger}
+          aria-haspopup="menu"
+          aria-expanded={isProfileMenuOpen}
+          onClick={() => setIsProfileMenuOpen((isOpen) => !isOpen)}
+        >
+          <span className={styles.name}>{name}</span>
 
-      <img
-        className={styles.avatar}
-        src={photo}
-        alt={name}
-        onError={(event) => {
-          event.currentTarget.src = defaultAvatar
-        }}
-      />
+          <img
+            className={styles.avatar}
+            src={photo}
+            alt={name}
+            onError={(event) => {
+              event.currentTarget.src = defaultAvatar
+            }}
+          />
+        </button>
+
+        <ProfileMenu
+          isOpen={isProfileMenuOpen}
+          onClose={() => setIsProfileMenuOpen(false)}
+          onLogout={onLogout}
+        />
+      </div>
     </div>
   )
 }
