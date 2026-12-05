@@ -12,7 +12,21 @@ import illustration from './illustration.svg'
 import googleIcon from './google.svg'
 import appleIcon from './apple.svg'
 
-export function RegistrationAccountStep({ data, onChange, onContinue }: { data: AccountDraft; onChange: (data: AccountDraft) => void; onContinue: () => void }) {
+interface RegistrationAccountStepProps {
+  data: AccountDraft
+  onChange: (data: AccountDraft) => void
+  onContinue: () => void
+  onClose: () => void
+  error?: string
+}
+
+export function RegistrationAccountStep({
+  data,
+  onChange,
+  onContinue,
+  onClose,
+  error,
+}: RegistrationAccountStepProps) {
   const { password } = data
 
   return (
@@ -20,7 +34,7 @@ export function RegistrationAccountStep({ data, onChange, onContinue }: { data: 
       {/* === Шапка === */}
       <header className={styles.header}>
         <Logo />
-        <RemovableChip label="Закрыть" onRemove={() => {}} />
+        <RemovableChip label="Закрыть" onRemove={onClose} />
       </header>
 
       {/* === Индикатор шагов === */}
@@ -30,9 +44,7 @@ export function RegistrationAccountStep({ data, onChange, onContinue }: { data: 
 
       {/* === Контент: две колонки === */}
       <div className={styles.content}>
-        {/* Левая колонка — форма (карточка) */}
         <div className={styles.formCard}>
-          {/* Блок полей: соцсети + «или» + инпуты */}
           <div className={styles.form}>
             <div className={styles.socialButtons}>
               <Button
@@ -63,6 +75,7 @@ export function RegistrationAccountStep({ data, onChange, onContinue }: { data: 
                 name="email"
                 value={data.email}
                 onChange={(e) => onChange({ ...data, email: e.target.value })}
+                error={error}
               />
 
               <PasswordInput
@@ -82,9 +95,13 @@ export function RegistrationAccountStep({ data, onChange, onContinue }: { data: 
             </div>
           </div>
 
-          {/* Блок кнопки и ссылки (вынесен из .form для точного gap) */}
           <div className={styles.buttonsBlock}>
-            <Button className="filled" style={{ width: '100%' }} disabled={!validAccount(data)} onClick={onContinue}>
+            <Button
+              className="filled"
+              style={{ width: '100%' }}
+              disabled={!validAccount(data)}
+              onClick={onContinue}
+            >
               Продолжить
             </Button>
 
@@ -94,7 +111,6 @@ export function RegistrationAccountStep({ data, onChange, onContinue }: { data: 
           </div>
         </div>
 
-        {/* Правая колонка — иллюстрация (карточка) */}
         <div className={styles.illustrationCard}>
           <IllustratedMessage
             image={illustration}
