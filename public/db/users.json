@@ -25,7 +25,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-1@test_mail.test",
+    "email": "test_user-1@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_2",
@@ -78,7 +78,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-2@test_mail.test",
+    "email": "test_user-2@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -122,7 +122,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-3@test_mail.test",
+    "email": "test_user-3@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -172,7 +172,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-4@test_mail.test",
+    "email": "test_user-4@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -225,7 +225,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-5@test_mail.test",
+    "email": "test_user-5@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -272,7 +272,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-6@test_mail.test",
+    "email": "test_user-6@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -318,7 +318,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-7@test_mail.test",
+    "email": "test_user-7@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -365,7 +365,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-8@test_mail.test",
+    "email": "test_user-8@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -409,7 +409,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-9@test_mail.test",
+    "email": "test_user-9@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -457,7 +457,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-10@test_mail.test",
+    "email": "test_user-10@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -498,7 +498,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-11@test_mail.test",
+    "email": "test_user-11@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -543,7 +543,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-12@test_mail.test",
+    "email": "test_user-12@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [],
     "likedUserIds": []
@@ -574,7 +574,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-13@test_mail.test",
+    "email": "test_user-13@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_4",
@@ -620,7 +620,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-14@test_mail.test",
+    "email": "test_user-14@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -671,7 +671,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-15@test_mail.test",
+    "email": "test_user-15@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_2",
@@ -712,7 +712,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-16@test_mail.test",
+    "email": "test_user-16@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -752,7 +752,7 @@
     "skillsToLearn": [
       "marketing"
     ],
-    "email": "extra-user-01@test_mail.test",
+    "email": "extra-user-01@test-mail.test",
     "password": "DemoExtra01!",
     "likedByUserIds": [],
     "likedUserIds": [
@@ -783,7 +783,7 @@
       "marketing",
       "sales"
     ],
-    "email": "extra-user-02@test_mail.test",
+    "email": "extra-user-02@test-mail.test",
     "password": "DemoExtra02!",
     "likedByUserIds": [
       "user_46",
@@ -820,7 +820,7 @@
       "personal-brand",
       "resume"
     ],
-    "email": "extra-user-03@test_mail.test",
+    "email": "extra-user-03@test-mail.test",
     "password": "DemoExtra03!",
     "likedByUserIds": [
       "user_17",
@@ -860,7 +860,7 @@
       "time-management",
       "project-management"
     ],
-    "email": "extra-user-04@test_mail.test",
+    "email": "extra-user-04@test-mail.test",
     "password": "DemoExtra04!",
     "likedByUserIds": [
       "user_18",
@@ -897,7 +897,7 @@
     "skillsToLearn": [
       "resume"
     ],
-    "email": "extra-user-05@test_mail.test",
+    "email": "extra-user-05@test-mail.test",
     "password": "DemoExtra05!",
     "likedByUserIds": [
       "user_18",
@@ -936,7 +936,7 @@
       "time-management",
       "project-management"
     ],
-    "email": "extra-user-06@test_mail.test",
+    "email": "extra-user-06@test-mail.test",
     "password": "DemoExtra06!",
     "likedByUserIds": [
       "user_19",
@@ -972,7 +972,7 @@
       "entrepreneurship",
       "drawing"
     ],
-    "email": "extra-user-07@test_mail.test",
+    "email": "extra-user-07@test-mail.test",
     "password": "DemoExtra07!",
     "likedByUserIds": [
       "user_19",
@@ -1010,7 +1010,7 @@
       "photography",
       "video-editing"
     ],
-    "email": "extra-user-08@test_mail.test",
+    "email": "extra-user-08@test-mail.test",
     "password": "DemoExtra08!",
     "likedByUserIds": [
       "user_20",
@@ -1046,7 +1046,7 @@
     "skillsToLearn": [
       "drawing"
     ],
-    "email": "extra-user-09@test_mail.test",
+    "email": "extra-user-09@test-mail.test",
     "password": "DemoExtra09!",
     "likedByUserIds": [
       "user_20",
@@ -1084,7 +1084,7 @@
       "video-editing",
       "music"
     ],
-    "email": "extra-user-10@test_mail.test",
+    "email": "extra-user-10@test-mail.test",
     "password": "DemoExtra10!",
     "likedByUserIds": [
       "user_21",
@@ -1124,7 +1124,7 @@
       "acting",
       "creative-writing"
     ],
-    "email": "extra-user-11@test_mail.test",
+    "email": "extra-user-11@test-mail.test",
     "password": "DemoExtra11!",
     "likedByUserIds": [
       "user_21",
@@ -1161,7 +1161,7 @@
       "art-therapy",
       "decor-diy"
     ],
-    "email": "extra-user-12@test_mail.test",
+    "email": "extra-user-12@test-mail.test",
     "password": "DemoExtra12!",
     "likedByUserIds": [
       "user_24",
@@ -1196,7 +1196,7 @@
     "skillsToLearn": [
       "acting"
     ],
-    "email": "extra-user-13@test_mail.test",
+    "email": "extra-user-13@test-mail.test",
     "password": "DemoExtra13!",
     "likedByUserIds": [
       "user_25",
@@ -1233,7 +1233,7 @@
       "creative-writing",
       "art-therapy"
     ],
-    "email": "extra-user-14@test_mail.test",
+    "email": "extra-user-14@test-mail.test",
     "password": "DemoExtra14!",
     "likedByUserIds": [
       "user_25",
@@ -1272,7 +1272,7 @@
       "decor-diy",
       "english"
     ],
-    "email": "extra-user-15@test_mail.test",
+    "email": "extra-user-15@test-mail.test",
     "password": "DemoExtra15!",
     "likedByUserIds": [
       "user_26",
@@ -1313,7 +1313,7 @@
       "french",
       "spanish"
     ],
-    "email": "extra-user-16@test_mail.test",
+    "email": "extra-user-16@test-mail.test",
     "password": "DemoExtra16!",
     "likedByUserIds": [
       "user_26",
@@ -1347,7 +1347,7 @@
     "skillsToLearn": [
       "english"
     ],
-    "email": "extra-user-17@test_mail.test",
+    "email": "extra-user-17@test-mail.test",
     "password": "DemoExtra17!",
     "likedByUserIds": [
       "user_29",
@@ -1383,7 +1383,7 @@
       "spanish",
       "german"
     ],
-    "email": "extra-user-18@test_mail.test",
+    "email": "extra-user-18@test-mail.test",
     "password": "DemoExtra18!",
     "likedByUserIds": [
       "user_30",
@@ -1421,7 +1421,7 @@
       "chinese",
       "japanese"
     ],
-    "email": "extra-user-19@test_mail.test",
+    "email": "extra-user-19@test-mail.test",
     "password": "DemoExtra19!",
     "likedByUserIds": [
       "user_30",
@@ -1461,7 +1461,7 @@
       "language-exams",
       "personal-development"
     ],
-    "email": "extra-user-20@test_mail.test",
+    "email": "extra-user-20@test-mail.test",
     "password": "DemoExtra20!",
     "likedByUserIds": [
       "user_31",
@@ -1499,7 +1499,7 @@
     "skillsToLearn": [
       "japanese"
     ],
-    "email": "extra-user-21@test_mail.test",
+    "email": "extra-user-21@test-mail.test",
     "password": "DemoExtra21!",
     "likedByUserIds": [
       "user_31",
@@ -1534,7 +1534,7 @@
       "language-exams",
       "personal-development"
     ],
-    "email": "extra-user-22@test_mail.test",
+    "email": "extra-user-22@test-mail.test",
     "password": "DemoExtra22!",
     "likedByUserIds": [
       "user_34",
@@ -1571,7 +1571,7 @@
       "personal-development",
       "learning-skills"
     ],
-    "email": "extra-user-23@test_mail.test",
+    "email": "extra-user-23@test-mail.test",
     "password": "DemoExtra23!",
     "likedByUserIds": [
       "user_35",
@@ -1610,7 +1610,7 @@
       "cognitive-techniques",
       "speed-reading"
     ],
-    "email": "extra-user-24@test_mail.test",
+    "email": "extra-user-24@test-mail.test",
     "password": "DemoExtra24!",
     "likedByUserIds": [
       "user_35",
@@ -1647,7 +1647,7 @@
     "skillsToLearn": [
       "learning-skills"
     ],
-    "email": "extra-user-25@test_mail.test",
+    "email": "extra-user-25@test-mail.test",
     "password": "DemoExtra25!",
     "likedByUserIds": [
       "user_36",
@@ -1686,7 +1686,7 @@
       "cognitive-techniques",
       "speed-reading"
     ],
-    "email": "extra-user-26@test_mail.test",
+    "email": "extra-user-26@test-mail.test",
     "password": "DemoExtra26!",
     "likedByUserIds": [
       "user_36",
@@ -1722,7 +1722,7 @@
       "coaching",
       "cleaning"
     ],
-    "email": "extra-user-27@test_mail.test",
+    "email": "extra-user-27@test-mail.test",
     "password": "DemoExtra27!",
     "likedByUserIds": [
       "user_39",
@@ -1760,7 +1760,7 @@
       "home-finance",
       "cooking"
     ],
-    "email": "extra-user-28@test_mail.test",
+    "email": "extra-user-28@test-mail.test",
     "password": "DemoExtra28!",
     "likedByUserIds": [
       "user_40",
@@ -1796,7 +1796,7 @@
     "skillsToLearn": [
       "cleaning"
     ],
-    "email": "extra-user-29@test_mail.test",
+    "email": "extra-user-29@test-mail.test",
     "password": "DemoExtra29!",
     "likedByUserIds": [
       "user_40",
@@ -1834,7 +1834,7 @@
       "home-finance",
       "cooking"
     ],
-    "email": "extra-user-30@test_mail.test",
+    "email": "extra-user-30@test-mail.test",
     "password": "DemoExtra30!",
     "likedByUserIds": [
       "user_41",
@@ -1874,7 +1874,7 @@
       "houseplants",
       "repairs"
     ],
-    "email": "extra-user-31@test_mail.test",
+    "email": "extra-user-31@test-mail.test",
     "password": "DemoExtra31!",
     "likedByUserIds": [
       "user_41",
@@ -1911,7 +1911,7 @@
       "storage",
       "yoga-meditation"
     ],
-    "email": "extra-user-32@test_mail.test",
+    "email": "extra-user-32@test-mail.test",
     "password": "DemoExtra32!",
     "likedByUserIds": [
       "user_44",
@@ -1946,7 +1946,7 @@
     "skillsToLearn": [
       "houseplants"
     ],
-    "email": "extra-user-33@test_mail.test",
+    "email": "extra-user-33@test-mail.test",
     "password": "DemoExtra33!",
     "likedByUserIds": [
       "user_45",
@@ -1983,7 +1983,7 @@
       "repairs",
       "storage"
     ],
-    "email": "extra-user-34@test_mail.test",
+    "email": "extra-user-34@test-mail.test",
     "password": "DemoExtra34!",
     "likedByUserIds": [
       "user_45",
