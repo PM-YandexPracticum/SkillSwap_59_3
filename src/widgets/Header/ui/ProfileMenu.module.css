@@ -1,6 +1,3 @@
-.root {
-  position: relative;
-}
 
 .trigger {
   display: flex;
@@ -20,6 +17,7 @@
   position: absolute;
   top: calc(100% + 20px); /* в global.css есть --space-xl по сути то же самое, но оставил конкретное значение т.к. по макету не видно изменений в размере отступа */
   right: 0;
+  z-index: 10;
   list-style: none;
   display: flex;
   flex-direction: column;

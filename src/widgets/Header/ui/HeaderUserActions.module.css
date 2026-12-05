@@ -52,8 +52,30 @@
   background-color: var(--color-error);
 }
 
-.name {
+.profile {
+  position: relative;
+  display: flex;
   margin-left: var(--space-2xl);
+}
+
+.profileTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.profileTrigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+.name {
   color: var(--color-text);
   font-family: var(--font-family-main);
   font-size: var(--font-size-base);
@@ -70,7 +92,6 @@
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  margin-left: var(--space-sm);
   border-radius: 50%;
   object-fit: cover;
 }
