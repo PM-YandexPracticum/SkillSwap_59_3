@@ -3,6 +3,13 @@
     "id": "user_1",
     "name": "Иван",
     "photo": "/images/user_1_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Владимир",
     "age": 34,
     "birthDate": "1992-04-08",
@@ -10,6 +17,7 @@
     "about": "Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое",
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Разберём посадку за установкой, хват палочек и базовый рок-ритм. Научимся играть его под метроном.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -17,7 +25,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-1@test_mail.test",
+    "email": "test_user-1@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_2",
@@ -48,6 +56,13 @@
     "id": "user_2",
     "name": "Анна",
     "photo": "/images/user_2_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Волгоград",
     "age": 26,
     "birthDate": "2000-09-21",
@@ -55,6 +70,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Потренируем координацию рук и ног. Начнём с простого грува на хай-хэте, малом и бас-барабане.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -62,7 +78,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-2@test_mail.test",
+    "email": "test_user-2@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -84,6 +100,13 @@
     "id": "user_3",
     "name": "Максим",
     "photo": "/images/user_3_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Воронеж",
     "age": 23,
     "birthDate": "2003-01-30",
@@ -91,6 +114,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Освоим одиночные и двойные удары, а затем перенесём упражнения с пэда на установку.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -98,7 +122,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-3@test_mail.test",
+    "email": "test_user-3@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -126,6 +150,13 @@
     "id": "user_4",
     "name": "Илона",
     "photo": "/images/user_4_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Екатеринбург",
     "age": 33,
     "birthDate": "1993-06-14",
@@ -133,6 +164,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Научимся играть ровно под метроном и постепенно повышать темп, сохраняя чистые удары.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -140,7 +172,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-4@test_mail.test",
+    "email": "test_user-4@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -171,6 +203,13 @@
     "id": "user_5",
     "name": "Михаил",
     "photo": "/images/user_5_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Иваново",
     "age": 29,
     "birthDate": "1997-02-27",
@@ -178,6 +217,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Разберём простые сбивки на томах и потренируемся возвращаться в основной ритм.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -185,7 +225,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-5@test_mail.test",
+    "email": "test_user-5@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -210,6 +250,13 @@
     "id": "user_6",
     "name": "Мария",
     "photo": "/images/user_6_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Казань",
     "age": 21,
     "birthDate": "2005-11-03",
@@ -217,6 +264,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Возьмём знакомую песню, подберём барабанную партию на слух и сыграем под запись.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -224,7 +272,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-6@test_mail.test",
+    "email": "test_user-6@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -248,6 +296,13 @@
     "id": "user_7",
     "name": "Виктория",
     "photo": "/images/user_7_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Кострома",
     "age": 30,
     "birthDate": "1996-07-19",
@@ -255,6 +310,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Потренируем акценты и динамику. Научимся играть один грув тихо, громко и с акцентами.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -262,7 +318,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-7@test_mail.test",
+    "email": "test_user-7@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -287,6 +343,13 @@
     "id": "user_8",
     "name": "Елизавета",
     "photo": "/images/user_8_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Краснодар",
     "age": 25,
     "birthDate": "2001-12-05",
@@ -294,6 +357,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Разберём размер четыре четверти, а потом попробуем сыграть простые ритмы в три четверти.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -301,7 +365,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-8@test_mail.test",
+    "email": "test_user-8@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -323,6 +387,13 @@
     "id": "user_9",
     "name": "Виктория",
     "photo": "/images/user_9_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Москва",
     "age": 31,
     "birthDate": "1995-03-22",
@@ -330,6 +401,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Покажу, как поставить руки и подобрать удобную высоту барабанов и тарелок.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -337,7 +409,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-9@test_mail.test",
+    "email": "test_user-9@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -363,6 +435,13 @@
     "id": "user_10",
     "name": "Елена",
     "photo": "/images/user_10_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Нижний Новгород",
     "age": 28,
     "birthDate": "1998-08-09",
@@ -370,6 +449,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Выучим базовые фанковые ритмы и потренируем тихие удары по малому барабану.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -377,7 +457,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-10@test_mail.test",
+    "email": "test_user-10@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -396,6 +476,13 @@
     "id": "user_11",
     "name": "Константин",
     "photo": "/images/user_11_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Новосибирск",
     "age": 36,
     "birthDate": "1990-05-16",
@@ -403,6 +490,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Сыграем несколько рок-грувов и добавим сбивки для переходов между куплетом и припевом.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -410,7 +498,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-11@test_mail.test",
+    "email": "test_user-11@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -433,6 +521,13 @@
     "id": "user_12",
     "name": "София",
     "photo": "/images/user_12_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Омск",
     "age": 24,
     "birthDate": "2002-10-28",
@@ -440,6 +535,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Разберём рудименты на пэде и составим короткую разминку для самостоятельных занятий.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -447,7 +543,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-12@test_mail.test",
+    "email": "test_user-12@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [],
     "likedUserIds": []
@@ -456,6 +552,13 @@
     "id": "user_13",
     "name": "Екатерина",
     "photo": "/images/user_13_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Пермь",
     "age": 33,
     "birthDate": "1993-01-11",
@@ -463,6 +566,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Потренируем синкопы и перенос акцентов, чтобы один ритмический рисунок звучал по-разному.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -470,7 +574,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-13@test_mail.test",
+    "email": "test_user-13@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_4",
@@ -494,6 +598,13 @@
     "id": "user_14",
     "name": "Дарья",
     "photo": "/images/user_14_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Ростов-на-Дону",
     "age": 26,
     "birthDate": "2000-04-02",
@@ -501,6 +612,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Копчение мяса",
+    "skillToTeachDescription": "Разберём, как выбрать мясо и щепу, подготовить коптильню и следить за температурой щупом.",
     "skillToTeachSubcategoryId": "cooking",
     "skillsToLearn": [
       "time-management",
@@ -508,7 +620,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-14@test_mail.test",
+    "email": "test_user-14@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -537,6 +649,13 @@
     "id": "user_15",
     "name": "Алла",
     "photo": "/images/user_15_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Рязань",
     "age": 22,
     "birthDate": "2004-06-25",
@@ -544,6 +663,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Научимся слышать пульс песни и держать ритм в ансамбле. Поиграем под минусовки.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -551,7 +671,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-15@test_mail.test",
+    "email": "test_user-15@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_2",
@@ -570,6 +690,13 @@
     "id": "user_16",
     "name": "Мария",
     "photo": "/images/user_16_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Самара",
     "age": 31,
     "birthDate": "1995-09-13",
@@ -577,6 +704,7 @@
     "about": null,
     "createdAt": "2021-01-20",
     "skillToTeach": "Игра на барабанах",
+    "skillToTeachDescription": "Начнём с простых упражнений на установке и соберём первую барабанную партию от начала до конца.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "time-management",
@@ -584,7 +712,7 @@
       "speed-reading",
       "spanish"
     ],
-    "email": "test_user-16@test_mail.test",
+    "email": "test_user-16@test-mail.test",
     "password": "Test1234!",
     "likedByUserIds": [
       "user_1",
@@ -605,6 +733,13 @@
     "id": "user_17",
     "name": "Анна",
     "photo": "/images/user_2_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Владимир",
     "age": 43,
     "birthDate": "1983-01-01",
@@ -612,11 +747,12 @@
     "about": null,
     "createdAt": "2026-10-20T12:00:00.000Z",
     "skillToTeach": "Управление командой",
+    "skillToTeachDescription": "Потренируемся делегировать задачи, договариваться о сроках и давать коллегам обратную связь.",
     "skillToTeachSubcategoryId": "team-management",
     "skillsToLearn": [
       "marketing"
     ],
-    "email": "extra-user-01@test_mail.test",
+    "email": "extra-user-01@test-mail.test",
     "password": "DemoExtra01!",
     "likedByUserIds": [],
     "likedUserIds": [
@@ -627,6 +763,13 @@
     "id": "user_18",
     "name": "Максим",
     "photo": "/images/user_1_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Волгоград",
     "age": 42,
     "birthDate": "1984-02-04",
@@ -634,12 +777,13 @@
     "about": "Могу поделиться опытом по теме «Тайм-менеджмент».",
     "createdAt": "2026-10-21T12:00:00.000Z",
     "skillToTeach": "Тайм-менеджмент",
+    "skillToTeachDescription": "Разберём, как оценивать время на задачи, расставлять приоритеты и планировать неделю с запасом на срочное.",
     "skillToTeachSubcategoryId": "time-management",
     "skillsToLearn": [
       "marketing",
       "sales"
     ],
-    "email": "extra-user-02@test_mail.test",
+    "email": "extra-user-02@test-mail.test",
     "password": "DemoExtra02!",
     "likedByUserIds": [
       "user_46",
@@ -655,6 +799,13 @@
     "id": "user_19",
     "name": "Виктория",
     "photo": "/images/user_4_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Воронеж",
     "age": 41,
     "birthDate": "1985-03-07",
@@ -662,13 +813,14 @@
     "about": "Могу поделиться опытом по теме «Видеомонтаж».",
     "createdAt": "2026-10-22T12:00:00.000Z",
     "skillToTeach": "Видеомонтаж",
+    "skillToTeachDescription": "Соберём короткий ролик: отберём кадры, выстроим темп, добавим звук и экспортируем видео.",
     "skillToTeachSubcategoryId": "video-editing",
     "skillsToLearn": [
       "sales",
       "personal-brand",
       "resume"
     ],
-    "email": "extra-user-03@test_mail.test",
+    "email": "extra-user-03@test-mail.test",
     "password": "DemoExtra03!",
     "likedByUserIds": [
       "user_17",
@@ -686,6 +838,13 @@
     "id": "user_20",
     "name": "Артём",
     "photo": "/images/user_3_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Екатеринбург",
     "age": 40,
     "birthDate": "1986-04-10",
@@ -693,6 +852,7 @@
     "about": "Могу поделиться опытом по теме «Декор и DIY».",
     "createdAt": "2026-10-23T12:00:00.000Z",
     "skillToTeach": "Декор и DIY",
+    "skillToTeachDescription": "Сделаем декор для дома своими руками. Подберём материалы, составим эскиз и соберём изделие.",
     "skillToTeachSubcategoryId": "decor-diy",
     "skillsToLearn": [
       "personal-brand",
@@ -700,7 +860,7 @@
       "time-management",
       "project-management"
     ],
-    "email": "extra-user-04@test_mail.test",
+    "email": "extra-user-04@test-mail.test",
     "password": "DemoExtra04!",
     "likedByUserIds": [
       "user_18",
@@ -718,6 +878,13 @@
     "id": "user_21",
     "name": "Дарья",
     "photo": "/images/user_6_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Иваново",
     "age": 39,
     "birthDate": "1987-05-13",
@@ -725,11 +892,12 @@
     "about": null,
     "createdAt": "2026-10-24T12:00:00.000Z",
     "skillToTeach": "Китайский",
+    "skillToTeachDescription": "Потренируем тоны и произношение по пиньиню, выучим базовые иероглифы и разыграем короткий диалог.",
     "skillToTeachSubcategoryId": "chinese",
     "skillsToLearn": [
       "resume"
     ],
-    "email": "extra-user-05@test_mail.test",
+    "email": "extra-user-05@test-mail.test",
     "password": "DemoExtra05!",
     "likedByUserIds": [
       "user_18",
@@ -748,6 +916,13 @@
     "id": "user_22",
     "name": "Кирилл",
     "photo": "/images/user_5_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Казань",
     "age": 38,
     "birthDate": "1988-06-16",
@@ -755,12 +930,13 @@
     "about": "Могу поделиться опытом по теме «Когнитивные техники».",
     "createdAt": "2026-10-25T12:00:00.000Z",
     "skillToTeach": "Когнитивные техники",
+    "skillToTeachDescription": "На примерах разберём, как замечать автоматические мысли, проверять их и формулировать другие объяснения ситуации.",
     "skillToTeachSubcategoryId": "cognitive-techniques",
     "skillsToLearn": [
       "time-management",
       "project-management"
     ],
-    "email": "extra-user-06@test_mail.test",
+    "email": "extra-user-06@test-mail.test",
     "password": "DemoExtra06!",
     "likedByUserIds": [
       "user_19",
@@ -775,6 +951,13 @@
     "id": "user_23",
     "name": "Елена",
     "photo": "/images/user_7_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Кострома",
     "age": 37,
     "birthDate": "1989-07-19",
@@ -782,13 +965,14 @@
     "about": "Могу поделиться опытом по теме «Домашние финансы».",
     "createdAt": "2026-10-26T12:00:00.000Z",
     "skillToTeach": "Домашние финансы",
+    "skillToTeachDescription": "Составим бюджет на месяц, разберём регулярные расходы и наметим план накоплений на конкретную цель.",
     "skillToTeachSubcategoryId": "home-finance",
     "skillsToLearn": [
       "project-management",
       "entrepreneurship",
       "drawing"
     ],
-    "email": "extra-user-07@test_mail.test",
+    "email": "extra-user-07@test-mail.test",
     "password": "DemoExtra07!",
     "likedByUserIds": [
       "user_19",
@@ -804,6 +988,13 @@
     "id": "user_24",
     "name": "Денис",
     "photo": "/images/user_11_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Краснодар",
     "age": 36,
     "birthDate": "1990-08-22",
@@ -811,6 +1002,7 @@
     "about": "Могу поделиться опытом по теме «Йога и медитация».",
     "createdAt": "2026-10-27T12:00:00.000Z",
     "skillToTeach": "Йога и медитация",
+    "skillToTeachDescription": "Освоим простые позы йоги и соберём короткую последовательность с дыханием и медитацией.",
     "skillToTeachSubcategoryId": "yoga-meditation",
     "skillsToLearn": [
       "entrepreneurship",
@@ -818,7 +1010,7 @@
       "photography",
       "video-editing"
     ],
-    "email": "extra-user-08@test_mail.test",
+    "email": "extra-user-08@test-mail.test",
     "password": "DemoExtra08!",
     "likedByUserIds": [
       "user_20",
@@ -835,18 +1027,26 @@
     "id": "user_25",
     "name": "Полина",
     "photo": "/images/user_12_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Москва",
     "age": 35,
     "birthDate": "1991-09-25",
-    "gender": "not_specified",
+    "gender": "female",
     "about": null,
     "createdAt": "2026-10-28T12:00:00.000Z",
     "skillToTeach": "Сон и восстановление",
+    "skillToTeachDescription": "Разберём, как отслеживать режим сна и подобрать вечерние привычки для спокойного отдыха.",
     "skillToTeachSubcategoryId": "sleep",
     "skillsToLearn": [
       "drawing"
     ],
-    "email": "extra-user-09@test_mail.test",
+    "email": "extra-user-09@test-mail.test",
     "password": "DemoExtra09!",
     "likedByUserIds": [
       "user_20",
@@ -864,6 +1064,13 @@
     "id": "user_26",
     "name": "Олег",
     "photo": "/images/user_1_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Нижний Новгород",
     "age": 34,
     "birthDate": "1992-10-28",
@@ -871,12 +1078,13 @@
     "about": "Могу поделиться опытом по теме «Личный бренд».",
     "createdAt": "2026-10-29T12:00:00.000Z",
     "skillToTeach": "Личный бренд",
+    "skillToTeachDescription": "Определим, для кого вы пишете, сформулируем свой профессиональный профиль и наметим первые темы для публикаций.",
     "skillToTeachSubcategoryId": "personal-brand",
     "skillsToLearn": [
       "video-editing",
       "music"
     ],
-    "email": "extra-user-10@test_mail.test",
+    "email": "extra-user-10@test-mail.test",
     "password": "DemoExtra10!",
     "likedByUserIds": [
       "user_21",
@@ -895,6 +1103,13 @@
     "id": "user_27",
     "name": "София",
     "photo": "/images/user_8_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Новосибирск",
     "age": 33,
     "birthDate": "1993-11-03",
@@ -902,13 +1117,14 @@
     "about": "Могу поделиться опытом по теме «Рисование и иллюстрация».",
     "createdAt": "2026-10-30T12:00:00.000Z",
     "skillToTeach": "Рисование и иллюстрация",
+    "skillToTeachDescription": "Потренируем композицию, форму и светотень. Сделаем эскиз и доведём его до небольшой иллюстрации.",
     "skillToTeachSubcategoryId": "drawing",
     "skillsToLearn": [
       "music",
       "acting",
       "creative-writing"
     ],
-    "email": "extra-user-11@test_mail.test",
+    "email": "extra-user-11@test-mail.test",
     "password": "DemoExtra11!",
     "likedByUserIds": [
       "user_21",
@@ -923,6 +1139,13 @@
     "id": "user_28",
     "name": "Антон",
     "photo": "/images/user_3_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Омск",
     "age": 31,
     "birthDate": "1994-12-06",
@@ -930,6 +1153,7 @@
     "about": "Могу поделиться опытом по теме «Креативное письмо».",
     "createdAt": "2026-10-31T12:00:00.000Z",
     "skillToTeach": "Креативное письмо",
+    "skillToTeachDescription": "Придумаем героя, напишем сцену с диалогом и отредактируем её, чтобы действие и характеры читались яснее.",
     "skillToTeachSubcategoryId": "creative-writing",
     "skillsToLearn": [
       "music",
@@ -937,7 +1161,7 @@
       "art-therapy",
       "decor-diy"
     ],
-    "email": "extra-user-12@test_mail.test",
+    "email": "extra-user-12@test-mail.test",
     "password": "DemoExtra12!",
     "likedByUserIds": [
       "user_24",
@@ -953,6 +1177,13 @@
     "id": "user_29",
     "name": "Ксения",
     "photo": "/images/user_9_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Пермь",
     "age": 31,
     "birthDate": "1995-01-09",
@@ -960,11 +1191,12 @@
     "about": null,
     "createdAt": "2026-11-01T12:00:00.000Z",
     "skillToTeach": "Испанский",
+    "skillToTeachDescription": "Научимся знакомиться, заказывать еду и спрашивать дорогу на испанском. Потренируем произношение в диалогах.",
     "skillToTeachSubcategoryId": "spanish",
     "skillsToLearn": [
       "acting"
     ],
-    "email": "extra-user-13@test_mail.test",
+    "email": "extra-user-13@test-mail.test",
     "password": "DemoExtra13!",
     "likedByUserIds": [
       "user_25",
@@ -981,6 +1213,13 @@
     "id": "user_30",
     "name": "Павел",
     "photo": "/images/user_5_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Ростов-на-Дону",
     "age": 30,
     "birthDate": "1996-02-12",
@@ -988,12 +1227,13 @@
     "about": "Могу поделиться опытом по теме «Личностное развитие».",
     "createdAt": "2026-11-02T12:00:00.000Z",
     "skillToTeach": "Личностное развитие",
+    "skillToTeachDescription": "Выберем навык, который хочется развить, разобьём цель на небольшие шаги и составим план практики.",
     "skillToTeachSubcategoryId": "personal-development",
     "skillsToLearn": [
       "creative-writing",
       "art-therapy"
     ],
-    "email": "extra-user-14@test_mail.test",
+    "email": "extra-user-14@test-mail.test",
     "password": "DemoExtra14!",
     "likedByUserIds": [
       "user_25",
@@ -1011,6 +1251,13 @@
     "id": "user_31",
     "name": "Наталья",
     "photo": "/images/user_10_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Рязань",
     "age": 29,
     "birthDate": "1997-03-15",
@@ -1018,13 +1265,14 @@
     "about": "Могу поделиться опытом по теме «Коучинг».",
     "createdAt": "2026-11-03T12:00:00.000Z",
     "skillToTeach": "Коучинг",
+    "skillToTeachDescription": "Потренируем открытые вопросы и активное слушание. Разберём, как завершить беседу договорённостью о следующем шаге.",
     "skillToTeachSubcategoryId": "coaching",
     "skillsToLearn": [
       "art-therapy",
       "decor-diy",
       "english"
     ],
-    "email": "extra-user-15@test_mail.test",
+    "email": "extra-user-15@test-mail.test",
     "password": "DemoExtra15!",
     "likedByUserIds": [
       "user_26",
@@ -1043,6 +1291,13 @@
     "id": "user_32",
     "name": "Илья",
     "photo": "/images/user_11_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Самара",
     "age": 28,
     "birthDate": "1998-04-18",
@@ -1050,6 +1305,7 @@
     "about": "Могу поделиться опытом по теме «Ремонт».",
     "createdAt": "2026-11-04T12:00:00.000Z",
     "skillToTeach": "Ремонт",
+    "skillToTeachDescription": "Разберём базовые инструменты для мелкого домашнего ремонта. Потренируемся заделывать отверстия и готовить стену к покраске.",
     "skillToTeachSubcategoryId": "repairs",
     "skillsToLearn": [
       "decor-diy",
@@ -1057,7 +1313,7 @@
       "french",
       "spanish"
     ],
-    "email": "extra-user-16@test_mail.test",
+    "email": "extra-user-16@test-mail.test",
     "password": "DemoExtra16!",
     "likedByUserIds": [
       "user_26",
@@ -1072,6 +1328,13 @@
     "id": "user_33",
     "name": "Вера",
     "photo": "/images/user_12_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Санкт-Петербург",
     "age": 27,
     "birthDate": "1999-05-21",
@@ -1079,11 +1342,12 @@
     "about": null,
     "createdAt": "2026-11-05T12:00:00.000Z",
     "skillToTeach": "Осознанность",
+    "skillToTeachDescription": "Освоим короткие упражнения на внимание к дыханию и телу и попробуем применять их во время обычных дел.",
     "skillToTeachSubcategoryId": "mindfulness",
     "skillsToLearn": [
       "english"
     ],
-    "email": "extra-user-17@test_mail.test",
+    "email": "extra-user-17@test-mail.test",
     "password": "DemoExtra17!",
     "likedByUserIds": [
       "user_29",
@@ -1099,6 +1363,13 @@
     "id": "user_34",
     "name": "Михаил",
     "photo": "/images/user_1_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Саратов",
     "age": 26,
     "birthDate": "2000-06-24",
@@ -1106,12 +1377,13 @@
     "about": "Могу поделиться опытом по теме «Маркетинг и реклама».",
     "createdAt": "2026-11-06T12:00:00.000Z",
     "skillToTeach": "Маркетинг и реклама",
+    "skillToTeachDescription": "Определим целевую аудиторию, составим рекламное объявление и выберем показатели для оценки кампании.",
     "skillToTeachSubcategoryId": "marketing",
     "skillsToLearn": [
       "spanish",
       "german"
     ],
-    "email": "extra-user-18@test_mail.test",
+    "email": "extra-user-18@test-mail.test",
     "password": "DemoExtra18!",
     "likedByUserIds": [
       "user_30",
@@ -1128,6 +1400,13 @@
     "id": "user_35",
     "name": "Алина",
     "photo": "/images/user_13_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Усинск",
     "age": 25,
     "birthDate": "2001-07-27",
@@ -1135,13 +1414,14 @@
     "about": "Могу поделиться опытом по теме «Проектное управление».",
     "createdAt": "2026-11-07T12:00:00.000Z",
     "skillToTeach": "Проектное управление",
+    "skillToTeachDescription": "Разложим проект на этапы, обозначим зависимости и риски и соберём рабочий план в трекере задач.",
     "skillToTeachSubcategoryId": "project-management",
     "skillsToLearn": [
       "german",
       "chinese",
       "japanese"
     ],
-    "email": "extra-user-19@test_mail.test",
+    "email": "extra-user-19@test-mail.test",
     "password": "DemoExtra19!",
     "likedByUserIds": [
       "user_30",
@@ -1159,6 +1439,13 @@
     "id": "user_36",
     "name": "Роман",
     "photo": "/images/user_3_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Уфа",
     "age": 24,
     "birthDate": "2002-08-02",
@@ -1166,6 +1453,7 @@
     "about": "Могу поделиться опытом по теме «Музыка и звук».",
     "createdAt": "2026-11-08T12:00:00.000Z",
     "skillToTeach": "Музыка и звук",
+    "skillToTeachDescription": "Запишем короткий звуковой фрагмент, настроим уровни и попробуем эквализацию на простом миксе.",
     "skillToTeachSubcategoryId": "music",
     "skillsToLearn": [
       "chinese",
@@ -1173,7 +1461,7 @@
       "language-exams",
       "personal-development"
     ],
-    "email": "extra-user-20@test_mail.test",
+    "email": "extra-user-20@test-mail.test",
     "password": "DemoExtra20!",
     "likedByUserIds": [
       "user_31",
@@ -1192,6 +1480,13 @@
     "id": "user_37",
     "name": "Лидия",
     "photo": "/images/user_14_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Владимир",
     "age": 43,
     "birthDate": "1983-09-05",
@@ -1199,11 +1494,12 @@
     "about": null,
     "createdAt": "2026-11-09T12:00:00.000Z",
     "skillToTeach": "Английский",
+    "skillToTeachDescription": "Потренируем разговорный английский на повседневных ситуациях и разберём выражения, которые пригодятся в диалоге.",
     "skillToTeachSubcategoryId": "english",
     "skillsToLearn": [
       "japanese"
     ],
-    "email": "extra-user-21@test_mail.test",
+    "email": "extra-user-21@test-mail.test",
     "password": "DemoExtra21!",
     "likedByUserIds": [
       "user_31",
@@ -1218,6 +1514,13 @@
     "id": "user_38",
     "name": "Глеб",
     "photo": "/images/user_2_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Волгоград",
     "age": 42,
     "birthDate": "1984-10-08",
@@ -1225,12 +1528,13 @@
     "about": "Могу поделиться опытом по теме «Японский».",
     "createdAt": "2026-11-10T12:00:00.000Z",
     "skillToTeach": "Японский",
+    "skillToTeachDescription": "Начнём с хираганы и катаканы, освоим простые частицы и составим несколько фраз для знакомства.",
     "skillToTeachSubcategoryId": "japanese",
     "skillsToLearn": [
       "language-exams",
       "personal-development"
     ],
-    "email": "extra-user-22@test_mail.test",
+    "email": "extra-user-22@test-mail.test",
     "password": "DemoExtra22!",
     "likedByUserIds": [
       "user_34",
@@ -1246,6 +1550,13 @@
     "id": "user_39",
     "name": "Юлия",
     "photo": "/images/user_15_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Воронеж",
     "age": 41,
     "birthDate": "1985-11-11",
@@ -1253,13 +1564,14 @@
     "about": "Могу поделиться опытом по теме «Скорочтение».",
     "createdAt": "2026-11-11T12:00:00.000Z",
     "skillToTeach": "Скорочтение",
+    "skillToTeachDescription": "Потренируем поиск ключевой информации и выбор подходящего темпа. После каждого текста проверим, что удалось понять и запомнить.",
     "skillToTeachSubcategoryId": "speed-reading",
     "skillsToLearn": [
       "language-exams",
       "personal-development",
       "learning-skills"
     ],
-    "email": "extra-user-23@test_mail.test",
+    "email": "extra-user-23@test-mail.test",
     "password": "DemoExtra23!",
     "likedByUserIds": [
       "user_35",
@@ -1276,6 +1588,13 @@
     "id": "user_40",
     "name": "Алексей",
     "photo": "/images/user_5_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Екатеринбург",
     "age": 39,
     "birthDate": "1986-12-14",
@@ -1283,6 +1602,7 @@
     "about": "Могу поделиться опытом по теме «Приготовление еды».",
     "createdAt": "2026-11-12T12:00:00.000Z",
     "skillToTeach": "Приготовление еды",
+    "skillToTeachDescription": "Приготовим простое блюдо, потренируем нарезку и разберём, как доводить продукты до нужной текстуры.",
     "skillToTeachSubcategoryId": "cooking",
     "skillsToLearn": [
       "personal-development",
@@ -1290,7 +1610,7 @@
       "cognitive-techniques",
       "speed-reading"
     ],
-    "email": "extra-user-24@test_mail.test",
+    "email": "extra-user-24@test-mail.test",
     "password": "DemoExtra24!",
     "likedByUserIds": [
       "user_35",
@@ -1308,6 +1628,13 @@
     "id": "user_41",
     "name": "Валерия",
     "photo": "/images/user_16_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Иваново",
     "age": 39,
     "birthDate": "1987-01-17",
@@ -1315,11 +1642,12 @@
     "about": null,
     "createdAt": "2026-11-13T12:00:00.000Z",
     "skillToTeach": "Питание и ЗОЖ",
+    "skillToTeachDescription": "Разберём состав обычных продуктов и соберём пример меню на неделю с простыми блюдами.",
     "skillToTeachSubcategoryId": "nutrition",
     "skillsToLearn": [
       "learning-skills"
     ],
-    "email": "extra-user-25@test_mail.test",
+    "email": "extra-user-25@test-mail.test",
     "password": "DemoExtra25!",
     "likedByUserIds": [
       "user_36",
@@ -1338,6 +1666,13 @@
     "id": "user_42",
     "name": "Фёдор",
     "photo": "/images/user_11_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Казань",
     "age": 38,
     "birthDate": "1988-02-20",
@@ -1345,12 +1680,13 @@
     "about": "Могу поделиться опытом по теме «Баланс жизни и работы».",
     "createdAt": "2026-11-14T12:00:00.000Z",
     "skillToTeach": "Баланс жизни и работы",
+    "skillToTeachDescription": "Посмотрим, куда уходит время в течение недели, и выделим в расписании место для работы, отдыха и личных дел.",
     "skillToTeachSubcategoryId": "work-life-balance",
     "skillsToLearn": [
       "cognitive-techniques",
       "speed-reading"
     ],
-    "email": "extra-user-26@test_mail.test",
+    "email": "extra-user-26@test-mail.test",
     "password": "DemoExtra26!",
     "likedByUserIds": [
       "user_36",
@@ -1365,6 +1701,13 @@
     "id": "user_43",
     "name": "Ольга",
     "photo": "/images/user_2_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Кострома",
     "age": 37,
     "birthDate": "1989-03-23",
@@ -1372,13 +1715,14 @@
     "about": "Могу поделиться опытом по теме «Резюме и собеседование».",
     "createdAt": "2026-11-15T12:00:00.000Z",
     "skillToTeach": "Резюме и собеседование",
+    "skillToTeachDescription": "Доработаем резюме под вакансию, потренируем рассказ о своих проектах и разберём типичные вопросы на собеседовании.",
     "skillToTeachSubcategoryId": "resume",
     "skillsToLearn": [
       "teaching-skills",
       "coaching",
       "cleaning"
     ],
-    "email": "extra-user-27@test_mail.test",
+    "email": "extra-user-27@test-mail.test",
     "password": "DemoExtra27!",
     "likedByUserIds": [
       "user_39",
@@ -1394,6 +1738,13 @@
     "id": "user_44",
     "name": "Борис",
     "photo": "/images/user_1_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Краснодар",
     "age": 36,
     "birthDate": "1990-04-26",
@@ -1401,6 +1752,7 @@
     "about": "Могу поделиться опытом по теме «Фотография».",
     "createdAt": "2026-11-16T12:00:00.000Z",
     "skillToTeach": "Фотография",
+    "skillToTeachDescription": "Разберём композицию, свет и настройки камеры. Снимем один сюжет с разных ракурсов и выберем лучшие кадры.",
     "skillToTeachSubcategoryId": "photography",
     "skillsToLearn": [
       "coaching",
@@ -1408,7 +1760,7 @@
       "home-finance",
       "cooking"
     ],
-    "email": "extra-user-28@test_mail.test",
+    "email": "extra-user-28@test-mail.test",
     "password": "DemoExtra28!",
     "likedByUserIds": [
       "user_40",
@@ -1425,6 +1777,13 @@
     "id": "user_45",
     "name": "Яна",
     "photo": "/images/user_4_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Москва",
     "age": 35,
     "birthDate": "1991-05-01",
@@ -1432,11 +1791,12 @@
     "about": null,
     "createdAt": "2026-11-17T12:00:00.000Z",
     "skillToTeach": "Арт-терапия",
+    "skillToTeachDescription": "Попробуем творческие упражнения с цветом и коллажем, чтобы выразить настроение и обсудить впечатления от процесса.",
     "skillToTeachSubcategoryId": "art-therapy",
     "skillsToLearn": [
       "cleaning"
     ],
-    "email": "extra-user-29@test_mail.test",
+    "email": "extra-user-29@test-mail.test",
     "password": "DemoExtra29!",
     "likedByUserIds": [
       "user_40",
@@ -1454,6 +1814,13 @@
     "id": "user_46",
     "name": "Леонид",
     "photo": "/images/user_3_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Нижний Новгород",
     "age": 34,
     "birthDate": "1992-06-04",
@@ -1461,12 +1828,13 @@
     "about": "Могу поделиться опытом по теме «Немецкий».",
     "createdAt": "2026-11-18T12:00:00.000Z",
     "skillToTeach": "Немецкий",
+    "skillToTeachDescription": "Потренируем произношение, разберём порядок слов в простых фразах и разыграем бытовые диалоги.",
     "skillToTeachSubcategoryId": "german",
     "skillsToLearn": [
       "home-finance",
       "cooking"
     ],
-    "email": "extra-user-30@test_mail.test",
+    "email": "extra-user-30@test-mail.test",
     "password": "DemoExtra30!",
     "likedByUserIds": [
       "user_41",
@@ -1485,6 +1853,13 @@
     "id": "user_47",
     "name": "Арина",
     "photo": "/images/user_6_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Новосибирск",
     "age": 33,
     "birthDate": "1993-07-07",
@@ -1492,13 +1867,14 @@
     "about": "Могу поделиться опытом по теме «Навыки обучения».",
     "createdAt": "2026-11-19T12:00:00.000Z",
     "skillToTeach": "Навыки обучения",
+    "skillToTeachDescription": "Потренируем активное вспоминание и интервальное повторение. Составим план, по которому удобно учить новую тему.",
     "skillToTeachSubcategoryId": "learning-skills",
     "skillsToLearn": [
       "cooking",
       "houseplants",
       "repairs"
     ],
-    "email": "extra-user-31@test_mail.test",
+    "email": "extra-user-31@test-mail.test",
     "password": "DemoExtra31!",
     "likedByUserIds": [
       "user_41",
@@ -1513,6 +1889,13 @@
     "id": "user_48",
     "name": "Вадим",
     "photo": "/images/user_5_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Омск",
     "age": 32,
     "birthDate": "1994-08-10",
@@ -1520,6 +1903,7 @@
     "about": "Могу поделиться опытом по теме «Уборка и организация».",
     "createdAt": "2026-11-20T12:00:00.000Z",
     "skillToTeach": "Уборка и организация",
+    "skillToTeachDescription": "Разделим квартиру на зоны, подберём способы уборки для разных поверхностей и составим короткий график.",
     "skillToTeachSubcategoryId": "cleaning",
     "skillsToLearn": [
       "houseplants",
@@ -1527,7 +1911,7 @@
       "storage",
       "yoga-meditation"
     ],
-    "email": "extra-user-32@test_mail.test",
+    "email": "extra-user-32@test-mail.test",
     "password": "DemoExtra32!",
     "likedByUserIds": [
       "user_44",
@@ -1543,6 +1927,13 @@
     "id": "user_49",
     "name": "Нина",
     "photo": "/images/user_7_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Пермь",
     "age": 31,
     "birthDate": "1995-09-13",
@@ -1550,11 +1941,12 @@
     "about": null,
     "createdAt": "2026-11-21T12:00:00.000Z",
     "skillToTeach": "Хранение вещей",
+    "skillToTeachDescription": "Рассортируем вещи по назначению и частоте использования, затем подберём для каждой группы удобное место.",
     "skillToTeachSubcategoryId": "storage",
     "skillsToLearn": [
       "houseplants"
     ],
-    "email": "extra-user-33@test_mail.test",
+    "email": "extra-user-33@test-mail.test",
     "password": "DemoExtra33!",
     "likedByUserIds": [
       "user_45",
@@ -1571,6 +1963,13 @@
     "id": "user_50",
     "name": "Сергей",
     "photo": "/images/user_11_photo.jpg",
+    "galleryImages": [
+      "/images/gallery-1.jpg",
+      "/images/gallery-2.jpg",
+      "/images/gallery-3.jpg",
+      "/images/gallery-4.jpg",
+      "/images/gallery-5.jpg"
+    ],
     "city": "Ростов-на-Дону",
     "age": 30,
     "birthDate": "1996-10-16",
@@ -1578,12 +1977,13 @@
     "about": "Могу поделиться опытом по теме «Физические тренировки».",
     "createdAt": "2026-11-22T12:00:00.000Z",
     "skillToTeach": "Физические тренировки",
+    "skillToTeachDescription": "Разберём разминку и технику базовых упражнений с собственным весом. Соберём короткую тренировку для начинающих.",
     "skillToTeachSubcategoryId": "fitness",
     "skillsToLearn": [
       "repairs",
       "storage"
     ],
-    "email": "extra-user-34@test_mail.test",
+    "email": "extra-user-34@test-mail.test",
     "password": "DemoExtra34!",
     "likedByUserIds": [
       "user_45",
