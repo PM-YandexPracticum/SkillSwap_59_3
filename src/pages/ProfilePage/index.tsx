@@ -1,5 +1,9 @@
-// TODO: реализовать страницу ProfilePage
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useAppSelector, useAppDispatch } from '@/store/hooks'
+import { setUser } from '@/entities/user/model/usersSlice'
+import { loadUsers } from '@/entities/user/model/loadUsers'
+import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
+import type { PublicUser, Gender } from '@/shared/types'
 import Input from '@/shared/ui/Input/Input'
 import { DateField } from '@/shared/ui/DateField/DateField'
 import { SelectField } from '@/shared/ui/SelectField/SelectField'
@@ -14,7 +18,7 @@ import styles from './ProfilePage.module.css'
 const genderOptions = [
   { value: 'female', label: 'Женский' },
   { value: 'male', label: 'Мужской' },
-  { value: 'other', label: 'Не указывать' },
+  { value: 'not_specified', label: 'Не указывать' },
 ]
 
 type ProfileData = {
@@ -27,7 +31,15 @@ type ProfileData = {
   avatar: string | null
 }
 
+type FormFields = Pick<PublicUser, 'name' | 'email' | 'birthDate' | 'gender' | 'city' | 'about' | 'photo'>
+type UserProfileOverride = Partial<FormFields> & { id: string }
+
 export default function ProfilePage() {
+  const dispatch = useAppDispatch()
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
+  const users = useAppSelector((state) => state.users.users)
+  const currentUser = users.find((u) => u.id === currentUserId)
+
   const [profile, setProfile] = useState<ProfileData>({
     email: '',
     name: '',
@@ -38,15 +50,105 @@ export default function ProfilePage() {
     avatar: null,
   })
 
-  // Пока файл нужен только на стороне клиента.
-  // Позже его можно будет передать в API.
-  const [, setAvatarFile] = useState<File | null>(null)
+  const [emailError, setEmailError] = useState('')
+
+  useEffect(() => {
+    if (currentUser) {
+      setProfile({
+        email: currentUser.email,
+        name: currentUser.name,
+        birthDate: currentUser.birthDate ? new Date(`${currentUser.birthDate}T00:00:00`) : undefined,
+        gender: currentUser.gender,
+        city: currentUser.city,
+        about: currentUser.about || '',
+        avatar: currentUser.photo,
+      })
+    }
+  }, [currentUser])
 
   const updateField = <K extends keyof ProfileData>(field: K, value: ProfileData[K]) => {
     setProfile((prev) => ({
       ...prev,
       [field]: value,
     }))
+    if (field === 'email') setEmailError('')
+  }
+
+  const handleAvatarChange = (file: File) => {
+    const reader = new FileReader()
+    reader.onloadend = () => {
+      const base64String = reader.result as string
+      updateField('avatar', base64String)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleSave = async () => {
+    if (!currentUser) return
+
+    const emailToCheck = profile.email.trim().toLowerCase()
+    const allUsers = await loadUsers()
+
+    const isEmailTaken = allUsers.some(
+      (u) => u.id !== currentUser.id && u.email.toLowerCase() === emailToCheck
+    )
+
+    if (isEmailTaken) {
+      setEmailError('Email уже используется')
+      return
+    }
+
+    const birthDateStr = profile.birthDate
+      ? profile.birthDate.toISOString().split('T')[0]
+      : currentUser.birthDate
+
+    const updatedUser: PublicUser = {
+      ...currentUser,
+      name: profile.name.trim(),
+      email: profile.email.trim(),
+      birthDate: birthDateStr,
+      gender: profile.gender as Gender,
+      city: profile.city,
+      about: profile.about.trim(),
+      photo: profile.avatar || currentUser.photo,
+    }
+
+    const overridesRaw = localStorage.getItem(LOCAL_STORAGE_KEYS.USER_PROFILE_OVERRIDES)
+    let overrides: UserProfileOverride[] = []
+    if (overridesRaw) {
+      try {
+        overrides = JSON.parse(overridesRaw)
+      } catch {
+        overrides = []
+      }
+    }
+
+    const newOverride: UserProfileOverride = {
+      id: currentUser.id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      birthDate: updatedUser.birthDate,
+      gender: updatedUser.gender,
+      city: updatedUser.city,
+      about: updatedUser.about,
+      photo: updatedUser.photo,
+    }
+
+    const overrideIndex = overrides.findIndex((o) => o.id === currentUser.id)
+    if (overrideIndex >= 0) {
+      overrides[overrideIndex] = newOverride
+    } else {
+      overrides.push(newOverride)
+    }
+
+    localStorage.setItem(LOCAL_STORAGE_KEYS.USER_PROFILE_OVERRIDES, JSON.stringify(overrides))
+    dispatch(setUser(updatedUser))
+
+    alert('Данные сохранены!')
+  }
+
+  if (!currentUser) {
+    return <div className={styles.page}>Загрузка...</div>
   }
 
   return (
@@ -63,6 +165,11 @@ export default function ProfilePage() {
                 value={profile.email}
                 onChange={(event) => updateField('email', event.target.value)}
               />
+              {emailError && (
+                <span style={{ color: 'var(--color-error)', fontSize: '12px', display: 'block', marginTop: '4px' }}>
+                  {emailError}
+                </span>
+              )}
               <button type="button" className={styles.passwordButton}>
                 {' '}
                 Изменить пароль{' '}
@@ -93,7 +200,6 @@ export default function ProfilePage() {
               />
             </div>
 
-            {/* Тестовый массив городов передан из компонента, при улучшении можно передать через пропс cities */}
             <CityCombobox
               label="Город"
               placeholder="Выберите город"
@@ -110,11 +216,16 @@ export default function ProfilePage() {
               />
             </div>
           </div>
-          <Button className=" button filled">Сохранить</Button>
+          <Button className=" button filled" onClick={() => { void handleSave() }}>
+            Сохранить
+          </Button>
         </div>
 
         <div className={styles.avatar}>
-          <AvatarUpload onChange={setAvatarFile} />
+          <AvatarUpload
+            initialPreview={currentUser.photo}
+            onChange={handleAvatarChange}
+          />
         </div>
       </section>
     </main>
