@@ -86,9 +86,7 @@ export default function CatalogPage() {
   const [allCities, setAllCities] = useState<City[]>([])
   const [isReferenceDataLoading, setIsReferenceDataLoading] = useState(true)
 
-  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(
-    INITIAL_RECOMMENDED_COUNT,
-  )
+  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(INITIAL_RECOMMENDED_COUNT)
   const recommendedGridRef = useRef<HTMLDivElement | null>(null)
   const [isPopularExpanded, setIsPopularExpanded] = useState(false)
   const [isFreshExpanded, setIsFreshExpanded] = useState(false)
@@ -149,6 +147,7 @@ export default function CatalogPage() {
         isLiked: Boolean(currentUserId && user.likedByUserIds.includes(currentUserId)),
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
+        skillId: `${user.id}-teach`,
         createdAt: user.createdAt,
       }
     })
@@ -230,7 +229,13 @@ export default function CatalogPage() {
       window.removeEventListener('scroll', handleScroll)
       window.clearTimeout(timeoutId)
     }
-  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount, searchQuery])
+  }, [
+    usersStatus,
+    isReferenceDataLoading,
+    recommended.length,
+    recommendedVisibleCount,
+    searchQuery,
+  ])
 
   if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
     return <div className={styles.page}>Загрузка...</div>
