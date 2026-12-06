@@ -34,6 +34,13 @@ type ProfileData = {
 type FormFields = Pick<PublicUser, 'name' | 'email' | 'birthDate' | 'gender' | 'city' | 'about' | 'photo'>
 type UserProfileOverride = Partial<FormFields> & { id: string }
 
+const formatLocalDate = (date: Date) => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 export default function ProfilePage() {
   const dispatch = useAppDispatch()
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
@@ -86,11 +93,23 @@ export default function ProfilePage() {
   const handleSave = async () => {
     if (!currentUser) return
 
-    const emailToCheck = profile.email.trim().toLowerCase()
+    const emailTrimmed = profile.email.trim()
+
+    if (!emailTrimmed) {
+      setEmailError('Поле почты не может быть пустым')
+      return
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(emailTrimmed)) {
+      setEmailError('Некорректный формат email')
+      return
+    }
+
     const allUsers = await loadUsers()
 
     const isEmailTaken = allUsers.some(
-      (u) => u.id !== currentUser.id && u.email.toLowerCase() === emailToCheck
+      (u) => u.id !== currentUser.id && u.email.toLowerCase() === emailTrimmed.toLowerCase()
     )
 
     if (isEmailTaken) {
@@ -99,13 +118,13 @@ export default function ProfilePage() {
     }
 
     const birthDateStr = profile.birthDate
-      ? profile.birthDate.toISOString().split('T')[0]
+      ? formatLocalDate(profile.birthDate)
       : currentUser.birthDate
 
     const updatedUser: PublicUser = {
       ...currentUser,
       name: profile.name.trim(),
-      email: profile.email.trim(),
+      email: emailTrimmed,
       birthDate: birthDateStr,
       gender: profile.gender as Gender,
       city: profile.city,
@@ -136,12 +155,18 @@ export default function ProfilePage() {
 
     const overrideIndex = overrides.findIndex((o) => o.id === currentUser.id)
     if (overrideIndex >= 0) {
-      overrides[overrideIndex] = newOverride
+      overrides[overrideIndex] = { ...overrides[overrideIndex], ...newOverride }
     } else {
       overrides.push(newOverride)
     }
 
-    localStorage.setItem(LOCAL_STORAGE_KEYS.USER_PROFILE_OVERRIDES, JSON.stringify(overrides))
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEYS.USER_PROFILE_OVERRIDES, JSON.stringify(overrides))
+    } catch {
+      alert('Не удалось сохранить данные. Возможно, размер фото слишком велик (превышен лимит localStorage). Попробуйте выбрать фото меньшего размера.')
+      return
+    }
+
     dispatch(setUser(updatedUser))
 
     alert('Данные сохранены!')
