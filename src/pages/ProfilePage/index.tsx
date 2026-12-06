@@ -8,6 +8,7 @@ import { Textarea } from '@/shared/ui/Textarea/Textarea'
 import { AvatarUpload } from '@/shared/ui/AvatarUpload/AvatarUpload'
 import { Button } from '@/shared/ui/Button'
 import { ProfileSidebar } from '@/pages/ProfilePage/ui/ProfileSidebar'
+import { useCities } from '@/shared/hooks/useCities'
 
 import styles from './ProfilePage.module.css'
 
@@ -38,8 +39,8 @@ export default function ProfilePage() {
     avatar: null,
   })
 
-  // Пока файл нужен только на стороне клиента.
-  // Позже его можно будет передать в API.
+  const { cities } = useCities()
+  
   const [, setAvatarFile] = useState<File | null>(null)
 
   const updateField = <K extends keyof ProfileData>(field: K, value: ProfileData[K]) => {
@@ -93,8 +94,8 @@ export default function ProfilePage() {
               />
             </div>
 
-            {/* Тестовый массив городов передан из компонента, при улучшении можно передать через пропс cities */}
             <CityCombobox
+              cities={cities}
               label="Город"
               placeholder="Выберите город"
               value={profile.city}
@@ -110,7 +111,7 @@ export default function ProfilePage() {
               />
             </div>
           </div>
-          <Button className=" button filled">Сохранить</Button>
+          <Button className="button filled">Сохранить</Button>
         </div>
 
         <div className={styles.avatar}>
@@ -120,3 +121,4 @@ export default function ProfilePage() {
     </main>
   )
 }
+
