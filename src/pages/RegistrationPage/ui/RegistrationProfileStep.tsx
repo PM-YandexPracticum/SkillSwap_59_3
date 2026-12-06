@@ -66,8 +66,7 @@ export function RegistrationProfileStep({
 
   const availableSkills = categoriesData
     .filter(
-      (category) =>
-        selectedCategories.length === 0 || selectedCategories.includes(category.id),
+      (category) => selectedCategories.length === 0 || selectedCategories.includes(category.id),
     )
     .flatMap((category) =>
       category.subcategories.map((subcategory) => ({
