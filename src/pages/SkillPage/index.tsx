@@ -73,6 +73,7 @@ function toUserCard(user: PublicUser, categories: SkillCategory[]): UserCardProp
   })
 
   return {
+    id: user.id,
     name: user.name,
     city: user.city,
     age: user.age,

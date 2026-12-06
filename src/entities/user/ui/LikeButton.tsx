@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import heartSymbol from './heart-symbol.svg?raw';
 import styles from './LikeButton.module.css';
 
@@ -6,10 +5,10 @@ export interface LikeButtonProps {
   isLiked: boolean;
   count?: number;
   showCount?: boolean;
+  onClick?: () => void;
 }
 
-export function LikeButton({ isLiked: initialIsLiked, count = 808, showCount = true }: LikeButtonProps) {
-  const [isLiked, setIsLiked] = useState(initialIsLiked);
+export function LikeButton({ isLiked, count = 0, showCount = true, onClick }: LikeButtonProps) {
 
   return (
     <div className={styles.likeButton}>
@@ -19,7 +18,7 @@ export function LikeButton({ isLiked: initialIsLiked, count = 808, showCount = t
         className={isLiked ? `${styles.heart} ${styles.isLiked}` : styles.heart}
         aria-pressed={isLiked}
         aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
-        onClick={() => setIsLiked((prev) => !prev)}
+        onClick={onClick}
         dangerouslySetInnerHTML={{ __html: heartSymbol }}
       />
     </div>
