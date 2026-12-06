@@ -14,7 +14,6 @@ export interface Skill {
 }
 
 // ─── User ────────────────────────────────────────────────
-// ─── User ────────────────────────────────────────────────
 export type Gender = 'male' | 'female' | 'not_specified'
 
 export interface User {
@@ -24,6 +23,8 @@ export interface User {
   name: string
   /** Ссылка на фотографию: путь из public */
   photo: string
+  /** Пути к фотографиям галереи пользователя (навык) */
+  galleryImages: string[]
   /** Город */
   city: string
   /** Возраст */
@@ -38,6 +39,8 @@ export interface User {
   createdAt: string
   /** Название навыка, которому пользователь может научить */
   skillToTeach: string
+    /** Описание занятия, которому пользователь может научить */
+  skillToTeachDescription: string
   /** ID подкатегории из справочника навыков, соответствующей skillToTeach */
   skillToTeachSubcategoryId: string
   /** ID подкатегорий из справочника навыков, которым хочет научиться */
@@ -67,10 +70,16 @@ export interface SwapRequest {
   updatedAt: string
 }
 
-// ─── Auth ────────────────────────────────────────────────
-export interface AuthUser {
+
+// ─── Public User ────────────────────────────────────────
+
+/** Публичный профиль пользователя без пароля */
+export type PublicUser = Omit<User, 'password'>
+
+// ─── Auth Session ───────────────────────────────────────
+
+/** Данные сохранённой сессии */
+export interface AuthSession {
   id: string
-  name: string
-  email: string
   token: string
 }

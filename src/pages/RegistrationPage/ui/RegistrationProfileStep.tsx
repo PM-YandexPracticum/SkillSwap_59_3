@@ -11,6 +11,8 @@ import { SkillMultiSelect } from '@/shared/ui/SkillMultiSelect'
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import illustration from './profile-illustration.png'
+import { useEffect, useState } from 'react'
+import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import styles from './RegistrationProfileStep.module.css'
 
 const genders = [
@@ -18,28 +20,10 @@ const genders = [
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
 ]
-const categories = [
-  { value: 'business', label: 'Бизнес и карьера' },
-  { value: 'creativity', label: 'Творчество и искусство' },
-  { value: 'languages', label: 'Иностранные языки' },
-  { value: 'education', label: 'Образование и развитие' },
-  { value: 'health', label: 'Здоровье и лайфстайл' },
-  { value: 'home', label: 'Дом и уют' },
-]
-const subcategories = [
-  { value: 'crochet', label: 'Вязание крючком', category: 'creativity' },
-  { value: 'drawing', label: 'Рисование', category: 'creativity' },
-  { value: 'english', label: 'Английский', category: 'languages' },
-  { value: 'german', label: 'Немецкий', category: 'languages' },
-  { value: 'management', label: 'Управление командой', category: 'business' },
-  { value: 'math', label: 'Математика', category: 'education' },
-  { value: 'yoga', label: 'Йога', category: 'health' },
-  { value: 'cooking', label: 'Кулинария', category: 'home' },
-]
 
 type Props = {
   data: ProfileDraft
-  cities: readonly string[] 
+  cities: readonly string[]
   onChange: (data: ProfileDraft) => void
   onClose?: () => void
   onBack?: () => void
@@ -54,17 +38,67 @@ export function RegistrationProfileStep({
   onBack,
   onContinue,
 }: Props) {
+  const [categoriesData, setCategoriesData] = useState<SkillCategory[]>([])
+  const [categoriesError, setCategoriesError] = useState('')
+
+  useEffect(() => {
+    loadSkillCategories()
+      .then(setCategoriesData)
+      .catch(() => {
+        setCategoriesError('Не удалось загрузить категории навыков')
+      })
+  }, [])
+
   const { gender, categories: selectedCategories, skills: selectedSkills } = data
-  const setSelectedSkills = (skills: string[]) => onChange({ ...data, skills })
-  const availableSkills = subcategories.filter((item) => selectedCategories.includes(item.category))
+
+  const categoryOptions = categoriesData.map((category) => ({
+    value: category.id,
+    label: category.name,
+  }))
+
+  const subcategoryToCategory = new Map<string, string>()
+
+  categoriesData.forEach((category) => {
+    category.subcategories.forEach((subcategory) => {
+      subcategoryToCategory.set(subcategory.id, category.id)
+    })
+  })
+
+  const availableSkills = categoriesData
+    .filter(
+      (category) =>
+        selectedCategories.length === 0 || selectedCategories.includes(category.id),
+    )
+    .flatMap((category) =>
+      category.subcategories.map((subcategory) => ({
+        value: subcategory.id,
+        label: subcategory.name,
+      })),
+    )
 
   function changeCategories(next: string[]) {
+    const availableSubcategoryIds = categoriesData
+      .filter((category) => next.includes(category.id))
+      .flatMap((category) => category.subcategories.map((subcategory) => subcategory.id))
+
     onChange({
       ...data,
       categories: next,
-      skills: selectedSkills.filter((value) =>
-        subcategories.some((item) => item.value === value && next.includes(item.category)),
-      ),
+      skills: selectedSkills.filter((id) => availableSubcategoryIds.includes(id)),
+    })
+  }
+
+  function changeSkills(nextSkills: string[]) {
+    const categoriesFromSkills = nextSkills
+      .map((skillId) => subcategoryToCategory.get(skillId))
+      .filter((categoryId): categoryId is string => Boolean(categoryId))
+
+    const nextCategories = [...new Set([...selectedCategories, ...categoriesFromSkills])]
+
+    onChange({
+      ...data,
+      categories: nextCategories,
+      skills: nextSkills,
     })
   }
 
@@ -116,19 +150,22 @@ export function RegistrationProfileStep({
                 value={data.city}
                 onChange={(city) => onChange({ ...data, city })}
               />
+              {categoriesError && <p>{categoriesError}</p>}
               <SkillMultiSelect
                 label="Категория навыка, которому хотите научиться"
                 placeholder="Выберите категорию"
-                options={categories}
+                options={categoryOptions}
                 value={selectedCategories}
                 onChange={changeCategories}
+                disabled={categoriesData.length === 0}
               />
               <SkillMultiSelect
                 label="Подкатегория навыка, которому хотите научиться"
                 placeholder="Выберите подкатегорию"
                 options={availableSkills}
                 value={selectedSkills}
-                onChange={setSelectedSkills}
+                onChange={changeSkills}
+                disabled={categoriesData.length === 0}
               />
               {selectedSkills.length > 0 && (
                 <div className={styles.chips}>
@@ -139,7 +176,7 @@ export function RegistrationProfileStep({
                         key={item.value}
                         label={item.label}
                         onRemove={() =>
-                          setSelectedSkills(selectedSkills.filter((value) => value !== item.value))
+                          changeSkills(selectedSkills.filter((value) => value !== item.value))
                         }
                       />
                     ))}
@@ -168,4 +205,3 @@ export function RegistrationProfileStep({
     </main>
   )
 }
-

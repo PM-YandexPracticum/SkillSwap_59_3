@@ -12,9 +12,10 @@ const STEP = CARD_WIDTH + GAP;
 export interface SimilarOffersProps {
   /** Участники с похожими навыками */
   users: UserCardProps[];
+  className?: string;
 }
 
-export function SimilarOffers({ users }: SimilarOffersProps) {
+export function SimilarOffers({ users, className = '' }: SimilarOffersProps) {
   const [index, setIndex] = useState(0);
   const maxIndex = Math.max(0, users.length - VISIBLE_CARDS);
   const currentIndex = Math.min(index, maxIndex);
@@ -23,7 +24,7 @@ export function SimilarOffers({ users }: SimilarOffersProps) {
   const canScrollRight = currentIndex < maxIndex;
 
   return (
-    <section className={styles.section}>
+    <section className={[styles.section, className].filter(Boolean).join(' ')}>
       <h2 className={styles.title}>Похожие предложения</h2>
 
       <div className={styles.viewport}>

@@ -1,0 +1,97 @@
+.userActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.iconButton {
+  position: relative;
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  place-items: center;
+}
+
+.iconButton svg {
+  fill: none;
+  stroke: currentcolor;
+}
+
+.iconButton:hover {
+  color: var(--color-primary);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+.active svg {
+  fill: currentcolor;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-error);
+}
+
+.profile {
+  position: relative;
+  display: flex;
+  margin-left: var(--space-2xl);
+}
+
+.profileTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.profileTrigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+.name {
+  color: var(--color-text);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}

@@ -1,18 +1,16 @@
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { validSkill, type SkillDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
 import Input from '@/shared/ui/Input'
-import {
-  SkillMultiSelect,
-  type SkillMultiSelectOption,
-} from '@/shared/ui/SkillMultiSelect'
+import { SkillMultiSelect, type SkillMultiSelectOption } from '@/shared/ui/SkillMultiSelect'
 import { Textarea } from '@/shared/ui/Textarea'
 import { SkillImageUpload } from '@/shared/ui/SkillImageUpload'
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
-import { mockSkillData } from '@/entities/skill/model/mockSkillData'
+import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
+import { SkillOfferPreviewModal } from './SkillOfferPreviewModal'
 import skillIllustration from './SkillStep.svg'
 import styles from './RegistrationSkillStep.module.css'
 
@@ -43,58 +41,128 @@ export function RegistrationSkillStep({
   onNext,
   onClose,
 }: RegistrationSkillStepProps) {
-  const { skillName, categoryIds: selectedCategoryIds, subcategoryIds: selectedSubcategoryIds, description, images } = data
+  const {
+    skillName,
+    categoryIds: selectedCategoryIds,
+    subcategoryIds: selectedSubcategoryIds,
+    description,
+    images,
+  } = data
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false)
+
+  const [categoriesData, setCategoriesData] = useState<SkillCategory[]>([])
+  const [categoriesError, setCategoriesError] = useState('')
+
+  useEffect(() => {
+    loadSkillCategories()
+      .then(setCategoriesData)
+      .catch(() => {
+        setCategoriesError('Не удалось загрузить категории навыков')
+      })
+  }, [])
 
   const categoryOptions = useMemo<SkillMultiSelectOption[]>(
-    () => mockSkillData.categories.map((category) => ({
-      value: category.id,
-      label: category.name,
-    })),
-    [],
+    () =>
+      categoriesData.map((category) => ({
+        value: category.id,
+        label: category.name,
+      })),
+    [categoriesData],
   )
 
   const subcategoryOptions = useMemo<SkillMultiSelectOption[]>(
-    () => mockSkillData.categories.flatMap((category) =>
-      category.subcategories.map((subcategory) => ({
-        value: subcategory.id,
-        label: subcategory.name,
-      })),
-    ),
-    [],
+    () =>
+      categoriesData
+        .filter(
+          (category) =>
+            selectedCategoryIds.length === 0 || selectedCategoryIds.includes(category.id),
+        )
+        .flatMap((category) =>
+          category.subcategories.map((subcategory) => ({
+            value: subcategory.id,
+            label: subcategory.name,
+          })),
+        ),
+    [categoriesData, selectedCategoryIds],
   )
 
   const subcategoryToCategory = useMemo(() => {
     const map = new Map<string, string>()
-    mockSkillData.categories.forEach((category) => {
+
+    categoriesData.forEach((category) => {
       category.subcategories.forEach((subcategory) => {
         map.set(subcategory.id, category.id)
       })
     })
+
     return map
-  }, [])
+  }, [categoriesData])
 
   const selectedSubcategories = useMemo(
-    () => subcategoryOptions.filter(
-      (option) => selectedSubcategoryIds.includes(option.value),
-    ),
+    () => subcategoryOptions.filter((option) => selectedSubcategoryIds.includes(option.value)),
     [subcategoryOptions, selectedSubcategoryIds],
   )
 
   function handleCategoriesChange(nextIds: string[]) {
-    const categoriesToKeep = new Set(nextIds)
-    onChange({ ...data, categoryIds: nextIds, subcategoryIds: selectedSubcategoryIds.filter((id) => {
-      const categoryId = subcategoryToCategory.get(id)
-      return categoryId !== undefined && categoriesToKeep.has(categoryId)
-    }) })
+    // Находим именно новую категорию, которую выбрал пользователь
+    const nextCategoryId = nextIds.find((id) => !selectedCategoryIds.includes(id)) ?? nextIds[0]
+
+    const currentSubcategoryId = selectedSubcategoryIds[0]
+
+    const currentSubcategoryCategoryId = currentSubcategoryId
+      ? subcategoryToCategory.get(currentSubcategoryId)
+      : undefined
+
+    const nextSubcategoryIds =
+      nextCategoryId && nextCategoryId === currentSubcategoryCategoryId
+        ? [currentSubcategoryId]
+        : []
+
+    onChange({
+      ...data,
+      categoryIds: nextCategoryId ? [nextCategoryId] : [],
+      subcategoryIds: nextSubcategoryIds,
+    })
+    // const nextCategoryId = nextIds[0]
+
+    // const currentSubcategoryId = selectedSubcategoryIds[0]
+    // const currentSubcategoryCategoryId = currentSubcategoryId
+    //   ? subcategoryToCategory.get(currentSubcategoryId)
+    //   : undefined
+
+    // const nextSubcategoryIds =
+    //   nextCategoryId && nextCategoryId === currentSubcategoryCategoryId
+    //     ? [currentSubcategoryId]
+    //     : []
+
+    // onChange({
+    //   ...data,
+    //   categoryIds: nextCategoryId ? [nextCategoryId] : [],
+    //   subcategoryIds: nextSubcategoryIds,
+    // })
   }
 
   function handleSubcategoriesChange(nextIds: string[]) {
-    const merged = new Set(selectedCategoryIds)
-      nextIds.forEach((id) => {
-        const categoryId = subcategoryToCategory.get(id)
-        if (categoryId) merged.add(categoryId)
+    const nextSubcategoryId =
+      nextIds.find((id) => !selectedSubcategoryIds.includes(id)) ?? nextIds[0]
+
+    if (!nextSubcategoryId) {
+      onChange({
+        ...data,
+        subcategoryIds: [],
       })
-    onChange({ ...data, categoryIds: [...merged], subcategoryIds: nextIds })
+      return
+    }
+
+    const categoryId = subcategoryToCategory.get(nextSubcategoryId)
+
+    if (!categoryId) return
+
+    onChange({
+      ...data,
+      categoryIds: [categoryId],
+      subcategoryIds: [nextSubcategoryId],
+    })
   }
 
   function removeSubcategory(id: string) {
@@ -103,6 +171,10 @@ export function RegistrationSkillStep({
 
   function handleSubmit() {
     if (!validSkill(data)) return
+    setIsPreviewOpen(true)
+  }
+
+  function handleConfirm() {
     onNext?.({
       skillName,
       categoryIds: selectedCategoryIds,
@@ -110,6 +182,7 @@ export function RegistrationSkillStep({
       description,
       images,
     })
+    setIsPreviewOpen(false)
   }
 
   return (
@@ -144,9 +217,11 @@ export function RegistrationSkillStep({
               options={categoryOptions}
               value={selectedCategoryIds}
               onChange={handleCategoriesChange}
+              disabled={categoriesData.length === 0}
             />
           </div>
 
+          {categoriesError && <p>{categoriesError}</p>}
           <div className={styles.field}>
             <SkillMultiSelect
               label="Подкатегория навыка"
@@ -154,6 +229,7 @@ export function RegistrationSkillStep({
               options={subcategoryOptions}
               value={selectedSubcategoryIds}
               onChange={handleSubcategoriesChange}
+              disabled={categoriesData.length === 0}
             />
 
             {selectedSubcategories.length > 0 && (
@@ -181,7 +257,11 @@ export function RegistrationSkillStep({
           <div className={styles.field}>
             <SkillImageUpload onChange={(images) => onChange({ ...data, images })} />
             {images.map((file, index) => (
-              <RemovableChip key={`${file.name}-${index}`} label={file.name} onRemove={() => onChange({ ...data, images: images.filter((_, i) => i !== index) })} />
+              <RemovableChip
+                key={`${file.name}-${index}`}
+                label={file.name}
+                onRemove={() => onChange({ ...data, images: images.filter((_, i) => i !== index) })}
+              />
             ))}
           </div>
 
@@ -204,6 +284,15 @@ export function RegistrationSkillStep({
           />
         </aside>
       </div>
+
+      {isPreviewOpen && (
+        <SkillOfferPreviewModal
+          data={data}
+          categoriesData={categoriesData}
+          onEdit={() => setIsPreviewOpen(false)}
+          onConfirm={handleConfirm}
+        />
+      )}
     </div>
   )
 }

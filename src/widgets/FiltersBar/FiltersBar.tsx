@@ -1,27 +1,32 @@
 import { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 import type { City } from '@/entities/city'
-
 import { Radio } from '@/shared/ui/Radio'
 import { Checkbox } from '@/shared/ui/Checkbox'
-import { mockSkillData } from '../../entities/skill/model/mockSkillData'
 import { SkillFilters } from './ui/SkillFilters'
+import type { RootState } from '@/store'
+import {
+  setSkillType,
+  setGender,
+  toggleCity,
+  resetFilters,
+} from '@/features/catalog-filter/model/filterSlice'
 import styles from './FiltersBar.module.css'
 
-const FILTERS_COUNT = 2
-
-const preferredCityNames = [
-  'Москва',
-  'Санкт-Петербург',
-  'Новосибирск',
-  'Екатеринбург',
-  'Казань',
-]
+const preferredCityNames = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Екатеринбург', 'Казань']
 
 export function FiltersBar() {
+  const dispatch = useDispatch()
+  const filters = useSelector((state: RootState) => state.filters)
   const [allCities, setAllCities] = useState<City[]>([])
   const [areCitiesExpanded, setAreCitiesExpanded] = useState(false)
   const [citiesError, setCitiesError] = useState(false)
-  const [selectedCityIds, setSelectedCityIds] = useState<string[]>([])
+
+  const filtersCount =
+    (filters.skillType !== 'all' ? 1 : 0) +
+    (filters.gender !== 'all' ? 1 : 0) +
+    filters.cities.length +
+    filters.categories.length
 
   useEffect(() => {
     const controller = new AbortController()
@@ -30,17 +35,12 @@ export function FiltersBar() {
       signal: controller.signal,
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error('Не удалось загрузить список городов')
-        }
-
+        if (!response.ok) throw new Error('Не удалось загрузить список городов')
         return response.json() as Promise<City[]>
       })
       .then((data) => setAllCities(data))
       .catch(() => {
-        if (!controller.signal.aborted) {
-          setCitiesError(true)
-        }
+        if (!controller.signal.aborted) setCitiesError(true)
       })
 
     return () => controller.abort()
@@ -50,9 +50,7 @@ export function FiltersBar() {
     allCities.filter((city) => city.name === name),
   )
 
-  const remainingCities = allCities.filter(
-    (city) => !preferredCityNames.includes(city.name),
-  )
+  const remainingCities = allCities.filter((city) => !preferredCityNames.includes(city.name))
 
   const visibleCities = areCitiesExpanded
     ? [...preferredCities, ...remainingCities]
@@ -61,32 +59,77 @@ export function FiltersBar() {
   return (
     <aside className={styles.root} aria-label="Фильтры каталога">
       <div className={styles.header}>
-        <h2 className={styles.title}>Фильтры ({FILTERS_COUNT})</h2>
-        <button type="button" className={styles.action}>
+<h2 className={styles.title}>Фильтры ({filtersCount})</h2>
+        <button
+          type="button"
+          className={styles.action}
+          onClick={() => dispatch(resetFilters())}
+        >
           Сбросить
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
           </svg>
         </button>
       </div>
 
       <div className={styles.options} role="group" aria-label="Тип навыка">
-        <Radio name="skill-type" value="all" label="Всё" defaultChecked />
-        <Radio name="skill-type" value="learn" label="Хочу научиться" />
-        <Radio name="skill-type" value="teach" label="Могу научить" />
+        <Radio
+          name="skill-type"
+          value="all"
+          label="Всё"
+          checked={filters.skillType === 'all'}
+          onChange={() => dispatch(setSkillType('all'))}
+        />
+        <Radio
+          name="skill-type"
+          value="learn"
+          label="Хочу научиться"
+          checked={filters.skillType === 'learn'}
+          onChange={() => dispatch(setSkillType('learn'))}
+        />
+        <Radio
+          name="skill-type"
+          value="teach"
+          label="Могу научить"
+          checked={filters.skillType === 'teach'}
+          onChange={() => dispatch(setSkillType('teach'))}
+        />
       </div>
 
       <section className={styles.group}>
         <h3 className={styles.groupTitle}>Навыки</h3>
-        <SkillFilters categories={mockSkillData.categories} />
+        <SkillFilters />
       </section>
 
       <section className={styles.group}>
         <h3 className={styles.groupTitle}>Пол автора</h3>
         <div className={styles.options} role="group" aria-label="Пол автора">
-          <Radio name="author-gender" value="all" label="Не имеет значения" defaultChecked />
-          <Radio name="author-gender" value="male" label="Мужской" />
-          <Radio name="author-gender" value="female" label="Женский" />
+          <Radio
+            name="author-gender"
+            value="all"
+            label="Не имеет значения"
+            checked={filters.gender === 'all'}
+            onChange={() => dispatch(setGender('all'))}
+          />
+          <Radio
+            name="author-gender"
+            value="male"
+            label="Мужской"
+            checked={filters.gender === 'male'}
+            onChange={() => dispatch(setGender('male'))}
+          />
+          <Radio
+            name="author-gender"
+            value="female"
+            label="Женский"
+            checked={filters.gender === 'female'}
+            onChange={() => dispatch(setGender('female'))}
+          />
         </div>
       </section>
 
@@ -101,14 +144,8 @@ export function FiltersBar() {
               id={`city-filter-${city.id}`}
               name="city"
               label={city.name}
-              checked={selectedCityIds.includes(city.id)}
-              onChange={() => {
-                setSelectedCityIds((current) =>
-                  current.includes(city.id)
-                    ? current.filter((id) => id !== city.id)
-                    : [...current, city.id],
-                )
-              }}
+              checked={filters.cities.includes(city.id)}
+              onChange={() => dispatch(toggleCity(city.id))}
             />
           ))}
 
@@ -120,13 +157,7 @@ export function FiltersBar() {
               onClick={() => setAreCitiesExpanded((current) => !current)}
             >
               {areCitiesExpanded ? 'Свернуть' : 'Все города'}
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d={areCitiesExpanded ? 'M5 15L12 8L19 15' : 'M5 9L12 16L19 9'}
                   stroke="currentColor"

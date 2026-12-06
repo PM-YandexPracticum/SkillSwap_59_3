@@ -5,18 +5,26 @@ import { ButtonLink } from '@/shared/ui/Button'
 import { Logo } from '@/shared/ui/Logo'
 import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { logoutUser } from '@/features/auth/model/authSlice'
 import { SkillCategoriesList } from '@/entities/skill/ui/SkillCategoriesList'
-import { mockSkillData } from '@/entities/skill/model/mockSkillData'
 import { HeaderNav } from './HeaderNav'
+import { HeaderUserActions } from './HeaderUserActions'
 import { SearchInput } from './SearchInput'
 import styles from './Header.module.css'
 
 export function Header() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
   const [query, setQuery] = useState('')
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [theme, setTheme] = useLocalStorage<'light' | 'dark'>(LOCAL_STORAGE_KEYS.THEME, 'light')
   const dialog = useRef<HTMLDialogElement>(null)
+  const { currentUserId, status } = useAppSelector((state) => state.auth)
+  const currentUser = useAppSelector((state) =>
+    state.users.users.find((user) => user.id === currentUserId),
+  )
+  const isSessionChecked = status !== 'idle' && status !== 'loading'
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -78,12 +86,24 @@ export function Header() {
               )}
             </svg>
           </button>
-          <ButtonLink to={ROUTES.LOGIN} className="outline w-92">
-            Войти
-          </ButtonLink>
-          <ButtonLink to={ROUTES.REGISTER} className="filled w-208">
-            Зарегистрироваться
-          </ButtonLink>
+          {isSessionChecked && currentUser ? (
+            <HeaderUserActions
+              name={currentUser.name}
+              photo={currentUser.photo}
+              onLogout={() => {
+                void dispatch(logoutUser())
+              }}
+            />
+          ) : isSessionChecked ? (
+            <>
+              <ButtonLink to={ROUTES.LOGIN} className="outline w-92">
+                Войти
+              </ButtonLink>
+              <ButtonLink to={ROUTES.REGISTER} className="filled w-208">
+                Зарегистрироваться
+              </ButtonLink>
+            </>
+          ) : null}
         </div>
       </div>
 
@@ -97,7 +117,7 @@ export function Header() {
         aria-label="Все навыки"
       >
         <div className={styles.dialogBody}>
-          <SkillCategoriesList categories={mockSkillData.categories} />
+          <SkillCategoriesList />
         </div>
       </dialog>
     </header>

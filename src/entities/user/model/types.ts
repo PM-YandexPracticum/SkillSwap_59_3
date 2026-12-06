@@ -1,1 +1,1 @@
-export type { User, AuthUser } from '@/shared/types'
+export type { User, PublicUser, AuthSession } from '@/shared/types'

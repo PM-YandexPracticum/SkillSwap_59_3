@@ -1,0 +1,44 @@
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--font-weight-medium);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 20px); /* в global.css есть --space-xl по сути то же самое, но оставил конкретное значение т.к. по макету не видно изменений в размере отступа */
+  right: 0;
+  z-index: 10;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  min-width: 260px;
+  padding: var(--space-4xl);
+  box-sizing: border-box;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+}
+
+.item:hover {
+  opacity: 0.7;
+}
