@@ -26,6 +26,7 @@ const initialNewNotifications: PopoverNotification[] = [
     title: 'Татьяна приняла ваш обмен',
     description: 'Примите обмен, чтобы обсудить детали',
     date: 'сегодня',
+     onAction: () => console.log('Переход к обмену с Татьяной'),
   },
 ]
 
