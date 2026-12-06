@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import { loadSkillCategories } from '@/entities/skillCategory'
+import type { SkillCategory } from '@/entities/skillCategory'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 import type { RootState } from '@/store'
 import { toggleCategory } from '@/features/catalog-filter/model/filterSlice'
 
 import styles from './SkillFilters.module.css'
-
-interface SkillCategory {
-  id: string
-  name: string
-  subcategories: { id: string; name: string }[]
-}
 
 export function SkillFilters() {
   const dispatch = useDispatch()
@@ -19,12 +15,11 @@ export function SkillFilters() {
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [expandedId, setExpandedId] = useState('creativity')
 
-  useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}db/skill-categories.json`)
-      .then((r) => r.json())
-      .then((data: SkillCategory[]) => setCategories(data))
-      .catch((err) => console.error(err))
-  }, [])
+    useEffect(() => {
+      loadSkillCategories()
+        .then((data) => setCategories(data))
+        .catch((err) => console.error(err))
+    }, [])
 
   const toggleCategorySelection = (category: SkillCategory) => {
     const subIds = category.subcategories.map((s) => s.id)
