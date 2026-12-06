@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { ButtonLink } from '@/shared/ui/Button'
 import { Logo } from '@/shared/ui/Logo'
 import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
@@ -15,8 +15,13 @@ import styles from './Header.module.css'
 
 export function Header() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
   const dispatch = useAppDispatch()
-  const [query, setQuery] = useState('')
+
+  const searchQuery = searchParams.get('search') || ''
+  const [query, setQuery] = useState(searchQuery)
+
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [theme, setTheme] = useLocalStorage<'light' | 'dark'>(LOCAL_STORAGE_KEYS.THEME, 'light')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -29,6 +34,10 @@ export function Header() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+
+  useEffect(() => {
+    setQuery(searchQuery)
+  }, [searchQuery])
 
   function openSkills() {
     if (dialog.current?.open) {
@@ -50,6 +59,17 @@ export function Header() {
     navigate({ pathname: ROUTES.HOME, search: params.toString() })
   }
 
+  function handleSearchChange(value: string) {
+    setQuery(value)
+    if (!value.trim()) {
+      const params = new URLSearchParams(location.search)
+      if (params.has('search')) {
+        params.delete('search')
+        navigate({ pathname: ROUTES.HOME, search: params.toString() }, { replace: true })
+      }
+    }
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -57,7 +77,7 @@ export function Header() {
           <Logo />
         </Link>
         <HeaderNav onOpenSkills={openSkills} skillsOpen={skillsOpen} />
-        <SearchInput value={query} onChange={setQuery} onSubmit={submitSearch} />
+        <SearchInput value={query} onChange={handleSearchChange} onSubmit={submitSearch} />
         <div className={styles.actions}>
           <button
             className={styles.theme}
