@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
+import { ROUTES } from '@/shared/lib/constants'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import type { PublicUser, Skill } from '@/shared/types'
 import type { UserCardProps } from '@/widgets/UserCard'
 import type { SkillCategory } from '@/entities/skillCategory/model/types'
@@ -6,11 +10,6 @@ import { SkillAuthor } from './ui/SkillAuthor'
 import { SimilarOffers } from './ui/SimilarOffers'
 import { SkillOfferCard } from './ui/SkillOfferCard'
 import styles from './SkillPage.module.css'
-
-interface SkillPageData {
-  users: PublicUser[]
-  categories: SkillCategory[]
-}
 
 const SKILL_TAG_CATEGORY_MAP: Record<string, string> = {
   creativity: 'creative',
@@ -55,7 +54,11 @@ function toSkill(
   }
 }
 
-function toUserCard(user: PublicUser, categories: SkillCategory[]): UserCardProps {
+function toUserCard(
+  user: PublicUser,
+  categories: SkillCategory[],
+  isLiked: boolean,
+): UserCardProps {
   const teachMatch = findSubcategory(user.skillToTeachSubcategoryId, categories)
   const teachSkill = {
     name: user.skillToTeach,
@@ -78,31 +81,36 @@ function toUserCard(user: PublicUser, categories: SkillCategory[]): UserCardProp
     city: user.city,
     age: user.age,
     photo: user.photo,
-    isLiked: false,
+    isLiked,
     likesCount: user.likedByUserIds.length,
     skills: [teachSkill, ...learnSkills],
   }
 }
 
 export default function SkillPage() {
-  const [data, setData] = useState<SkillPageData>({ users: [], categories: [] })
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { users, status: usersStatus } = useAppSelector((state) => state.users)
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
+  const currentUser = users.find((user) => user.id === currentUserId)
+  const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
 
   useEffect(() => {
+    if (usersStatus === 'idle') void dispatch(fetchUsers())
+  }, [dispatch, usersStatus])
+
+  useEffect(() => {
     const controller = new AbortController()
 
-    Promise.all([
-      fetch('/db/users.json', { signal: controller.signal }).then((response) => {
-        if (!response.ok) throw new Error('Не удалось загрузить пользователей')
-        return response.json() as Promise<PublicUser[]>
-      }),
-      fetch('/db/skill-categories.json', { signal: controller.signal }).then((response) => {
+    fetch('/db/skill-categories.json', { signal: controller.signal })
+      .then((response) => {
         if (!response.ok) throw new Error('Не удалось загрузить категории')
         return response.json() as Promise<SkillCategory[]>
-      }),
-    ])
-      .then(([users, categories]) => setData({ users, categories }))
+      })
+      .then(setCategories)
       .catch((error: unknown) => {
         if (error instanceof Error && error.name !== 'AbortError') {
           setHasError(true)
@@ -115,27 +123,37 @@ export default function SkillPage() {
     return () => controller.abort()
   }, [])
 
-  const author = data.users[0]
+  const author = users[0]
+
+  function handleLike(targetUserId: string) {
+    if (!currentUserId) {
+      navigate(ROUTES.LOGIN, { state: { from: location } })
+      return
+    }
+    void dispatch(toggleUserLike({ targetUserId }))
+  }
 
   const similarUsers = useMemo(() => {
     if (!author) return []
 
-    const matches = data.users.filter(
+    const matches = users.filter(
       (user) => user.id !== author.id &&
         user.skillToTeachSubcategoryId === author.skillToTeachSubcategoryId,
     )
     const candidates = matches.length > 0
       ? matches
-      : data.users.filter((user) => user.id !== author.id)
+      : users.filter((user) => user.id !== author.id)
 
-    return candidates.map((user) => toUserCard(user, data.categories))
-  }, [author, data.categories, data.users])
+    return candidates.map((user) =>
+      toUserCard(user, categories, currentUser?.likedUserIds.includes(user.id) ?? false),
+    )
+  }, [author, categories, currentUser, users])
 
-  if (isLoading) {
+  if (isLoading || usersStatus === 'idle' || usersStatus === 'loading') {
     return <main className={styles.page}>Загрузка...</main>
   }
 
-  if (hasError || !author) {
+  if (hasError || usersStatus === 'failed' || !author) {
     return (
       <main className={styles.page}>
         <p className={styles.message}>Не удалось загрузить предложение навыка.</p>
@@ -143,19 +161,19 @@ export default function SkillPage() {
     )
   }
 
-  const skillMatch = findSubcategory(author.skillToTeachSubcategoryId, data.categories)
+  const skillMatch = findSubcategory(author.skillToTeachSubcategoryId, categories)
   const authorSkillsToTeach = [
-    toSkill(`${author.id}-teach`, author.skillToTeach, 'teach', author.skillToTeachSubcategoryId, data.categories),
+    toSkill(`${author.id}-teach`, author.skillToTeach, 'teach', author.skillToTeachSubcategoryId, categories),
   ]
   const authorSkillsToLearn = author.skillsToLearn.map((subcategoryId) => {
-    const match = findSubcategory(subcategoryId, data.categories)
+    const match = findSubcategory(subcategoryId, categories)
 
     return toSkill(
       `${author.id}-${subcategoryId}`,
       match?.subcategory.name ?? subcategoryId,
       'learn',
       subcategoryId,
-      data.categories,
+      categories,
     )
   })
 
@@ -184,7 +202,7 @@ export default function SkillPage() {
           detailsClassName={styles.offerDetails}
         />
       </div>
-      <SimilarOffers users={similarUsers} className={styles.similarOffers} />
+      <SimilarOffers users={similarUsers} onLike={handleLike} className={styles.similarOffers} />
     </main>
   )
 }
