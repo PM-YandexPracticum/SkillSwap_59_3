@@ -2,6 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import type { PublicUser, Skill } from '@/shared/types'
 import type { UserCardProps } from '@/widgets/UserCard'
 import type { SkillCategory } from '@/entities/skillCategory/model/types'
+import { useAppSelector } from '@/store/hooks'
+import { SuccessModal } from '@/shared/ui/SuccessModal'
+import notificationIcon from '@/shared/ui/SuccessModal/notification.svg'
+import { addExchangeNotification } from '@/shared/lib/notifications'
 import { SkillAuthor } from './ui/SkillAuthor'
 import { SimilarOffers } from './ui/SimilarOffers'
 import { SkillOfferCard } from './ui/SkillOfferCard'
@@ -84,9 +88,12 @@ function toUserCard(user: PublicUser, categories: SkillCategory[]): UserCardProp
 }
 
 export default function SkillPage() {
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
   const [data, setData] = useState<SkillPageData>({ users: [], categories: [] })
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
+  const [isExchangeProposed, setIsExchangeProposed] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -120,7 +127,8 @@ export default function SkillPage() {
     if (!author) return []
 
     const matches = data.users.filter(
-      (user) => user.id !== author.id &&
+      (user) =>
+        user.id !== author.id &&
         user.skillToTeachSubcategoryId === author.skillToTeachSubcategoryId,
     )
     const candidates = matches.length > 0
@@ -129,6 +137,25 @@ export default function SkillPage() {
 
     return candidates.map((user) => toUserCard(user, data.categories))
   }, [author, data.categories, data.users])
+
+  function handleOpenExchangeModal() {
+    setIsSuccessModalOpen(true)
+  }
+
+  function handleCloseExchangeModal() {
+    setIsSuccessModalOpen(false)
+  }
+
+  function handleConfirmExchange() {
+    if (!author) return
+
+    if (currentUserId) {
+      addExchangeNotification(currentUserId, author.name)
+    }
+
+    setIsExchangeProposed(true)
+    setIsSuccessModalOpen(false)
+  }
 
   if (isLoading) {
     return <main className={styles.page}>Загрузка...</main>
@@ -144,7 +171,13 @@ export default function SkillPage() {
 
   const skillMatch = findSubcategory(author.skillToTeachSubcategoryId, data.categories)
   const authorSkillsToTeach = [
-    toSkill(`${author.id}-teach`, author.skillToTeach, 'teach', author.skillToTeachSubcategoryId, data.categories),
+    toSkill(
+      `${author.id}-teach`,
+      author.skillToTeach,
+      'teach',
+      author.skillToTeachSubcategoryId,
+      data.categories,
+    ),
   ]
   const authorSkillsToLearn = author.skillsToLearn.map((subcategoryId) => {
     const match = findSubcategory(subcategoryId, data.categories)
@@ -159,31 +192,45 @@ export default function SkillPage() {
   })
 
   return (
-    <main className={styles.page}>
-      <div className={styles.topRow}>
-        <SkillAuthor
-          name={author.name}
-          city={author.city}
-          age={author.age}
-          photo={author.photo}
-          about={author.about ?? ''}
-          skillsToTeach={authorSkillsToTeach}
-          skillsToLearn={authorSkillsToLearn}
-        />
-        <SkillOfferCard
-          title={author.skillToTeach}
-          category={skillMatch?.category.name ?? 'Навыки'}
-          subcategory={skillMatch?.subcategory.name ?? author.skillToTeachSubcategoryId}
-          description={author.skillToTeachDescription}
-          photos={(author.galleryImages ?? []).map((path, index) => ({
-            id: path,
-            src: path,
-            alt: `Фото из галереи ${index + 1}`,
-          }))}
-          detailsClassName={styles.offerDetails}
-        />
-      </div>
-      <SimilarOffers users={similarUsers} className={styles.similarOffers} />
-    </main>
+    <>
+      <main className={styles.page}>
+        <div className={styles.topRow}>
+          <SkillAuthor
+            name={author.name}
+            city={author.city}
+            age={author.age}
+            photo={author.photo}
+            about={author.about ?? ''}
+            skillsToTeach={authorSkillsToTeach}
+            skillsToLearn={authorSkillsToLearn}
+          />
+          <SkillOfferCard
+            title={author.skillToTeach}
+            category={skillMatch?.category.name ?? 'Навыки'}
+            subcategory={skillMatch?.subcategory.name ?? author.skillToTeachSubcategoryId}
+            description={author.skillToTeachDescription}
+            photos={(author.galleryImages ?? []).map((path, index) => ({
+              id: path,
+              src: path,
+              alt: `Фото из галереи ${index + 1}`,
+            }))}
+            detailsClassName={styles.offerDetails}
+            isExchangeProposed={isExchangeProposed}
+            onProposeExchange={handleOpenExchangeModal}
+          />
+        </div>
+        <SimilarOffers users={similarUsers} className={styles.similarOffers} />
+      </main>
+
+      <SuccessModal
+        isOpen={isSuccessModalOpen}
+        image={notificationIcon}
+        imageAlt="Уведомление"
+        title="Вы предложили обмен"
+        description="Теперь дождитесь подтверждения. Вам придёт уведомление"
+        onDone={handleConfirmExchange}
+        onClose={handleCloseExchangeModal}
+      />
+    </>
   )
 }

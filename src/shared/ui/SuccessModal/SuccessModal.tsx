@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import type { MouseEvent } from 'react'
 
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
@@ -12,6 +13,7 @@ export interface SuccessModalProps {
   title: string
   description: string
   onDone: () => void
+  onClose?: () => void
 }
 
 export function SuccessModal({
@@ -21,6 +23,7 @@ export function SuccessModal({
   title,
   description,
   onDone,
+  onClose,
 }: SuccessModalProps) {
   const modalRef = useRef<HTMLDivElement>(null)
 
@@ -34,6 +37,12 @@ export function SuccessModal({
     doneButton?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose?.()
+        return
+      }
+
       if (event.key === 'Tab') {
         event.preventDefault()
         doneButton?.focus()
@@ -57,12 +66,18 @@ export function SuccessModal({
         previouslyFocused.focus()
       }
     }
-  }, [isOpen])
+  }, [isOpen, onClose])
 
   if (!isOpen) return null
 
+  function handleOverlayClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) {
+      onClose?.()
+    }
+  }
+
   return (
-    <div className={styles.overlay}>
+    <div className={styles.overlay} onClick={handleOverlayClick}>
       <div
         ref={modalRef}
         className={styles.modal}
