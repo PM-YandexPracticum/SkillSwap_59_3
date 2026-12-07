@@ -79,6 +79,8 @@ export default function CatalogPage() {
   const usersError = useAppSelector((state) => state.users.error)
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
 
+  const filters = useAppSelector((state) => state.filters)
+
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('search')?.trim().toLowerCase() || ''
 
@@ -149,29 +151,83 @@ export default function CatalogPage() {
         skills: [...teachSkills, ...learnSkills],
         skillId: `${user.id}-teach`,
         createdAt: user.createdAt,
+        originalUser: user,
       }
     })
   }, [users, categories, currentUserId])
 
-  const searchResults = useMemo(() => {
-    if (!searchQuery) return []
-    return userCards.filter((user) => {
-      const teachSkill = user.skills.find((skill) => skill.skillType === 'teach')
-      return teachSkill ? teachSkill.name.toLowerCase().includes(searchQuery) : false
+  const isFiltersActive =
+    filters.skillType !== 'all' ||
+    filters.gender !== 'all' ||
+    filters.cities.length > 0 ||
+    filters.categories.length > 0
+
+  const filteredCards = useMemo(() => {
+    return userCards.filter((card) => {
+      const user = card.originalUser
+      let hasSkillMatch = true
+
+      if (filters.skillType !== 'all') {
+        const userSkills =
+          filters.skillType === 'teach' ? [user.skillToTeachSubcategoryId] : user.skillsToLearn
+
+        const activeCategoryIds = filters.categories
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          if (activeCategoryIds.length === 0) return true
+
+          return activeCategoryIds.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
+          })
+        })
+      } else if (filters.categories.length > 0) {
+        const userSkills = [user.skillToTeachSubcategoryId, ...user.skillsToLearn]
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          return filters.categories.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
+          })
+        })
+      }
+
+      const hasGenderMatch = filters.gender === 'all' || user.gender === filters.gender
+
+      const hasCityMatch =
+        filters.cities.length === 0 ||
+        filters.cities.some((cityId) => {
+          const cityObj = allCities.find((c) => c.id === cityId)
+          return cityObj?.name === user.city
+        })
+
+      return hasSkillMatch && hasGenderMatch && hasCityMatch
     })
-  }, [userCards, searchQuery])
+  }, [userCards, filters, categories, allCities])
+
+  const finalResults = useMemo(() => {
+    if (searchQuery) {
+      return filteredCards.filter((user) => {
+        const teachSkill = user.skills.find((skill) => skill.skillType === 'teach')
+        return teachSkill ? teachSkill.name.toLowerCase().includes(searchQuery) : false
+      })
+    }
+    return filteredCards
+  }, [filteredCards, searchQuery])
 
   const popularSorted = useMemo(
-    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount),
-    [userCards],
+    () => [...finalResults].sort((a, b) => b.likesCount - a.likesCount),
+    [finalResults],
   )
 
   const freshSorted = useMemo(
     () =>
-      [...userCards].sort(
+      [...finalResults].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       ),
-    [userCards],
+    [finalResults],
   )
 
   const popularVisible = useMemo(
@@ -189,15 +245,16 @@ export default function CatalogPage() {
       ...popularSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
       ...freshSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
     ])
-    return userCards.filter((u) => !usedIds.has(u.id))
-  }, [userCards, popularSorted, freshSorted])
+    return finalResults.filter((u) => !usedIds.has(u.id))
+  }, [finalResults, popularSorted, freshSorted])
 
   useEffect(() => {
     if (
       usersStatus === 'loading' ||
       isReferenceDataLoading ||
       recommendedVisibleCount >= recommended.length ||
-      searchQuery
+      searchQuery ||
+      isFiltersActive
     ) {
       return
     }
@@ -235,6 +292,7 @@ export default function CatalogPage() {
     recommended.length,
     recommendedVisibleCount,
     searchQuery,
+    isFiltersActive,
   ])
 
   if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
@@ -245,6 +303,8 @@ export default function CatalogPage() {
     return <div className={styles.page}>{usersError ?? 'Не удалось загрузить пользователей'}</div>
   }
 
+  const showFilteredFeed = searchQuery || isFiltersActive
+
   return (
     <main className={styles.page}>
       <FiltersBar />
@@ -252,15 +312,13 @@ export default function CatalogPage() {
       <div className={styles.content}>
         <ActiveFilters categories={categories} allCities={allCities} />
 
-        {searchQuery ? (
+        {showFilteredFeed ? (
           <section className={styles.section}>
             <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>
-                Подходящие предложения: {searchResults.length}
-              </h2>
+              <h2 className={styles.sectionTitle}>Подходящие предложения: {finalResults.length}</h2>
             </div>
             <div className={styles.grid}>
-              {searchResults.map((user) => (
+              {finalResults.map((user) => (
                 <UserCard key={user.id} {...user} />
               ))}
             </div>
