@@ -145,10 +145,10 @@ button {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 15px;
-  background: #253017;
+  background: var(--color-primary);
   transition: 0.2s background ease-in-out;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #69735D;
+  background: #508826;
 }
