@@ -88,9 +88,7 @@ export default function CatalogPage() {
   const [allCities, setAllCities] = useState<City[]>([])
   const [isReferenceDataLoading, setIsReferenceDataLoading] = useState(true)
 
-  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(
-    INITIAL_RECOMMENDED_COUNT,
-  )
+  const [recommendedVisibleCount, setRecommendedVisibleCount] = useState(INITIAL_RECOMMENDED_COUNT)
   const recommendedGridRef = useRef<HTMLDivElement | null>(null)
   const [isPopularExpanded, setIsPopularExpanded] = useState(false)
   const [isFreshExpanded, setIsFreshExpanded] = useState(false)
@@ -151,6 +149,7 @@ export default function CatalogPage() {
         isLiked: Boolean(currentUserId && user.likedByUserIds.includes(currentUserId)),
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
+        skillId: `${user.id}-teach`,
         createdAt: user.createdAt,
         originalUser: user,
       }
@@ -169,9 +168,8 @@ export default function CatalogPage() {
       let hasSkillMatch = true
 
       if (filters.skillType !== 'all') {
-        const userSkills = filters.skillType === 'teach'
-          ? [user.skillToTeachSubcategoryId]
-          : user.skillsToLearn
+        const userSkills =
+          filters.skillType === 'teach' ? [user.skillToTeachSubcategoryId] : user.skillsToLearn
 
         const activeCategoryIds = filters.categories
 
@@ -180,8 +178,8 @@ export default function CatalogPage() {
 
           return activeCategoryIds.some((catId) => {
             if (catId === skillId) return true
-            const cat = categories.find(c => c.id === catId)
-            return cat?.subcategories.some(sub => sub.id === skillId)
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
           })
         })
       } else if (filters.categories.length > 0) {
@@ -190,18 +188,20 @@ export default function CatalogPage() {
         hasSkillMatch = userSkills.some((skillId) => {
           return filters.categories.some((catId) => {
             if (catId === skillId) return true
-            const cat = categories.find(c => c.id === catId)
-            return cat?.subcategories.some(sub => sub.id === skillId)
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
           })
         })
       }
 
       const hasGenderMatch = filters.gender === 'all' || user.gender === filters.gender
 
-      const hasCityMatch = filters.cities.length === 0 || filters.cities.some((cityId) => {
-        const cityObj = allCities.find(c => c.id === cityId)
-        return cityObj?.name === user.city
-      })
+      const hasCityMatch =
+        filters.cities.length === 0 ||
+        filters.cities.some((cityId) => {
+          const cityObj = allCities.find((c) => c.id === cityId)
+          return cityObj?.name === user.city
+        })
 
       return hasSkillMatch && hasGenderMatch && hasCityMatch
     })
@@ -253,7 +253,8 @@ export default function CatalogPage() {
       usersStatus === 'loading' ||
       isReferenceDataLoading ||
       recommendedVisibleCount >= recommended.length ||
-      searchQuery || isFiltersActive
+      searchQuery ||
+      isFiltersActive
     ) {
       return
     }
@@ -285,7 +286,14 @@ export default function CatalogPage() {
       window.removeEventListener('scroll', handleScroll)
       window.clearTimeout(timeoutId)
     }
-  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount, searchQuery, isFiltersActive])
+  }, [
+    usersStatus,
+    isReferenceDataLoading,
+    recommended.length,
+    recommendedVisibleCount,
+    searchQuery,
+    isFiltersActive,
+  ])
 
   if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
     return <div className={styles.page}>Загрузка...</div>
@@ -307,9 +315,7 @@ export default function CatalogPage() {
         {showFilteredFeed ? (
           <section className={styles.section}>
             <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>
-                Подходящие предложения: {finalResults.length}
-              </h2>
+              <h2 className={styles.sectionTitle}>Подходящие предложения: {finalResults.length}</h2>
             </div>
             <div className={styles.grid}>
               {finalResults.map((user) => (

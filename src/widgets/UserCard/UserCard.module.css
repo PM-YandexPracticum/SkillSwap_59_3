@@ -71,3 +71,12 @@
 .footer button {
   width: 100%;
 }
+
+.detailsLink {
+  text-decoration: none;
+  display: block;
+}
+
+.detailsLink:hover {
+  text-decoration: none;
+}
