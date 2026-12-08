@@ -73,8 +73,9 @@
 }
 
 .detailsLink {
-  text-decoration: none;
-  display: block;
+text-decoration: none;
+display: block;
+width: 100%;
 }
 
 .detailsLink:hover {
