@@ -46,10 +46,11 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 6px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background-color: var(--color-error);
+  border-style: none;
+  background-color: #E0796E;
 }
 
 .profile {
