@@ -1,18 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchUsers } from '@/entities/user/model/usersSlice'
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import type { PublicUser, Skill } from '@/shared/types'
-<<<<<<< HEAD
-import type { UserCardProps } from '@/widgets/UserCard'
-import type { SkillCategory } from '@/entities/skillCategory/model/types'
-import { useAppSelector } from '@/store/hooks'
+import { ROUTES } from '@/shared/lib/constants'
 import { SuccessModal } from '@/shared/ui/SuccessModal'
 import notificationIcon from '@/shared/ui/SuccessModal/notification.svg'
 import { addExchangeNotification } from '@/shared/lib/notifications'
-=======
->>>>>>> origin/develop
 import { SkillAuthor } from './ui/SkillAuthor'
 import { SimilarOffers } from './ui/SimilarOffers'
 import { SkillOfferCard } from './ui/SkillOfferCard'
@@ -88,22 +83,20 @@ function toUserCard(user: PublicUser, categories: SkillCategory[]) {
 }
 
 export default function SkillPage() {
-<<<<<<< HEAD
-  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
-  const [data, setData] = useState<SkillPageData>({ users: [], categories: [] })
-  const [isLoading, setIsLoading] = useState(true)
-  const [hasError, setHasError] = useState(false)
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
-  const [isExchangeProposed, setIsExchangeProposed] = useState(false)
-=======
   const { id: skillId } = useParams<{ id: string }>()
+  const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useAppDispatch()
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
   const users = useAppSelector((state) => state.users.users)
   const usersStatus = useAppSelector((state) => state.users.status)
 
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoadingCategories, setIsLoadingCategories] = useState(true)
->>>>>>> origin/develop
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
+  const [proposedSkillId, setProposedSkillId] = useState<string | null>(null)
+
+  const isExchangeProposed = Boolean(skillId && proposedSkillId === skillId)
 
   useEffect(() => {
     if (usersStatus === 'idle') {
@@ -120,18 +113,13 @@ export default function SkillPage() {
 
   const author = useMemo(() => {
     if (!skillId) return null
-  
+
     return users.find((user) => `${user.id}-teach` === skillId) ?? null
   }, [users, skillId])
 
   const similarUsers = useMemo(() => {
     if (!author) return []
-<<<<<<< HEAD
-
-    const matches = data.users.filter(
-=======
     const matches = users.filter(
->>>>>>> origin/develop
       (user) =>
         user.id !== author.id &&
         user.skillToTeachSubcategoryId === author.skillToTeachSubcategoryId,
@@ -143,6 +131,11 @@ export default function SkillPage() {
   const isLoading = usersStatus === 'loading' || usersStatus === 'idle' || isLoadingCategories
 
   function handleOpenExchangeModal() {
+    if (!currentUserId) {
+      navigate(ROUTES.LOGIN, { state: { from: location } })
+      return
+    }
+
     setIsSuccessModalOpen(true)
   }
 
@@ -151,13 +144,10 @@ export default function SkillPage() {
   }
 
   function handleConfirmExchange() {
-    if (!author) return
+    if (!author || !skillId || !currentUserId) return
 
-    if (currentUserId) {
-      addExchangeNotification(currentUserId, author.name)
-    }
-
-    setIsExchangeProposed(true)
+    addExchangeNotification(currentUserId, author.name)
+    setProposedSkillId(skillId)
     setIsSuccessModalOpen(false)
   }
 
@@ -176,11 +166,7 @@ export default function SkillPage() {
       author.skillToTeach,
       'teach',
       author.skillToTeachSubcategoryId,
-<<<<<<< HEAD
-      data.categories,
-=======
       categories,
->>>>>>> origin/develop
     ),
   ]
   const authorSkillsToLearn = author.skillsToLearn.map((subcategoryId) => {
@@ -195,7 +181,6 @@ export default function SkillPage() {
   })
 
   return (
-<<<<<<< HEAD
     <>
       <main className={styles.page}>
         <div className={styles.topRow}>
@@ -212,7 +197,7 @@ export default function SkillPage() {
             title={author.skillToTeach}
             category={skillMatch?.category.name ?? 'Навыки'}
             subcategory={skillMatch?.subcategory.name ?? author.skillToTeachSubcategoryId}
-            description={author.skillToTeachDescription}
+            description={author.skillToTeachDescription ?? ''}
             photos={(author.galleryImages ?? []).map((path, index) => ({
               id: path,
               src: path,
@@ -236,33 +221,5 @@ export default function SkillPage() {
         onClose={handleCloseExchangeModal}
       />
     </>
-=======
-    <main className={styles.page}>
-      <div className={styles.topRow}>
-        <SkillAuthor
-          name={author.name}
-          city={author.city}
-          age={author.age}
-          photo={author.photo}
-          about={author.about ?? ''}
-          skillsToTeach={authorSkillsToTeach}
-          skillsToLearn={authorSkillsToLearn}
-        />
-        <SkillOfferCard
-          title={author.skillToTeach}
-          category={skillMatch?.category.name ?? 'Навыки'}
-          subcategory={skillMatch?.subcategory.name ?? author.skillToTeachSubcategoryId}
-          description={author.skillToTeachDescription ?? ''}
-          photos={(author.galleryImages ?? []).map((path, index) => ({
-            id: path,
-            src: path,
-            alt: `Фото из галереи ${index + 1}`,
-          }))}
-          detailsClassName={styles.offerDetails}
-        />
-      </div>
-      <SimilarOffers users={similarUsers} className={styles.similarOffers} />
-    </main>
->>>>>>> origin/develop
   )
 }
