@@ -12,6 +12,7 @@ import { Textarea } from '@/shared/ui/Textarea/Textarea'
 import { AvatarUpload } from '@/shared/ui/AvatarUpload/AvatarUpload'
 import { Button } from '@/shared/ui/Button'
 import { ProfileSidebar } from '@/pages/ProfilePage/ui/ProfileSidebar'
+import { useCities } from '@/shared/hooks/useCities'
 
 import styles from './ProfilePage.module.css'
 
@@ -46,6 +47,7 @@ export default function ProfilePage() {
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
   const users = useAppSelector((state) => state.users.users)
   const currentUser = users.find((u) => u.id === currentUserId)
+  const { cities } = useCities()
 
   const [profile, setProfile] = useState<ProfileData>({
     email: '',
@@ -226,6 +228,7 @@ export default function ProfilePage() {
             </div>
 
             <CityCombobox
+              cities={cities}
               label="Город"
               placeholder="Выберите город"
               value={profile.city}

@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchUsers } from '@/entities/user/model/usersSlice'
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
@@ -78,6 +79,11 @@ export default function CatalogPage() {
   const usersError = useAppSelector((state) => state.users.error)
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
 
+  const filters = useAppSelector((state) => state.filters)
+
+  const [searchParams] = useSearchParams()
+  const searchQuery = searchParams.get('search')?.trim().toLowerCase() || ''
+
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [allCities, setAllCities] = useState<City[]>([])
   const [isReferenceDataLoading, setIsReferenceDataLoading] = useState(true)
@@ -146,21 +152,82 @@ export default function CatalogPage() {
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
         createdAt: user.createdAt,
+        originalUser: user,
       }
     })
   }, [users, categories, currentUserId])
 
+  const isFiltersActive =
+    filters.skillType !== 'all' ||
+    filters.gender !== 'all' ||
+    filters.cities.length > 0 ||
+    filters.categories.length > 0
+
+  const filteredCards = useMemo(() => {
+    return userCards.filter((card) => {
+      const user = card.originalUser
+      let hasSkillMatch = true
+
+      if (filters.skillType !== 'all') {
+        const userSkills = filters.skillType === 'teach'
+          ? [user.skillToTeachSubcategoryId]
+          : user.skillsToLearn
+
+        const activeCategoryIds = filters.categories
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          if (activeCategoryIds.length === 0) return true
+
+          return activeCategoryIds.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find(c => c.id === catId)
+            return cat?.subcategories.some(sub => sub.id === skillId)
+          })
+        })
+      } else if (filters.categories.length > 0) {
+        const userSkills = [user.skillToTeachSubcategoryId, ...user.skillsToLearn]
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          return filters.categories.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find(c => c.id === catId)
+            return cat?.subcategories.some(sub => sub.id === skillId)
+          })
+        })
+      }
+
+      const hasGenderMatch = filters.gender === 'all' || user.gender === filters.gender
+
+      const hasCityMatch = filters.cities.length === 0 || filters.cities.some((cityId) => {
+        const cityObj = allCities.find(c => c.id === cityId)
+        return cityObj?.name === user.city
+      })
+
+      return hasSkillMatch && hasGenderMatch && hasCityMatch
+    })
+  }, [userCards, filters, categories, allCities])
+
+  const finalResults = useMemo(() => {
+    if (searchQuery) {
+      return filteredCards.filter((user) => {
+        const teachSkill = user.skills.find((skill) => skill.skillType === 'teach')
+        return teachSkill ? teachSkill.name.toLowerCase().includes(searchQuery) : false
+      })
+    }
+    return filteredCards
+  }, [filteredCards, searchQuery])
+
   const popularSorted = useMemo(
-    () => [...userCards].sort((a, b) => b.likesCount - a.likesCount),
-    [userCards],
+    () => [...finalResults].sort((a, b) => b.likesCount - a.likesCount),
+    [finalResults],
   )
 
   const freshSorted = useMemo(
     () =>
-      [...userCards].sort(
+      [...finalResults].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       ),
-    [userCards],
+    [finalResults],
   )
 
   const popularVisible = useMemo(
@@ -178,11 +245,16 @@ export default function CatalogPage() {
       ...popularSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
       ...freshSorted.slice(0, PREVIEW_LIMIT).map((u) => u.id),
     ])
-    return userCards.filter((u) => !usedIds.has(u.id))
-  }, [userCards, popularSorted, freshSorted])
+    return finalResults.filter((u) => !usedIds.has(u.id))
+  }, [finalResults, popularSorted, freshSorted])
 
   useEffect(() => {
-    if (usersStatus === 'loading' || isReferenceDataLoading || recommendedVisibleCount >= recommended.length) {
+    if (
+      usersStatus === 'loading' ||
+      isReferenceDataLoading ||
+      recommendedVisibleCount >= recommended.length ||
+      searchQuery || isFiltersActive
+    ) {
       return
     }
 
@@ -213,7 +285,7 @@ export default function CatalogPage() {
       window.removeEventListener('scroll', handleScroll)
       window.clearTimeout(timeoutId)
     }
-  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount])
+  }, [usersStatus, isReferenceDataLoading, recommended.length, recommendedVisibleCount, searchQuery, isFiltersActive])
 
   if (usersStatus === 'loading' || usersStatus === 'idle' || isReferenceDataLoading) {
     return <div className={styles.page}>Загрузка...</div>
@@ -223,65 +295,84 @@ export default function CatalogPage() {
     return <div className={styles.page}>{usersError ?? 'Не удалось загрузить пользователей'}</div>
   }
 
+  const showFilteredFeed = searchQuery || isFiltersActive
+
   return (
     <main className={styles.page}>
       <FiltersBar />
 
       <div className={styles.content}>
-        {/* Чипы активных фильтров */}
         <ActiveFilters categories={categories} allCities={allCities} />
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Популярное</h2>
-            {popularSorted.length > PREVIEW_LIMIT && (
-              <Button
-                type="button"
-                className="white"
-                onClick={() => setIsPopularExpanded((prev) => !prev)}
-              >
-                {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
-                {!isPopularExpanded && <ChevronRight />}
-              </Button>
-            )}
-          </div>
-          <div className={styles.grid}>
-            {popularVisible.map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Новое</h2>
-            {freshSorted.length > PREVIEW_LIMIT && (
-              <Button
-                type="button"
-                className="white"
-                onClick={() => setIsFreshExpanded((prev) => !prev)}
-              >
-                {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
-                {!isFreshExpanded && <ChevronRight />}
-              </Button>
-            )}
-          </div>
-          <div className={styles.grid}>
-            {freshVisible.map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
+        {showFilteredFeed ? (
+          <section className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                Подходящие предложения: {finalResults.length}
+              </h2>
+            </div>
+            <div className={styles.grid}>
+              {finalResults.map((user) => (
+                <UserCard key={user.id} {...user} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          <>
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Популярное</h2>
+                {popularSorted.length > PREVIEW_LIMIT && (
+                  <Button
+                    type="button"
+                    className="white"
+                    onClick={() => setIsPopularExpanded((prev) => !prev)}
+                  >
+                    {isPopularExpanded ? 'Свернуть' : 'Смотреть все'}
+                    {!isPopularExpanded && <ChevronRight />}
+                  </Button>
+                )}
+              </div>
+              <div className={styles.grid}>
+                {popularVisible.map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Рекомендуем</h2>
-          </div>
-          <div className={styles.grid} ref={recommendedGridRef}>
-            {recommended.slice(0, recommendedVisibleCount).map((user) => (
-              <UserCard key={user.id} {...user} />
-            ))}
-          </div>
-        </section>
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Новое</h2>
+                {freshSorted.length > PREVIEW_LIMIT && (
+                  <Button
+                    type="button"
+                    className="white"
+                    onClick={() => setIsFreshExpanded((prev) => !prev)}
+                  >
+                    {isFreshExpanded ? 'Свернуть' : 'Смотреть все'}
+                    {!isFreshExpanded && <ChevronRight />}
+                  </Button>
+                )}
+              </div>
+              <div className={styles.grid}>
+                {freshVisible.map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
+
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.sectionTitle}>Рекомендуем</h2>
+              </div>
+              <div className={styles.grid} ref={recommendedGridRef}>
+                {recommended.slice(0, recommendedVisibleCount).map((user) => (
+                  <UserCard key={user.id} {...user} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </div>
     </main>
   )
