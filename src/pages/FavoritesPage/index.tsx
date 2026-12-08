@@ -44,6 +44,7 @@ export default function FavoritesPage() {
 
   const favoriteUsers = useMemo(() => userIds.map((id) => users.find((user) => user.id === id)).filter((user): user is NonNullable<typeof user> => Boolean(user)).map((user) => ({
     id: user.id,
+    skillId: `${user.id}-teach`,
     name: user.name,
     city: user.city,
     age: user.birthDate ? getAge(user.birthDate) : user.age,

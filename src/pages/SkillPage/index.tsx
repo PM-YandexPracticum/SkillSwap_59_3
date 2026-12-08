@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
 import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
@@ -9,7 +9,9 @@ import type { SkillCategory } from '@/entities/skillCategory/model/types'
 import { SkillAuthor } from './ui/SkillAuthor'
 import { SimilarOffers } from './ui/SimilarOffers'
 import { SkillOfferCard } from './ui/SkillOfferCard'
+import NotFoundPage from '@/pages/NotFoundPage'
 import styles from './SkillPage.module.css'
+import { setFavoriteIds } from '@/features/favorites/model/favoritesSlice'
 
 const SKILL_TAG_CATEGORY_MAP: Record<string, string> = {
   creativity: 'creative',
@@ -77,6 +79,7 @@ function toUserCard(
 
   return {
     id: user.id,
+    skillId: `${user.id}-teach`,
     name: user.name,
     city: user.city,
     age: user.age,
@@ -93,7 +96,7 @@ export default function SkillPage() {
   const location = useLocation()
   const { users, status: usersStatus } = useAppSelector((state) => state.users)
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
-  const currentUser = users.find((user) => user.id === currentUserId)
+  const likedUserIds = users.find((user) => user.id === currentUserId)?.likedUserIds
   const [categories, setCategories] = useState<SkillCategory[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
@@ -101,6 +104,9 @@ export default function SkillPage() {
   useEffect(() => {
     if (usersStatus === 'idle') void dispatch(fetchUsers())
   }, [dispatch, usersStatus])
+  useEffect(() => {
+  dispatch(setFavoriteIds(likedUserIds ?? []))
+  }, [dispatch, currentUserId, likedUserIds])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -123,15 +129,17 @@ export default function SkillPage() {
     return () => controller.abort()
   }, [])
 
-  const author = users[0]
-
   function handleLike(targetUserId: string) {
     if (!currentUserId) {
       navigate(ROUTES.LOGIN, { state: { from: location } })
       return
     }
+
     void dispatch(toggleUserLike({ targetUserId }))
   }
+
+  const { id: skillId } = useParams<{ id: string }>()
+  const author = users.find((user) => `${user.id}-teach` === skillId)
 
   const similarUsers = useMemo(() => {
     if (!author) return []
@@ -145,21 +153,23 @@ export default function SkillPage() {
       : users.filter((user) => user.id !== author.id)
 
     return candidates.map((user) =>
-      toUserCard(user, categories, currentUser?.likedUserIds.includes(user.id) ?? false),
+      toUserCard(user, categories, likedUserIds?.includes(user.id) ?? false),
     )
-  }, [author, categories, currentUser, users])
+  }, [author, categories, users, likedUserIds])
 
   if (isLoading || usersStatus === 'idle' || usersStatus === 'loading') {
     return <main className={styles.page}>Загрузка...</main>
   }
 
-  if (hasError || usersStatus === 'failed' || !author) {
+  if (hasError || usersStatus === 'failed') {
     return (
       <main className={styles.page}>
         <p className={styles.message}>Не удалось загрузить предложение навыка.</p>
       </main>
     )
   }
+
+  if (!author) return <NotFoundPage />
 
   const skillMatch = findSubcategory(author.skillToTeachSubcategoryId, categories)
   const authorSkillsToTeach = [
@@ -200,6 +210,8 @@ export default function SkillPage() {
             alt: `Фото из галереи ${index + 1}`,
           }))}
           detailsClassName={styles.offerDetails}
+          isLiked={likedUserIds?.includes(author.id) ?? false}
+          onLike={() => handleLike(author.id)} 
         />
       </div>
       <SimilarOffers users={similarUsers} onLike={handleLike} className={styles.similarOffers} />
