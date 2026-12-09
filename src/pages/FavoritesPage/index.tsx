@@ -1,118 +1,79 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { FiltersBar } from '@/widgets/FiltersBar'
-import { UserCard, type UserCardSkill } from '@/widgets/UserCard'
+import { UserCard } from '@/widgets/UserCard'
+import { Button } from '@/shared/ui/Button'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
+import { setFavoriteIds } from '@/features/favorites/model/favoritesSlice'
+import { ROUTES } from '@/shared/lib/constants'
 import styles from './FavoritesPage.module.css'
 
-const INITIAL_VISIBLE = 9
-const PAGE_SIZE = 6
-const SCROLL_THRESHOLD = 200
-
-export interface FavoritesPageUser {
-  id: string
-  name: string
-  city: string
-  age: number
-  photo?: string
-  skills: UserCardSkill[]
+interface SkillCategory { id: string; subcategories: { id: string; name: string }[] }
+const CATEGORY_MAP: Record<string, string> = { creative: 'creative', creativity: 'creative', languages: 'languages', business: 'business', education: 'education', health: 'health', home: 'home' }
+function getCategoryColor(id: string, categories: SkillCategory[]) {
+  for (const category of categories) if (category.subcategories.some((item) => item.id === id)) return CATEGORY_MAP[category.id] ?? 'more'
+  return 'more'
+}
+function getSubcategoryName(id: string, categories: SkillCategory[]) {
+  for (const category of categories) { const item = category.subcategories.find((subcategory) => subcategory.id === id); if (item) return item.name }
+  return id
+}
+function getAge(birthDate: string) {
+  const birth = new Date(birthDate)
+  if (Number.isNaN(birth.getTime())) return 0
+  const today = new Date()
+  return today.getFullYear() - birth.getFullYear() - (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate()) ? 1 : 0)
 }
 
-/** Общие навыки для всех тестовых пользователей (по ТЗ — до появления API) */
-const SHARED_SKILLS: UserCardSkill[] = [
-  { name: 'Игра на барабанах', category: 'creative', skillType: 'teach' },
-  { name: 'Тайм менеджмент', category: 'education', skillType: 'learn' },
-  { name: 'Медитация', category: 'health', skillType: 'learn' },
-  { name: 'Английский язык', category: 'languages', skillType: 'learn' },
-  { name: 'Рисование', category: 'creative', skillType: 'learn' },
-]
+export default function FavoritesPage() {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { users, status, error } = useAppSelector((state) => state.users)
+  const { userIds } = useAppSelector((state) => state.favorites)
+  const currentUserId = useAppSelector((state) => state.auth.currentUserId)
+  const currentUser = users.find((user) => user.id === currentUserId)
+  const [categories, setCategories] = useState<SkillCategory[]>([])
 
-const withSkills = (id: string, name: string, city: string, age: number): FavoritesPageUser => ({
-  id,
-  name,
-  city,
-  age,
-  skills: SHARED_SKILLS,
-})
-
-/** ВРЕМЕННО (до подключения API): тестовые пользователи, 9 уникальных × 2 повтора.
-    При подключении API блок удаляется, данные будут приходить из запроса */
-const MOCK_USERS: FavoritesPageUser[] = [
-  withSkills('user-1', 'Виктория', 'Кемерово', 30),
-  withSkills('user-2', 'Елизавета', 'Владивосток', 25),
-  withSkills('user-3', 'Виктория', 'Сочи', 31),
-  withSkills('user-4', 'Елена', 'Красноярск', 28),
-  withSkills('user-5', 'Константин', 'Иркутск', 36),
-  withSkills('user-6', 'София', 'Абакан', 24),
-  withSkills('user-7', 'Екатерина', 'Пермь', 33),
-  withSkills('user-8', 'Дарья', 'Ярославль', 26),
-  withSkills('user-9', 'Алла', 'Архангельск', 22),
-  withSkills('user-10', 'Виктория', 'Кемеровo', 30),
-  withSkills('user-11', 'Елизавета', 'Владивосток', 25),
-  withSkills('user-12', 'Виктория', 'Сочи', 31),
-  withSkills('user-13', 'Елена', 'Красноярск', 28),
-  withSkills('user-14', 'Константин', 'Иркутск', 36),
-  withSkills('user-15', 'София', 'Абакан', 24),
-  withSkills('user-16', 'Екатерина', 'Пермь', 33),
-  withSkills('user-17', 'Дарья', 'Ярославль', 26),
-  withSkills('user-18', 'Алла', 'Архангельск', 22),
-]
-
-interface FavoritesPageProps {
-  /** Список пользователей ленты. По умолчанию — тестовые моки до подключения API */
-  users?: FavoritesPageUser[]
-}
-
-export default function FavoritesPage({ users = MOCK_USERS }: FavoritesPageProps) {
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE)
-
-  const visibleUsers = users.slice(0, visibleCount)
-
+  useEffect(() => { if (status === 'idle') dispatch(fetchUsers()) }, [dispatch, status])
   useEffect(() => {
-    function isNearBottom() {
-      const { scrollHeight, scrollTop } = document.documentElement
-      return window.innerHeight + scrollTop >= scrollHeight - SCROLL_THRESHOLD
-    }
+    fetch('/db/skill-categories.json').then((response) => response.json()).then(setCategories).catch((loadError) => console.error('Ошибка загрузки категорий:', loadError))
+  }, [])
+  useEffect(() => { dispatch(setFavoriteIds(currentUser?.likedUserIds ?? [])) }, [dispatch, currentUserId, currentUser?.likedUserIds])
 
-    let timer: ReturnType<typeof setTimeout>
+  const favoriteUsers = useMemo(() => userIds.map((id) => users.find((user) => user.id === id)).filter((user): user is NonNullable<typeof user> => Boolean(user)).map((user) => ({
+    id: user.id,
+    skillId: `${user.id}-teach`,
+    name: user.name,
+    city: user.city,
+    age: user.birthDate ? getAge(user.birthDate) : user.age,
+    photo: user.photo ?? '',
+    isLiked: true,
+    likesCount: user.likedByUserIds?.length ?? 0,
+    skills: [
+      { name: user.skillToTeach, category: getCategoryColor(user.skillToTeachSubcategoryId, categories), skillType: 'teach' as const },
+      ...user.skillsToLearn.map((id) => ({ name: getSubcategoryName(id, categories), category: getCategoryColor(id, categories), skillType: 'learn' as const })),
+    ],
+  })), [userIds, users, categories])
 
-    function handleScroll() {
-      if (isNearBottom()) {
-        clearTimeout(timer)
-        timer = setTimeout(() => {
-          setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, users.length))
-        }, 1000)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      clearTimeout(timer)
-    }
-  }, [users.length])
+  const handleLike = (targetUserId: string) => dispatch(toggleUserLike({ targetUserId }))
 
   return (
     <div className={styles.page}>
-      <div className={styles.filters}>
-        <FiltersBar />
-      </div>
-
+      <div className={styles.filters}><FiltersBar /></div>
       <section className={styles.content} aria-label="Избранные пользователи">
         <h1 className={styles.title}>Избранное</h1>
-
-        <div className={styles.grid}>
-          {visibleUsers.map((user, index) => (
-            <UserCard
-              key={user.id}
-              name={user.name}
-              city={user.city}
-              age={user.age}
-              photo={user.photo ?? ''}
-              isLiked
-              likesCount={(index + 1) * 3}
-              skills={user.skills}
-            />
-          ))}
-        </div>
+        {status === 'loading' || status === 'idle' ? <p>Загрузка...</p> : status === 'failed' ? <p role="alert">{error ?? 'Не удалось загрузить пользователей'}</p> : favoriteUsers.length === 0 ? (
+          <div className={styles.emptyState}>
+            <p>Пока нет избранных предложений</p>
+            <Button className="filled" onClick={() => navigate(ROUTES.HOME, { state: { from: location } })}>Вернуться в каталог</Button>
+          </div>
+        ) : (
+          <div className={styles.grid}>
+            {favoriteUsers.map((user) => <UserCard key={user.id} {...user} onLike={handleLike} />)}
+          </div>
+        )}
       </section>
     </div>
   )

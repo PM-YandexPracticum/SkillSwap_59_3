@@ -1,7 +1,9 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { fetchUsers } from '@/entities/user/model/usersSlice'
+import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
+import { setFavoriteIds } from '@/features/favorites/model/favoritesSlice'
+import { ROUTES } from '@/shared/lib/constants'
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import { FiltersBar } from '@/widgets/FiltersBar'
 import { UserCard } from '@/widgets/UserCard'
@@ -74,10 +76,14 @@ function ChevronRight() {
 
 export default function CatalogPage() {
   const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
   const users = useAppSelector((state) => state.users.users)
   const usersStatus = useAppSelector((state) => state.users.status)
   const usersError = useAppSelector((state) => state.users.error)
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
+
+  const currentUser = users.find((user) => user.id === currentUserId)
 
   const filters = useAppSelector((state) => state.filters)
 
@@ -124,6 +130,18 @@ export default function CatalogPage() {
     }
   }, [])
 
+  useEffect(() => {
+    dispatch(setFavoriteIds(currentUser?.likedUserIds ?? []))
+  }, [dispatch, currentUserId, currentUser?.likedUserIds])
+
+  const handleLike = (targetUserId: string) => {
+    if (!currentUserId) {
+      navigate(ROUTES.LOGIN, { state: { from: location } })
+      return
+    }
+    void dispatch(toggleUserLike({ targetUserId }))
+  }
+
   const userCards = useMemo(() => {
     return users.map((user) => {
       const teachSkills = [
@@ -146,7 +164,7 @@ export default function CatalogPage() {
         city: user.city,
         age: getAge(user.birthDate),
         photo: user.photo,
-        isLiked: Boolean(currentUserId && user.likedByUserIds.includes(currentUserId)),
+        isLiked: Boolean(currentUser?.likedUserIds.includes(user.id)),
         likesCount: user.likedByUserIds.length,
         skills: [...teachSkills, ...learnSkills],
         skillId: `${user.id}-teach`,
@@ -154,7 +172,7 @@ export default function CatalogPage() {
         originalUser: user,
       }
     })
-  }, [users, categories, currentUserId])
+  }, [users, categories, currentUser])
 
   const isFiltersActive =
     filters.skillType !== 'all' ||
@@ -319,7 +337,7 @@ export default function CatalogPage() {
             </div>
             <div className={styles.grid}>
               {finalResults.map((user) => (
-                <UserCard key={user.id} {...user} />
+                <UserCard key={user.id} {...user} onLike={handleLike} />
               ))}
             </div>
           </section>
@@ -341,7 +359,7 @@ export default function CatalogPage() {
               </div>
               <div className={styles.grid}>
                 {popularVisible.map((user) => (
-                  <UserCard key={user.id} {...user} />
+                  <UserCard key={user.id} {...user} onLike={handleLike} />
                 ))}
               </div>
             </section>
@@ -362,7 +380,7 @@ export default function CatalogPage() {
               </div>
               <div className={styles.grid}>
                 {freshVisible.map((user) => (
-                  <UserCard key={user.id} {...user} />
+                  <UserCard key={user.id} {...user} onLike={handleLike} />
                 ))}
               </div>
             </section>
@@ -373,7 +391,7 @@ export default function CatalogPage() {
               </div>
               <div className={styles.grid} ref={recommendedGridRef}>
                 {recommended.slice(0, recommendedVisibleCount).map((user) => (
-                  <UserCard key={user.id} {...user} />
+                  <UserCard key={user.id} {...user} onLike={handleLike} />
                 ))}
               </div>
             </section>

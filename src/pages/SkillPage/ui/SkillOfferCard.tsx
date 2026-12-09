@@ -11,6 +11,8 @@ export interface SkillOfferCardProps {
   description: string
   photos: Photo[]
   detailsClassName?: string
+  isLiked?: boolean
+  onLike?: () => void
   isExchangeProposed?: boolean
   onProposeExchange?: () => void
 }
@@ -41,13 +43,15 @@ export const SkillOfferCard = ({
   description,
   photos,
   detailsClassName,
+  isLiked = false,
+  onLike,
   isExchangeProposed = false,
   onProposeExchange,
 }: SkillOfferCardProps) => {
   return (
     <div className={styles.card}>
       <div className={styles.actions}>
-        <LikeButton isLiked={false} showCount={false} />
+        <LikeButton isLiked={isLiked} showCount={false} onClick={onLike} />
         <button className={styles.iconButton} aria-label="Поделиться">
           <svg
             width="24"

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { fetchUsers } from '@/entities/user/model/usersSlice'
+import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import type { PublicUser, Skill } from '@/shared/types'
 import { ROUTES } from '@/shared/lib/constants'
@@ -54,7 +54,7 @@ function toSkill(
   }
 }
 
-function toUserCard(user: PublicUser, categories: SkillCategory[]) {
+function toUserCard(user: PublicUser, categories: SkillCategory[], isLiked: boolean) {
   const teachMatch = findSubcategory(user.skillToTeachSubcategoryId, categories)
   const teachSkill = {
     name: user.skillToTeach,
@@ -72,11 +72,12 @@ function toUserCard(user: PublicUser, categories: SkillCategory[]) {
 
   return {
     id: user.id,
+    skillId: `${user.id}-teach`,
     name: user.name,
     city: user.city,
     age: user.age,
     photo: user.photo,
-    isLiked: false,
+    isLiked,
     likesCount: user.likedByUserIds.length,
     skills: [teachSkill, ...learnSkills],
   }
@@ -89,6 +90,7 @@ export default function SkillPage() {
   const dispatch = useAppDispatch()
   const currentUserId = useAppSelector((state) => state.auth.currentUserId)
   const users = useAppSelector((state) => state.users.users)
+  const likedUserIds = users.find((user) => user.id === currentUserId)?.likedUserIds
   const usersStatus = useAppSelector((state) => state.users.status)
 
   const [categories, setCategories] = useState<SkillCategory[]>([])
@@ -125,10 +127,21 @@ export default function SkillPage() {
         user.skillToTeachSubcategoryId === author.skillToTeachSubcategoryId,
     )
     const candidates = matches.length > 0 ? matches : users.filter((user) => user.id !== author.id)
-    return candidates.map((user) => toUserCard(user, categories))
-  }, [author, categories, users])
+    return candidates.map((user) =>
+      toUserCard(user, categories, likedUserIds?.includes(user.id) ?? false),
+    )
+  }, [author, categories, likedUserIds, users])
 
   const isLoading = usersStatus === 'loading' || usersStatus === 'idle' || isLoadingCategories
+
+  function handleLike(targetUserId: string) {
+    if (!currentUserId) {
+      navigate(ROUTES.LOGIN, { state: { from: location } })
+      return
+    }
+
+    void dispatch(toggleUserLike({ targetUserId }))
+  }
 
   function handleOpenExchangeModal() {
     if (!currentUserId) {
@@ -204,11 +217,13 @@ export default function SkillPage() {
               alt: `Фото из галереи ${index + 1}`,
             }))}
             detailsClassName={styles.offerDetails}
+            isLiked={likedUserIds?.includes(author.id) ?? false}
+            onLike={() => handleLike(author.id)}
             isExchangeProposed={isExchangeProposed}
             onProposeExchange={handleOpenExchangeModal}
           />
         </div>
-        <SimilarOffers users={similarUsers} className={styles.similarOffers} />
+        <SimilarOffers users={similarUsers} onLike={handleLike} className={styles.similarOffers} />
       </main>
 
       <SuccessModal

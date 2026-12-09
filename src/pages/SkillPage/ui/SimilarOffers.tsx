@@ -12,10 +12,11 @@ const STEP = CARD_WIDTH + GAP;
 export interface SimilarOffersProps {
   /** Участники с похожими навыками */
   users: UserCardProps[];
+  onLike: (userId: string) => void;
   className?: string;
 }
 
-export function SimilarOffers({ users, className = '' }: SimilarOffersProps) {
+export function SimilarOffers({ users, onLike, className = '' }: SimilarOffersProps) {
   const [index, setIndex] = useState(0);
   const maxIndex = Math.max(0, users.length - VISIBLE_CARDS);
   const currentIndex = Math.min(index, maxIndex);
@@ -33,8 +34,8 @@ export function SimilarOffers({ users, className = '' }: SimilarOffersProps) {
             className={styles.track}
             style={{ transform: `translateX(-${currentIndex * STEP}px)` }}
           >
-            {users.map((user, i) => (
-              <UserCard key={i} {...user} />
+            {users.map((user) => (
+              <UserCard key={user.id} {...user} onLike={onLike} />
             ))}
           </div>
         </div>
