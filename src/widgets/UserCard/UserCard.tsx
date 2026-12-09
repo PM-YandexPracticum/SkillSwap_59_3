@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom'
 import type { SkillType } from '@/shared/types'
 import { LikeButton, UserInfo } from '../../entities/user'
 import { SkillTag } from '../../entities/skill'
-import { Button } from '../../shared/ui/Button'
+import { Button, ButtonLink } from '../../shared/ui/Button'
 import styles from './UserCard.module.css'
 
 export interface UserCardSkill {
@@ -76,9 +75,9 @@ export function UserCard({
 
       <div className={styles.footer}>
         {skillId ? (
-          <Link to={`/skill/${skillId}`} className={styles.detailsLink}>
-            <Button className="filled">Подробнее</Button>
-          </Link>
+          <ButtonLink to={`/skill/${skillId}`} className={`filled ${styles.detailsLink}`}>
+            Подробнее
+          </ButtonLink>
         ) : (
           <Button className="filled">Подробнее</Button>
         )}
