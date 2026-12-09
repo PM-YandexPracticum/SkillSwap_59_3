@@ -111,8 +111,4 @@ export const SkillOfferCard = ({
       />
     </div>
   )
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 8f33b8dee2cba48a77a95e8a54ed483dc11f74ef
