@@ -23,7 +23,7 @@ import {
 } from './registrationDraft'
 import type { User, PublicUser } from '@/shared/types'
 import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
-import successImage from './ui/SkillStep.svg'
+import doneIcon from '@/shared/ui/SuccessModal/done.svg'
 
 export default function RegistrationPage() {
   const navigate = useNavigate()
@@ -160,7 +160,8 @@ export default function RegistrationPage() {
       />
       <SuccessModal
         isOpen={isSuccessOpen}
-        image={successImage}
+        image={doneIcon}
+        imageAlt="Успех"
         title="Ваше предложение создано"
         description="Теперь вы можете предложить обмен"
         onDone={handleSuccessDone}
