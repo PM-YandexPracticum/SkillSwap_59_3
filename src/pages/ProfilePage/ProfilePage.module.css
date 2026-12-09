@@ -133,3 +133,21 @@ height: 148px;
   background-size: 24px 24px;
   background-color: var(--color-notification-hover);
 }
+
+[data-theme='dark'] .editableInput::after {
+  background-image: none;
+  background-color: var(--color-text);
+  mask: url('@/pages/ProfilePage/ui/edit-icon-profile.svg') center / contain no-repeat;
+}
+
+[data-theme='dark'] .avatar button > div:last-child {
+  background-image: none;
+}
+
+[data-theme='dark'] .avatar button > div:last-child::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background-color: var(--color-text);
+  mask: url('@/pages/ProfilePage/ui/edit-photo-icon-profile.svg') center / contain no-repeat;
+}

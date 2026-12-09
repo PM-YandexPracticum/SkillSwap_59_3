@@ -84,3 +84,7 @@
   align-items: center;
   justify-content: center;
 }
+
+[data-theme='dark'] .infoCard img {
+  content: url('@/pages/RegistrationPage/ui/SkillStep-dark.svg');
+}

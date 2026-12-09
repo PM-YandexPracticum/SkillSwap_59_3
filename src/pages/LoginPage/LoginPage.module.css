@@ -147,3 +147,7 @@
   margin-right: auto;
   margin-top: var(--space-md);
 }
+
+[data-theme='dark'] .messagePanel img {
+  content: url('@/shared/assets/bulb-dark.svg');
+}

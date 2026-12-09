@@ -30,7 +30,7 @@ export function UserInfo({ name, city, age, photo }: UserInfoProps) {
         <img
           src={imgSrc}
           alt={name}
-          className={styles.photo}
+          className={imgSrc === defaultPhoto ? `${styles.photo} ${styles.placeholder}` : styles.photo}
           onError={() => setFailedPhoto(photo ?? null)}
         />
       </div>

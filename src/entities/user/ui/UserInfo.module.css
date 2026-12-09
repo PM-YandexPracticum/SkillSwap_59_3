@@ -48,3 +48,7 @@
   line-height: 16px;
   color: var(--color-text);
 }
+
+[data-theme='dark'] .placeholder {
+  filter: brightness(0) invert(1);
+}

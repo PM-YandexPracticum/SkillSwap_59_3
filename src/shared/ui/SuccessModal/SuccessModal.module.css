@@ -28,6 +28,14 @@
   height: 72px;
 }
 
+[data-theme='dark'] .done img {
+  content: url('./done-dark.svg');
+}
+
+[data-theme='dark'] .notification img {
+  content: url('./notification-dark.svg');
+}
+
 .message h2 {
   margin-top: 56px;
 }

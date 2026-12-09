@@ -68,3 +68,19 @@
 .skill-categories-list__subcategory-btn:focus-visible {
   color: var(--color-primary-hover);
 }
+
+[data-theme='dark'] .skill-categories-list__icon {
+  color: var(--color-text);
+}
+
+[data-theme='dark'] .skill-categories-list__icon svg > rect:first-child {
+  fill: transparent;
+}
+
+[data-theme='dark'] .skill-categories-list__icon svg [fill='#253017'] {
+  fill: currentcolor;
+}
+
+[data-theme='dark'] .skill-categories-list__icon svg [stroke='#253017'] {
+  stroke: currentcolor;
+}
