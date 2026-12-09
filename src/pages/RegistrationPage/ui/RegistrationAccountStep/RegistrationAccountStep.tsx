@@ -1,7 +1,7 @@
 import { validAccount, type AccountDraft } from '../../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { Button } from '@/shared/ui/Button'
-import { RemovableChip } from '@/shared/ui/RemovableChip'
+import { CloseIcon } from '@/shared/ui/Button/CloseIcon'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import Input from '@/shared/ui/Input'
@@ -34,7 +34,14 @@ export function RegistrationAccountStep({
       {/* === Шапка === */}
       <header className={styles.header}>
         <Logo />
-        <RemovableChip label="Закрыть" onRemove={onClose} />
+        <Button
+  className="tertiary closeButton"
+  iconRight={<CloseIcon />}
+  onClick={onClose}
+  aria-label="Закрыть регистрацию"
+>
+  Закрыть
+</Button>
       </header>
 
       {/* === Индикатор шагов === */}

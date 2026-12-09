@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import { validSkill, type SkillDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
-import { RemovableChip } from '@/shared/ui/RemovableChip'
+import { CloseIcon } from '@/shared/ui/Button/CloseIcon'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
 import Input from '@/shared/ui/Input'
 import { SkillMultiSelect, type SkillMultiSelectOption } from '@/shared/ui/SkillMultiSelect'
@@ -13,6 +13,7 @@ import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategor
 import { SkillOfferPreviewModal } from './SkillOfferPreviewModal'
 import skillIllustration from './SkillStep.svg'
 import styles from './RegistrationSkillStep.module.css'
+import { RemovableChip } from '@/shared/ui/RemovableChip'
 
 /** Данные шага, передаваемые следующему шагу регистрации */
 export interface RegistrationSkillStepPayload {
@@ -189,7 +190,14 @@ export function RegistrationSkillStep({
     <div className={styles.step}>
       <header className={styles.header}>
         <Logo />
-        <RemovableChip label="Закрыть" onRemove={onClose} />
+        <Button
+  className="tertiary closeButton"
+  iconRight={<CloseIcon />}
+  onClick={onClose}
+  aria-label="Закрыть регистрацию"
+>
+  Закрыть
+</Button>
       </header>
 
       <StepIndicator currentStep={3} />

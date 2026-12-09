@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '@/store'
 import { login, clearAuthError } from '@/features/auth/model/authSlice'
 import { Logo } from '@/shared/ui/Logo'
-import { RemovableChip } from '@/shared/ui/RemovableChip'
+import { CloseIcon } from '@/shared/ui/Button/CloseIcon'
 import { Button, ButtonLink } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 import Input from '@/shared/ui/Input'
@@ -98,19 +98,14 @@ export default function LoginPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Logo />
-        <div
-          onClick={() => navigate('/')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault()
-              navigate('/')
-            }
-          }}
-        >
-          <RemovableChip label="Закрыть" />
-        </div>
+       <Button
+  className="tertiary closeButton"
+  iconRight={<CloseIcon />}
+  onClick={() => navigate('/')}
+  aria-label="Закрыть страницу входа"
+>
+  Закрыть
+</Button>
       </header>
 
       <section className={styles.content}>

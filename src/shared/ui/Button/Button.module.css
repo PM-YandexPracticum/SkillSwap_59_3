@@ -62,3 +62,33 @@
     display: inline-flex;
     align-items: center;
 }
+
+/* Кнопка третьего уровня (Tertiary) */
+.tertiary {
+  background: transparent;
+  border: none;
+}
+
+.tertiary:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+}
+
+/* Иконка справа */
+.iconRight {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Размер кнопки «Закрыть»  */
+.closeButton {
+  width: 147px;
+  height: 48px;
+  padding: 12px 24px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
