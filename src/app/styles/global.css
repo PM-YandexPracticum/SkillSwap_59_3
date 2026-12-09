@@ -73,6 +73,7 @@
 /* Тёмная тема — добавить поддержку через data-theme="dark" */
 [data-theme='dark'] {
   color-scheme: dark;
+  
   --color-bg: #0f172a;
   --color-bg-secondary: #1e293b;
   --color-text: #f1f5f9;
