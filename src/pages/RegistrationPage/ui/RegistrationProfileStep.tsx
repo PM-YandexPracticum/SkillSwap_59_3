@@ -1,4 +1,4 @@
-import { registrationCities, validProfile, type ProfileDraft } from '../registrationDraft'
+import { validProfile, type ProfileDraft } from '../registrationDraft'
 import { Logo } from '@/shared/ui/Logo'
 import { RemovableChip } from '@/shared/ui/RemovableChip'
 import { StepIndicator } from '@/shared/ui/StepIndicator'
@@ -23,13 +23,21 @@ const genders = [
 
 type Props = {
   data: ProfileDraft
+  cities: readonly string[]
   onChange: (data: ProfileDraft) => void
   onClose?: () => void
   onBack?: () => void
   onContinue?: () => void
 }
 
-export function RegistrationProfileStep({ data, onChange, onClose, onBack, onContinue }: Props) {
+export function RegistrationProfileStep({
+  data,
+  cities,
+  onChange,
+  onClose,
+  onBack,
+  onContinue,
+}: Props) {
   const [categoriesData, setCategoriesData] = useState<SkillCategory[]>([])
   const [categoriesError, setCategoriesError] = useState('')
 
@@ -79,7 +87,6 @@ export function RegistrationProfileStep({ data, onChange, onClose, onBack, onCon
     })
   }
 
-  // замена setSelectedSkills
   function changeSkills(nextSkills: string[]) {
     const categoriesFromSkills = nextSkills
       .map((skillId) => subcategoryToCategory.get(skillId))
@@ -107,7 +114,7 @@ export function RegistrationProfileStep({ data, onChange, onClose, onBack, onCon
             className={styles.formPanel}
             onSubmit={(event) => {
               event.preventDefault()
-              if (validProfile(data)) onContinue?.()
+              if (validProfile(data, cities)) onContinue?.()
             }}
           >
             <div className={styles.avatar}>
@@ -138,7 +145,7 @@ export function RegistrationProfileStep({ data, onChange, onClose, onBack, onCon
                 />
               </div>
               <CityCombobox
-                cities={registrationCities}
+                cities={cities}
                 value={data.city}
                 onChange={(city) => onChange({ ...data, city })}
               />
@@ -179,7 +186,7 @@ export function RegistrationProfileStep({ data, onChange, onClose, onBack, onCon
               <Button className="outline" onClick={onBack}>
                 Назад
               </Button>
-              <Button className="filled" type="submit" disabled={!validProfile(data)}>
+              <Button className="filled" type="submit" disabled={!validProfile(data, cities)}>
                 Продолжить
               </Button>
             </div>

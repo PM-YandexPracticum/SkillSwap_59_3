@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+<<<<<<< HEAD
 import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
+=======
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { fetchUsers } from '@/entities/user/model/usersSlice'
+>>>>>>> 8f33b8dee2cba48a77a95e8a54ed483dc11f74ef
 import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import type { PublicUser, Skill } from '@/shared/types'
 import { ROUTES } from '@/shared/lib/constants'

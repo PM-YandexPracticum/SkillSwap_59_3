@@ -27,11 +27,22 @@ export function DateField({
   const fieldId = id ?? generatedId
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+
   const [saved, setSaved] = useState(defaultValue)
   const selected = value ?? saved
+
   const [open, setOpen] = useState(defaultOpen)
   const [draft, setDraft] = useState(selected)
   const [month, setMonth] = useState(selected ?? new Date(2000, 3, 1))
+
+  // Синхронизация внешнего value с внутренним состоянием
+  useEffect(() => {
+    if (value) {
+      setSaved(value)
+      setDraft(value)
+      setMonth(value)
+    }
+  }, [value])
 
   useEffect(() => {
     if (!open) return

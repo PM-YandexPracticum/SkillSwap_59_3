@@ -235,6 +235,67 @@ export default function CatalogPage() {
     return filteredCards
   }, [filteredCards, searchQuery])
 
+  const isFiltersActive =
+    filters.skillType !== 'all' ||
+    filters.gender !== 'all' ||
+    filters.cities.length > 0 ||
+    filters.categories.length > 0
+
+  const filteredCards = useMemo(() => {
+    return userCards.filter((card) => {
+      const user = card.originalUser
+      let hasSkillMatch = true
+
+      if (filters.skillType !== 'all') {
+        const userSkills =
+          filters.skillType === 'teach' ? [user.skillToTeachSubcategoryId] : user.skillsToLearn
+
+        const activeCategoryIds = filters.categories
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          if (activeCategoryIds.length === 0) return true
+
+          return activeCategoryIds.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
+          })
+        })
+      } else if (filters.categories.length > 0) {
+        const userSkills = [user.skillToTeachSubcategoryId, ...user.skillsToLearn]
+
+        hasSkillMatch = userSkills.some((skillId) => {
+          return filters.categories.some((catId) => {
+            if (catId === skillId) return true
+            const cat = categories.find((c) => c.id === catId)
+            return cat?.subcategories.some((sub) => sub.id === skillId)
+          })
+        })
+      }
+
+      const hasGenderMatch = filters.gender === 'all' || user.gender === filters.gender
+
+      const hasCityMatch =
+        filters.cities.length === 0 ||
+        filters.cities.some((cityId) => {
+          const cityObj = allCities.find((c) => c.id === cityId)
+          return cityObj?.name === user.city
+        })
+
+      return hasSkillMatch && hasGenderMatch && hasCityMatch
+    })
+  }, [userCards, filters, categories, allCities])
+
+  const finalResults = useMemo(() => {
+    if (searchQuery) {
+      return filteredCards.filter((user) => {
+        const teachSkill = user.skills.find((skill) => skill.skillType === 'teach')
+        return teachSkill ? teachSkill.name.toLowerCase().includes(searchQuery) : false
+      })
+    }
+    return filteredCards
+  }, [filteredCards, searchQuery])
+
   const popularSorted = useMemo(
     () => [...finalResults].sort((a, b) => b.likesCount - a.likesCount),
     [finalResults],

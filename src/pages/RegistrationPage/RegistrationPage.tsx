@@ -7,6 +7,7 @@ import { setUser } from '@/entities/user/model/usersSlice'
 import { saveAuthSession } from '@/features/auth/model/authUtils'
 import { loadUsers } from '@/entities/user/model/loadUsers'
 import { SuccessModal } from '@/shared/ui/SuccessModal'
+import { useCities } from '@/shared/hooks/useCities'
 import { RegistrationAccountStep } from './ui/RegistrationAccountStep'
 import { RegistrationProfileStep } from './ui/RegistrationProfileStep'
 import {
@@ -22,12 +23,13 @@ import {
 } from './registrationDraft'
 import type { User, PublicUser } from '@/shared/types'
 import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
-import successImage from './ui/SkillStep.svg' // или другая картинка для модалки
+import successImage from './ui/SkillStep.svg'
 
 export default function RegistrationPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const dispatch = useDispatch<AppDispatch>()
+  const { cities } = useCities()
 
   const [step, setStep] = useState(1)
   const [account, setAccount] = useState<AccountDraft>({ email: '', password: '' })
@@ -102,22 +104,18 @@ export default function RegistrationPage() {
       likedByUserIds: [],
     }
 
-    // Сохранить в REGISTERED_USERS
     const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.REGISTERED_USERS)
     const registered: User[] = stored ? JSON.parse(stored) : []
     registered.push(newUser)
     localStorage.setItem(LOCAL_STORAGE_KEYS.REGISTERED_USERS, JSON.stringify(registered))
 
-    // Открыть сессию
     saveAuthSession(newUser.id)
     dispatch(setCurrentUserId(newUser.id))
 
-    // Добавить в usersSlice
     const { password, ...publicUser } = newUser
     void password
     dispatch(setUser(publicUser as PublicUser))
 
-    // Показать модалку
     setIsSuccessOpen(true)
   }
 
@@ -141,11 +139,12 @@ export default function RegistrationPage() {
     return (
       <RegistrationProfileStep
         data={profile}
+        cities={cities}
         onChange={setProfile}
         onClose={handleClose}
         onBack={() => setStep(1)}
         onContinue={() => {
-          if (validProfile(profile)) setStep(3)
+          if (validProfile(profile, cities)) setStep(3)
         }}
       />
     )
@@ -169,8 +168,6 @@ export default function RegistrationPage() {
     </>
   )
 }
-
-// ─── Вспомогательные функции ─────────────────────────────
 
 function calculateAge(birthDate?: Date): number {
   if (!birthDate) return 0

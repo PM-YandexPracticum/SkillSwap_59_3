@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { ButtonLink } from '@/shared/ui/Button'
 import { Logo } from '@/shared/ui/Logo'
 import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
@@ -8,6 +8,15 @@ import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { logoutUser } from '@/features/auth/model/authSlice'
 import { SkillCategoriesList } from '@/entities/skill/ui/SkillCategoriesList'
+import { NotificationsPopover } from '@/widgets/notifications'
+import {
+  clearViewedNotifications,
+  formatNotificationDate,
+  markAllNotificationsRead,
+  NOTIFICATIONS_UPDATED_EVENT,
+  readNotifications,
+  type StoredNotification,
+} from '@/shared/lib/notifications'
 import { HeaderNav } from './HeaderNav'
 import { HeaderUserActions } from './HeaderUserActions'
 import { SearchInput } from './SearchInput'
@@ -15,20 +24,125 @@ import styles from './Header.module.css'
 
 export function Header() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
   const dispatch = useAppDispatch()
-  const [query, setQuery] = useState('')
+
+  const searchQuery = searchParams.get('search') || ''
+  const [query, setQuery] = useState(searchQuery)
+
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [theme, setTheme] = useLocalStorage<'light' | 'dark'>(LOCAL_STORAGE_KEYS.THEME, 'light')
   const dialog = useRef<HTMLDialogElement>(null)
+  const notificationsContainerRef = useRef<HTMLDivElement>(null)
   const { currentUserId, status } = useAppSelector((state) => state.auth)
   const currentUser = useAppSelector((state) =>
     state.users.users.find((user) => user.id === currentUserId),
   )
   const isSessionChecked = status !== 'idle' && status !== 'loading'
 
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const [notifications, setNotifications] = useState<StoredNotification[]>(() =>
+    readNotifications(currentUserId),
+  )
+
+  const syncNotifications = useCallback(() => {
+    setNotifications(readNotifications(currentUserId))
+  }, [currentUserId])
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+
+  useEffect(() => {
+    setQuery(searchQuery)
+  }, [searchQuery])
+
+  useEffect(() => {
+    syncNotifications()
+    setIsNotificationsOpen(false)
+  }, [currentUserId, syncNotifications])
+
+  useEffect(() => {
+    function handleCustomUpdate(event: Event) {
+      const customEvent = event as CustomEvent<{ userId?: string | number }>
+      if (!currentUserId || customEvent.detail?.userId === String(currentUserId)) {
+        syncNotifications()
+      }
+    }
+
+    function handleStorage(event: StorageEvent) {
+      if (!currentUserId) return
+      if (event.key === `skillswap_notifications_${currentUserId}`) {
+        syncNotifications()
+      }
+    }
+
+    window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, handleCustomUpdate)
+    window.addEventListener('storage', handleStorage)
+
+    return () => {
+      window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleCustomUpdate)
+      window.removeEventListener('storage', handleStorage)
+    }
+  }, [currentUserId, syncNotifications])
+
+  useEffect(() => {
+    if (!isNotificationsOpen) return
+
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        notificationsContainerRef.current &&
+        !notificationsContainerRef.current.contains(event.target as Node)
+      ) {
+        setIsNotificationsOpen(false)
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsNotificationsOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [isNotificationsOpen])
+
+  const hasNotifications = notifications.some((item) => !item.read)
+
+  const newNotifications = notifications
+    .filter((item) => !item.read)
+    .map((item) => ({
+      id: item.id,
+      title: item.text,
+      description: '',
+      date: formatNotificationDate(item.createdAt),
+    }))
+
+  const viewedNotifications = notifications
+    .filter((item) => item.read)
+    .map((item) => ({
+      id: item.id,
+      title: item.text,
+      description: '',
+      date: formatNotificationDate(item.createdAt),
+    }))
+
+  function handleReadAll() {
+    if (!currentUserId) return
+    setNotifications(markAllNotificationsRead(currentUserId))
+  }
+
+  function handleClearViewed() {
+    if (!currentUserId) return
+    setNotifications(clearViewedNotifications(currentUserId))
+  }
 
   function openSkills() {
     if (dialog.current?.open) {
@@ -50,6 +164,17 @@ export function Header() {
     navigate({ pathname: ROUTES.HOME, search: params.toString() })
   }
 
+  function handleSearchChange(value: string) {
+    setQuery(value)
+    if (!value.trim()) {
+      const params = new URLSearchParams(location.search)
+      if (params.has('search')) {
+        params.delete('search')
+        navigate({ pathname: ROUTES.HOME, search: params.toString() }, { replace: true })
+      }
+    }
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -57,7 +182,7 @@ export function Header() {
           <Logo />
         </Link>
         <HeaderNav onOpenSkills={openSkills} skillsOpen={skillsOpen} />
-        <SearchInput value={query} onChange={setQuery} onSubmit={submitSearch} />
+        <SearchInput value={query} onChange={handleSearchChange} onSubmit={submitSearch} />
         <div className={styles.actions}>
           <button
             className={styles.theme}
@@ -87,13 +212,27 @@ export function Header() {
             </svg>
           </button>
           {isSessionChecked && currentUser ? (
-            <HeaderUserActions
-              name={currentUser.name}
-              photo={currentUser.photo}
-              onLogout={() => {
-                void dispatch(logoutUser())
-              }}
-            />
+            <div ref={notificationsContainerRef} className={styles.notificationsWrapper}>
+              <HeaderUserActions
+                name={currentUser.name}
+                photo={currentUser.photo}
+                hasNotifications={hasNotifications}
+                isNotificationsOpen={isNotificationsOpen}
+                onToggleNotifications={() => setIsNotificationsOpen((prev) => !prev)}
+                onLogout={() => {
+                  setIsNotificationsOpen(false)
+                  void dispatch(logoutUser())
+                }}
+              />
+              {isNotificationsOpen && (
+                <NotificationsPopover
+                  newNotifications={newNotifications}
+                  viewedNotifications={viewedNotifications}
+                  onReadAll={handleReadAll}
+                  onClear={handleClearViewed}
+                />
+              )}
+            </div>
           ) : isSessionChecked ? (
             <>
               <ButtonLink to={ROUTES.LOGIN} className="outline w-92">

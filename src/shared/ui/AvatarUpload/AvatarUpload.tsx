@@ -6,32 +6,37 @@ import userIcon from './user-icon.svg'
 
 interface AvatarUploadProps {
   value?: File | null
+  initialPreview?: string | null
   onChange?: (file: File) => void
 }
 
-export function AvatarUpload({ value, onChange }: AvatarUploadProps) {
+export function AvatarUpload({ value, initialPreview, onChange }: AvatarUploadProps) {
   const [localFile, setLocalFile] = useState<File | null>(null)
   const file = value === undefined ? localFile : value
-  const [preview, setPreview] = useState<string | null>(null)
+  const [preview, setPreview] = useState<string | null>(initialPreview || null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    const url = file ? URL.createObjectURL(file) : null
-    setPreview(url)
-    return () => { if (url) URL.revokeObjectURL(url) }
-  }, [file])
+    if (file) {
+      const url = URL.createObjectURL(file)
+      setPreview(url)
+      return () => { URL.revokeObjectURL(url) }
+    } else {
+      setPreview(initialPreview || null)
+    }
+  }, [file, initialPreview])
 
   const handleClick = () => {
     fileInputRef.current?.click()
   }
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
+    const selectedFile = event.target.files?.[0]
 
-    if (!file || !file.type.startsWith('image/')) return
+    if (!selectedFile || !selectedFile.type.startsWith('image/')) return
 
-    setLocalFile(file)
-    onChange?.(file)
+    setLocalFile(selectedFile)
+    onChange?.(selectedFile)
     event.target.value = ''
   }
 
