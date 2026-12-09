@@ -9,10 +9,19 @@ export type HeaderUserActionsProps = {
   name: string
   photo: string
   hasNotifications?: boolean
+  isNotificationsOpen?: boolean
+  onToggleNotifications?: () => void
   onLogout: () => void
 }
 
-export function HeaderUserActions({ name, photo, hasNotifications = false, onLogout }: HeaderUserActionsProps) {
+export function HeaderUserActions({
+  name,
+  photo,
+  hasNotifications = false,
+  isNotificationsOpen = false,
+  onToggleNotifications,
+  onLogout,
+}: HeaderUserActionsProps) {
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
 
   return (
@@ -20,8 +29,10 @@ export function HeaderUserActions({ name, photo, hasNotifications = false, onLog
       <div className={styles.iconGroup}>
         <button
           type="button"
-          className={styles.iconButton}
+          className={`${styles.iconButton} ${isNotificationsOpen ? styles.active : ''}`}
+          aria-expanded={isNotificationsOpen}
           aria-label={hasNotifications ? 'Уведомления: есть новые' : 'Уведомления'}
+          onClick={onToggleNotifications}
         >
           <svg
             width="24"

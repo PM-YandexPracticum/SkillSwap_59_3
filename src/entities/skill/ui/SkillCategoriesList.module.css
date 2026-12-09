@@ -59,4 +59,12 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.skill-categories-list__subcategory-link:hover,
+.skill-categories-list__subcategory-btn:hover,
+.skill-categories-list__subcategory-link:focus-visible,
+.skill-categories-list__subcategory-btn:focus-visible {
+  color: var(--color-primary-hover);
 }

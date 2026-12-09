@@ -3,9 +3,14 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { fetchUsers, toggleUserLike } from '@/entities/user/model/usersSlice'
 import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { fetchUsers } from '@/entities/user/model/usersSlice'
+import { loadSkillCategories, type SkillCategory } from '@/entities/skillCategory'
 import type { PublicUser, Skill } from '@/shared/types'
-import type { UserCardProps } from '@/widgets/UserCard'
-import type { SkillCategory } from '@/entities/skillCategory/model/types'
+import { ROUTES } from '@/shared/lib/constants'
+import { SuccessModal } from '@/shared/ui/SuccessModal'
+import notificationIcon from '@/shared/ui/SuccessModal/notification.svg'
+import { addExchangeNotification } from '@/shared/lib/notifications'
 import { SkillAuthor } from './ui/SkillAuthor'
 import { SimilarOffers } from './ui/SimilarOffers'
 import { SkillOfferCard } from './ui/SkillOfferCard'
@@ -25,12 +30,10 @@ function getSkillTagCategory(categoryId?: string) {
 function findSubcategory(subcategoryId: string, categories: SkillCategory[]) {
   for (const category of categories) {
     const subcategory = category.subcategories.find(({ id }) => id === subcategoryId)
-
     if (subcategory) {
       return { category, subcategory }
     }
   }
-
   return null
 }
 
@@ -42,7 +45,6 @@ function toSkill(
   categories: SkillCategory[],
 ): Skill {
   const match = findSubcategory(subcategoryId, categories)
-
   return {
     id,
     title,
@@ -69,7 +71,6 @@ function toUserCard(
   }
   const learnSkills = user.skillsToLearn.map((subcategoryId) => {
     const match = findSubcategory(subcategoryId, categories)
-
     return {
       name: match?.subcategory.name ?? subcategoryId,
       category: getSkillTagCategory(match?.category.id),

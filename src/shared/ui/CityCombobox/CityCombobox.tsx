@@ -19,15 +19,6 @@ interface CityComboboxProps {
 
 /**
  * Комбобокс для выбора города.
- *
- * Реализует:
- * - ввод текста с фильтрацией списка;
- * - открытие списка по клику на поле;
- * - закрытие по клику вне компонента и по Tab;
- * - очистку значения через крестик.
- *
- * Доступность: label связан с input через useId(), скролл-контейнер
- * исключён из цепочки табуляции (tabIndex={-1}), крестик тоже.
  */
 export function CityCombobox({
   cities = CITIES,
@@ -45,11 +36,14 @@ export function CityCombobox({
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   // useId генерирует уникальный id для связки label и input.
-  // Это важно, если на странице несколько таких компонентов.
   const inputId = useId()
 
+  // Синхронизация внешнего value с внутренним состоянием (чтобы город подтягивался при загрузке)
+  useEffect(() => {
+    setInputValue(value ?? '')
+  }, [value])
+
   // Закрытие списка при клике вне компонента.
-  // Слушаем mousedown на document, а не на самом компоненте — так надёжнее.
   useEffect(() => {
     function handleClickOutside(event: globalThis.MouseEvent) {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
@@ -67,8 +61,7 @@ export function CityCombobox({
     onChange?.(e.target.value)
   }
 
-  // Очистка поля. stopPropagation нужен, чтобы клик по крестику
-  // не открывал список заново (он всплывает до onClick инпута).
+  // Очистка поля.
   const handleClear = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
     setInputValue('')
@@ -83,7 +76,7 @@ export function CityCombobox({
     onChange?.(city)
   }
 
-  // Фильтрация без учёта регистра: "са" → Санкт-Петербург, Самара, Саратов.
+  // Фильтрация без учёта регистра.
   const filteredCities = cities.filter(city =>
     city.toLowerCase().includes(inputValue.toLowerCase())
   )
@@ -93,7 +86,6 @@ export function CityCombobox({
       className={`${styles.wrapper} ${isOpen ? styles.wrapperOpen : ''}`}
       ref={wrapperRef}
     >
-      {/* Связка label и input: клик по подписи ставит курсор в поле */}
       <label className={styles.label} htmlFor={inputId}>
         {label}
       </label>
@@ -107,20 +99,17 @@ export function CityCombobox({
             value={inputValue}
             onChange={handleInputChange}
             onClick={() => setIsOpen(true)}
-            // По Tab закрываем список, чтобы он не «висел» при уходе на следующее поле.
             onKeyDown={(e) => {
               if (e.key === 'Tab') setIsOpen(false)
             }}
             placeholder={placeholder}
           />
 
-          {/* Если есть текст — показываем крестик, иначе — стрелку вниз */}
           {inputValue ? (
             <button
               type="button"
               className={styles.clearButton}
               onClick={handleClear}
-              // Убираем крестик из табуляции — Tab сразу идёт к следующему полю формы.
               tabIndex={-1}
             >
               ✕
@@ -130,10 +119,8 @@ export function CityCombobox({
           )}
         </div>
 
-        {/* Выпадающий список. Рендерится только когда открыт. */}
         {isOpen && (
           <div className={styles.dropdownContainer}>
-            {/* tabIndex={-1} убирает чёрную рамку браузера вокруг скролл-контейнера */}
             <ul className={styles.dropdown} tabIndex={-1}>
               {filteredCities.length > 0 ? (
                 filteredCities.map(city => (

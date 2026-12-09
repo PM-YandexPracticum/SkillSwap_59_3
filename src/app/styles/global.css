@@ -64,6 +64,9 @@
   /* Shadows */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
   --shadow-md: 0 4px 6px rgb(0 0 0 / 7%);
+
+  /* Scrollbar */
+  --page-scrollbar-thumb: transparent;
 }
 
 /* Тёмная тема — добавить поддержку через data-theme="dark" */
@@ -128,4 +131,24 @@ button {
   background: none;
   font: inherit;
   color: inherit;
+}
+
+/* Кстомный ScrollBar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 15px;
+  background: var(--color-primary);
+  transition: 0.2s background ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #508826;
 }
