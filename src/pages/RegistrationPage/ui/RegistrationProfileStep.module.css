@@ -81,3 +81,7 @@
   margin-right: auto;
   margin-left: auto;
 }
+
+[data-theme='dark'] .messagePanel img {
+  content: url('./profile-illustration-dark.png');
+}

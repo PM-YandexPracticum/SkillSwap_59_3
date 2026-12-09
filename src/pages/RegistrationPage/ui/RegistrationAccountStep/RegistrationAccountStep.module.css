@@ -288,3 +288,11 @@
   line-height: 24px;
   letter-spacing: 0.02em;
 }
+
+[data-theme='dark'] .appleIcon {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme='dark'] .illustrationCard img {
+  content: url('@/pages/RegistrationPage/ui/RegistrationAccountStep/illustration-dark.svg');
+}

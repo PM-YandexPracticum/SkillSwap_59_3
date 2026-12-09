@@ -37,3 +37,7 @@
 .activeFilterRemoveButton svg {
   display: block;
 }
+
+[data-theme='dark'] .activeFilterChip {
+  background-color: var(--color-notification-hover);
+}

@@ -4,6 +4,8 @@ import type { MouseEvent } from 'react'
 import { Button } from '@/shared/ui/Button'
 import { IllustratedMessage } from '@/shared/ui/IllustratedMessage'
 
+import doneIcon from './done.svg'
+import notificationIcon from './notification.svg'
 import styles from './SuccessModal.module.css'
 
 export interface SuccessModalProps {
@@ -85,7 +87,15 @@ export function SuccessModal({
         aria-modal="true"
         aria-label={title}
       >
-        <div className={styles.message}>
+        <div
+          className={[
+            styles.message,
+            image === doneIcon ? styles.done : '',
+            image === notificationIcon ? styles.notification : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           <IllustratedMessage
             image={image}
             imageAlt={imageAlt}

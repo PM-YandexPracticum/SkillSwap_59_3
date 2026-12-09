@@ -40,3 +40,19 @@
 .search:focus-within {
   outline: 2px solid var(--color-primary);
 }
+
+[data-theme='dark'] .submit img {
+  content: url('../../../shared/assets/search-dark.svg');
+}
+
+[data-theme='dark'] .search input:autofill {
+  box-shadow: 0 0 0 1000px var(--color-bg-secondary) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+}
+
+[data-theme='dark'] .search input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px var(--color-bg-secondary) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+}

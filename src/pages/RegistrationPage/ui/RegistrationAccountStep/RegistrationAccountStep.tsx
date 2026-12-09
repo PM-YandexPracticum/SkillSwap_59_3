@@ -64,7 +64,7 @@ export function RegistrationAccountStep({
               <Button
                 className="outline"
                 style={{ width: '100%' }}
-                icon={<img src={appleIcon} alt="" width={24} height={24} />}
+                icon={<img src={appleIcon} className={styles.appleIcon} alt="" width={24} height={24} />}
               >
                 Продолжить с Apple
               </Button>

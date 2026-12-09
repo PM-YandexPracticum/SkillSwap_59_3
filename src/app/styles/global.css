@@ -16,6 +16,7 @@
   --color-link: #508826;
   --color-notification-hover: #deebc5;
   --color-disabled: #e4e8df;
+  --color-on-primary: #253017;
 
   /* Category Colors */
   --color-category-business: #eee7f7;
@@ -71,11 +72,27 @@
 
 /* Тёмная тема — добавить поддержку через data-theme="dark" */
 [data-theme='dark'] {
+  color-scheme: dark;
   --color-bg: #0f172a;
   --color-bg-secondary: #1e293b;
   --color-text: #f1f5f9;
   --color-text-secondary: #94a3b8;
-  --color-border: #334155;
+  --color-border: #475569;
+  --color-primary: #9bc96b;
+  --color-primary-hover: #b0d889;
+  --color-on-primary: #17220f;
+  --color-link: #a8d77b;
+  --color-notification-hover: #334155;
+  --color-disabled: #334155;
+  --color-category-business: #393047;
+  --color-category-languages: #403d2b;
+  --color-category-home: #49352f;
+  --color-category-creative: #493344;
+  --color-category-education: #2d414a;
+  --color-category-health: #30452e;
+  --color-category-more: #343d52;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 22%);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 28%);
 }
 
 /* ─── Reset ──────────────────────────────────────────────── */

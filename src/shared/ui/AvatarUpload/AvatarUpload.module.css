@@ -43,3 +43,11 @@
 .input {
   display: none;
 }
+
+[data-theme='dark'] .icon {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme='dark'] .addButton svg path {
+  stroke: var(--color-on-primary);
+}
